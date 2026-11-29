@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "scraped_at": "2026-11-29T04:04:17-08:00",
+ "scraped_at": "2026-11-29T14:10:56-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -1131,18 +1131,16 @@
    ],
    "Lunch": [
     {
-     "name": "Korean Gochujang Shrimp & Veggie Stir-Fry",
-     "recipe_id": "KorShrmpStirFry1",
+     "name": "Gochujang Spiced Chicken",
+     "recipe_id": "3987614",
      "description": "",
-     "ingredients": "shrimp, mushrooms, broccoli, bell peppers, onions, gochujang (wheat), gochugaru, tamari (soy), garlic, ginger, rice vinegar, sugar, sesame oil, toasted sesame seeds, olive/canola oil blend, salt, black pepper",
+     "ingredients": "chicken, rice vinegar, tamari (soy), honey, ginger, gochujang paste (soy, wheat), garlic, canola oil, salt, bi bim bap sauce (tamari, orange juice, gochujang paste, beet sugar, sesame oil, garlic, ginger, alcohol-free mirin seasoning, gochugaru pepper flakes)",
      "allergens": [
       "SESAME",
-      "SHELLFISH",
-      "SOY"
-     ],
-     "trace_allergens": [
+      "SOY",
       "WHEAT"
      ],
+     "trace_allergens": [],
      "tags": [],
      "order": 0
     },
@@ -1535,17 +1533,25 @@
      "order": 5
     },
     {
-     "name": "Blackened Catfish",
-     "recipe_id": "5657871",
+     "name": "Fried Catfish",
+     "recipe_id": "6383940",
      "description": "",
-     "ingredients": "catfish, blackening spice (paprika, onion powder, garlic powder, kosher salt, oregano, black pepper, cayenne pepper, thyme), canola/olive oil blend",
+     "ingredients": "catfish, cornmeal, cornstarch, eggs, creole spice mix (salt, herb de provence, cumin, cayenne pepper, pepper, paprika), canola shortening, canola/olive oil blend, salt",
      "allergens": [
+      "EGG",
       "FISH"
      ],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free"
+     "trace_allergens": [
+      "COCONUT",
+      "MILK",
+      "PEANUTS",
+      "SESAME",
+      "SHELLFISH",
+      "SOY",
+      "TREENUTS",
+      "WHEAT"
      ],
+     "tags": [],
      "order": 6
     },
     {
@@ -3988,30 +3994,6 @@
      "order": 1
     },
     {
-     "name": "Scrambled Eggs",
-     "recipe_id": "3975106",
-     "description": "",
-     "ingredients": "eggs, canola/olive oil blend, salt",
-     "allergens": [
-      "EGG"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "SOY",
-      "TREENUTS",
-      "WHEAT"
-     ],
-     "tags": [
-      "vegetarian"
-     ],
-     "order": 2
-    },
-    {
      "name": "Hard Boiled Eggs",
      "recipe_id": "2612705",
      "description": "",
@@ -4024,109 +4006,7 @@
       "gluten-free",
       "vegetarian"
      ],
-     "order": 3
-    },
-    {
-     "name": "Breakfast Burrito",
-     "recipe_id": "3163201",
-     "description": "",
-     "ingredients": "tortilla (wheat), eggs, cheese (milk), black beans, seasonal vegetables, canola/olive oil blend, salt, pepper",
-     "allergens": [
-      "EGG",
-      "MILK",
-      "SOY",
-      "WHEAT"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "FISH",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS"
-     ],
-     "tags": [
-      "vegetarian"
-     ],
-     "order": 4
-    },
-    {
-     "name": "Chicken Apple Sausage",
-     "recipe_id": "7217325",
-     "description": "",
-     "ingredients": "[NON-HALAL] chicken, apples, salt, sugar, dextrose, spices, cultured whey (milk), paprika, soybean oil, sheep casing",
-     "allergens": [
-      "MILK",
-      "SOY"
-     ],
-     "trace_allergens": [
-      "WHEAT"
-     ],
-     "tags": [],
-     "order": 5
-    },
-    {
-     "name": "Breakfast Potatoes",
-     "recipe_id": "3829817",
-     "description": "",
-     "ingredients": "potatoes, onions, oil (canola oil, sunflower seed oil, cotton seed oil, palm oil, corn oil, or soybean oil), salt, disodium dihydrogen pyrophosphate, dextrose",
-     "allergens": [
-      "SOY"
-     ],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 6
-    },
-    {
-     "name": "Tasty Tofu Scramble",
-     "recipe_id": "3930455",
-     "description": "",
-     "ingredients": "tofu (soy), seasonal vegetables, canola/olive oil blend, salt, pepper, turmeric, garlic",
-     "allergens": [
-      "SOY"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS",
-      "WHEAT"
-     ],
-     "tags": [
-      "vegan"
-     ],
-     "order": 7
-    },
-    {
-     "name": "Buttermilk Pancakes",
-     "recipe_id": "3958551",
-     "description": "",
-     "ingredients": "wheat flour, malted barley flour, enzymes, ascorbic acid, sugar, soy flour, sodium bicarbonate, sodium aluminum phosphate, aluminum sulfate, monocalcium phosphate, canola or soybean oil, dextrose, salt, buttermilk (milk), mono-diglycerides, soy lecithin, eggs",
-     "allergens": [
-      "EGG",
-      "MILK",
-      "SOY",
-      "WHEAT"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "FISH",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS"
-     ],
-     "tags": [
-      "vegetarian"
-     ],
-     "order": 8
+     "order": 2
     },
     {
      "name": "Waffles",
@@ -4143,7 +4023,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 9
+     "order": 3
     },
     {
      "name": "Gluten-Free Waffles",
@@ -4158,7 +4038,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 10
+     "order": 4
     },
     {
      "name": "Seasonal Fruit",
@@ -4171,7 +4051,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 11
+     "order": 5
     },
     {
      "name": "Assorted Allergy-Friendly Items",
@@ -4184,7 +4064,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 12
+     "order": 6
     }
    ],
    "Lunch": [
