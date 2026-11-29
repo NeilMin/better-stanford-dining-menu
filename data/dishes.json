@@ -2411,14 +2411,14 @@
   "priority": 2,
   "prompt": "Thai Green Papaya Salad (Som Tum), made with shred green papaya, shred carrots, green beans blanched thai chili, minced garlic, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
   "rejected": {
-   "at": "2026-11-28T13:45:15+00:00",
+   "at": "2026-11-29T23:35:17+00:00",
    "brief_rev": 6,
    "failed": [
-    "Is the dish a salad of shredded green papaya?"
+    "Is the main item a green papaya salad?"
    ],
-   "pictures": 2,
-   "seen": "A bowl containing shredded pale vegetables, orange carrot slivers, green beans, fresh herbs, and small red chilies.",
-   "tries": 1
+   "pictures": 4,
+   "seen": "A bowl of shredded vegetables including orange, red, and pale green strips topped with small green leaves.",
+   "tries": 2
   },
   "station_only": false,
   "tags": []
@@ -6216,20 +6216,30 @@
   ]
  },
  "25f84a7f366e": {
+  "brief_rev": 6,
   "category": "vegan",
   "first_seen": "2026-11-29",
+  "generated_at": "2026-11-29T23:09:29+00:00",
   "icon": "plate",
-  "image": null,
+  "image": "25f84a7f366e.webp",
   "ingredients": "pinto beans, onions, celery, zucchini, bell peppers, carrots, corn, canola/olive oil blend, green onion, garlic, chili powder, cumin seeds, oregano, cayenne pepper",
   "is_station": false,
+  "judge": {
+   "at": "2026-11-29T23:09:29+00:00",
+   "judge": "gemma-4-26b-a4b-it",
+   "seen": "A bowl of brown beans in sauce topped with corn, diced cucumber, carrots, and green onions, served with sliced peppers, cucumber, and bread."
+  },
   "last_seen": "2026-11-29",
   "min_order": 6,
+  "model": "sdxl",
   "name": "Cumin Spiced Pinto Beans",
   "needs_image": true,
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 2,
   "prompt": "Cumin Spiced Pinto Beans, made with pinto beans, onions, celery, zucchini, bell peppers, carrots, corn, green onion, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt_rev": 9,
+  "seed": 637028991,
   "station_only": false,
   "tags": [
    "gluten-free",
@@ -32913,20 +32923,30 @@
   ]
  },
  "bcb769608301": {
+  "brief_rev": 6,
   "category": "seafood",
   "first_seen": "2026-12-02",
+  "generated_at": "2026-11-29T22:44:46+00:00",
   "icon": "plate",
-  "image": null,
+  "image": "bcb769608301.webp",
   "ingredients": "salmon, canola/olive oil blend, blackening spices (paprika, onion powder, garlic powder, cayenne pepper, oregano leaf, thyme, salt, pepper)",
   "is_station": false,
+  "judge": {
+   "at": "2026-11-29T22:44:46+00:00",
+   "judge": "gemma-4-26b-a4b-it",
+   "seen": "A seared salmon fillet served over a bed of grains with green leaves."
+  },
   "last_seen": "2026-12-02",
   "min_order": 0,
+  "model": "sdxl",
   "name": "Blackened Salmon",
   "needs_image": true,
   "negative": "pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 0,
   "prompt": "Blackened Salmon, delicate flaky fish fillet or fresh seafood, glistening glaze, made with salmon, blackening spices, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt_rev": 9,
+  "seed": 3166136672,
   "station_only": false,
   "tags": []
  },

@@ -2090,20 +2090,20 @@
  },
  "10bb493b0083": {
   "avoid": [
+   "cilantro",
+   "fresh herbs",
+   "leafy greens",
+   "cabbage",
+   "peanuts",
    "shrimp",
    "dried shrimp",
-   "peanuts",
    "meat",
-   "chicken",
-   "beef",
-   "pork",
-   "fish",
    "noodles",
    "broth"
   ],
   "checks": [
    {
-    "q": "Is the dish a salad of shredded green papaya?",
+    "q": "Is the main item a green papaya salad?",
     "yes": true
    },
    {
@@ -2116,13 +2116,13 @@
    }
   ],
   "dish": "Thai green papaya salad",
-  "look": "mound of crisp julienned pale green papaya threads, thin orange shredded carrots, short pieces of bright green beans, finely chopped red chilis, flecks of minced garlic, lightly glistening translucent dressing",
+  "look": "shredded green papaya threads, julienned pale translucent papaya strands, thin bright orange carrot slivers, short cut green bean pieces, chopped red chili peppers, minced garlic flecks, light glistening dressing",
   "model": "gemini-3.6-flash",
   "name": "Thai Green Papaya Salad (Som Tum)",
   "rev": 6,
-  "revisions": 0,
+  "revisions": 1,
   "vessel": "bowl",
-  "written_at": "2026-11-28T12:13:49+00:00"
+  "written_at": "2026-11-29T23:00:25+00:00"
  },
  "10c2fdd01e6c": {
   "avoid": [
@@ -5755,6 +5755,41 @@
   "revisions": 1,
   "vessel": "plate",
   "written_at": "2026-11-13T12:24:27+00:00"
+ },
+ "25f84a7f366e": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "bacon",
+   "refried beans",
+   "raw beans"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food cooked beans in sauce?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat, chicken, or seafood?",
+    "yes": false
+   },
+   {
+    "q": "Are the beans mashed into a smooth paste?",
+    "yes": false
+   }
+  ],
+  "dish": "pinto bean stew",
+  "look": "tender whole pinto beans in a rich brown sauce, tossed with diced zucchini, yellow corn, red bell pepper cubes, diced carrots, sprinkled with sliced green onions",
+  "model": "gemini-3.6-flash",
+  "name": "Cumin Spiced Pinto Beans",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-11-29T22:14:49+00:00"
  },
  "2666d3b7effb": {
   "avoid": [
@@ -31659,6 +31694,39 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-18T08:10:17+00:00"
+ },
+ "bcb769608301": {
+  "avoid": [
+   "white fish",
+   "chicken",
+   "raw fish",
+   "sushi",
+   "soup",
+   "stew",
+   "salmon steak"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a fillet of fish?",
+    "yes": true
+   },
+   {
+    "q": "Is the fish raw like sushi?",
+    "yes": false
+   },
+   {
+    "q": "Is the fish white-fleshed?",
+    "yes": false
+   }
+  ],
+  "dish": "blackened salmon fillet",
+  "look": "a thick charred salmon fillet, dark spiced blackened crust on top, bright pink flaky interior visible at the tender sides, glistening surface, crisp sear",
+  "model": "gemini-3.6-flash",
+  "name": "Blackened Salmon",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-11-29T22:14:49+00:00"
  },
  "bd38b15afa09": {
   "avoid": [
