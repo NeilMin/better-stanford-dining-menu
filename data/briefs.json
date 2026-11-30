@@ -731,6 +731,42 @@
   "vessel": "bowl",
   "written_at": "2026-10-07T12:50:41+00:00"
  },
+ "05a022e73798": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "burrito",
+   "pita bread",
+   "thick pancake",
+   "curry soup"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a thin folded crisp crepe containing filling?",
+    "yes": true
+   },
+   {
+    "q": "Does the filling contain meat, chicken, or seafood?",
+    "yes": false
+   },
+   {
+    "q": "Is the food a wet curry served in a bowl?",
+    "yes": false
+   }
+  ],
+  "dish": "masala dosa",
+  "look": "a large crisp golden-brown folded dosa crepe, filled with yellow turmeric potato mash, green peas, diced onions, papery textured edges",
+  "model": "gemini-3.6-flash",
+  "name": "Aloo Bhaji Dosa",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-11-30T14:00:56+00:00"
+ },
  "05f91c62f0af": {
   "avoid": [
    "tofu",
@@ -2090,20 +2126,20 @@
  },
  "10bb493b0083": {
   "avoid": [
-   "cilantro",
-   "fresh herbs",
-   "leafy greens",
    "cabbage",
+   "daikon",
+   "bell peppers",
    "peanuts",
-   "shrimp",
    "dried shrimp",
+   "fresh shrimp",
    "meat",
-   "noodles",
-   "broth"
+   "chicken",
+   "pork",
+   "noodles"
   ],
   "checks": [
    {
-    "q": "Is the main item a green papaya salad?",
+    "q": "Is the main item a shredded vegetable salad?",
     "yes": true
    },
    {
@@ -2116,13 +2152,13 @@
    }
   ],
   "dish": "Thai green papaya salad",
-  "look": "shredded green papaya threads, julienned pale translucent papaya strands, thin bright orange carrot slivers, short cut green bean pieces, chopped red chili peppers, minced garlic flecks, light glistening dressing",
-  "model": "gemini-3.6-flash",
+  "look": "Som tum green papaya salad, shredded pale green and translucent green papaya strands, bruised pounded julienned papaya, thin shredded orange carrot threads, snapped blanched green bean segments, finely minced red thai chilis, crushed garlic specks, light glossy dressing",
+  "model": "gemini-3.7-flash",
   "name": "Thai Green Papaya Salad (Som Tum)",
   "rev": 6,
-  "revisions": 1,
+  "revisions": 2,
   "vessel": "bowl",
-  "written_at": "2026-11-29T23:00:25+00:00"
+  "written_at": "2026-11-30T15:07:09+00:00"
  },
  "10c2fdd01e6c": {
   "avoid": [
@@ -3484,6 +3520,41 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-09-29T00:31:05+00:00"
+ },
+ "199679f86b88": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "individual rolled enchiladas",
+   "burrito",
+   "taco"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a cut square of layered baked casserole?",
+    "yes": true
+   },
+   {
+    "q": "Does the casserole contain shredded meat or chicken?",
+    "yes": false
+   },
+   {
+    "q": "Are the enchiladas served as individual cylindrical rolled tortillas?",
+    "yes": false
+   }
+  ],
+  "dish": "enchilada casserole",
+  "look": "a square slice of baked layered casserole, visible corn tortilla layers, red enchilada sauce, bubbly melted monterey jack cheese, sprinkled crumbled cotija cheese",
+  "model": "gemini-3.6-flash",
+  "name": "Enchilada Casserole",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-11-30T14:00:56+00:00"
  },
  "19a6bcbf36d0": {
   "avoid": [
@@ -17560,6 +17631,43 @@
   "vessel": "plate",
   "written_at": "2026-09-27T07:48:48+00:00"
  },
+ "6b4381a77931": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "ham",
+   "bacon",
+   "fish",
+   "shrimp",
+   "taco",
+   "burrito",
+   "plain omelette"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food a sandwich made with a split crusty bun?",
+    "yes": true
+   },
+   {
+    "q": "Does the sandwich contain slices of ham, bacon, or beef?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish served as eggs on a plate without bread?",
+    "yes": false
+   }
+  ],
+  "dish": "Mexican egg torta",
+  "look": "a Mexican sandwich on a split toasted telera roll, filled with fluffy scrambled eggs, diced green bell peppers, chopped onions, melted cheese, spread of smooth dark refried beans, cilantro leaves",
+  "model": "gemini-3.6-flash",
+  "name": "Torta de huevos a la Mexicana",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-11-30T14:00:56+00:00"
+ },
  "6b4ced435bbc": {
   "avoid": [
    "chicken",
@@ -23288,6 +23396,39 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-11-17T00:18:35+00:00"
+ },
+ "8faa42339b28": {
+  "avoid": [
+   "beef",
+   "pork",
+   "burrito",
+   "taco",
+   "raw tortilla",
+   "tortilla chips",
+   "hard shell taco"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food rolled sauce-covered tortillas?",
+    "yes": true
+   },
+   {
+    "q": "Is the dish wrapped into a dry burrito?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a layered casserole bake?",
+    "yes": false
+   }
+  ],
+  "dish": "chicken enchiladas",
+  "look": "two rolled corn tortillas stuffed with shredded chicken, smothered in dark red salsa roja sauce, topped with melted cheddar cheese, sprinkled crumbled queso fresco, shredded lettuce garnish",
+  "model": "gemini-3.6-flash",
+  "name": "Enchiladas de Pollo en Salsa Rojo",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-11-30T14:00:56+00:00"
  },
  "8fb04e81fcd6": {
   "avoid": [
@@ -30911,6 +31052,39 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-31T09:52:27+00:00"
+ },
+ "b9dcfdeda796": {
+  "avoid": [
+   "soup",
+   "broth",
+   "deep-fried egg rolls",
+   "steamed bao buns",
+   "raw dough",
+   "pork",
+   "shrimp"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food crescent-shaped dumplings with pan-seared bottoms?",
+    "yes": true
+   },
+   {
+    "q": "Are the dumplings floating in a bowl of broth soup?",
+    "yes": false
+   },
+   {
+    "q": "Are the items long deep-fried spring rolls?",
+    "yes": false
+   }
+  ],
+  "dish": "chicken potstickers",
+  "look": "six crescent-shaped pan-fried dumplings, golden-brown crispy bottoms, soft pleated steamed tops, filled with minced chicken and cabbage, drizzled with dark soy sauce, flecks of minced garlic",
+  "model": "gemini-3.6-flash",
+  "name": "Chicken Potstickers",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-11-30T14:00:56+00:00"
  },
  "b9f9e6f892d4": {
   "avoid": [
