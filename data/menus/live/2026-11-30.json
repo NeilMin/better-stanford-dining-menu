@@ -1,6 +1,6 @@
 {
  "date": "2026-11-30",
- "scraped_at": "2026-11-30T05:52:23-08:00",
+ "scraped_at": "2026-11-30T21:50:49-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -1140,35 +1140,20 @@
      "order": 3
     },
     {
-     "name": "Lemony Garlic Green Beans",
-     "recipe_id": "LemonGarlicBeans1",
+     "name": "Pita Bread",
+     "recipe_id": "5278924",
      "description": "",
-     "ingredients": "green beans, garlic, lemon juice, lemon zest, canola/olive oil blend, salt, pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 4
-    },
-    {
-     "name": "Warm Pita",
-     "recipe_id": "3675181",
-     "description": "",
-     "ingredients": "whole wheat flour, enriched wheat flour, soybean, canola oil, sugar, salt, baking powder, yeast, blackstrap molasses, calcium propionate, sodium stearoyl lactylate, guar gum, amylase",
+     "ingredients": "enriched flour, soybean oil, corn syrup solids, guar gum, salt, sesame flour, soy flour, sugar, vegetable monoglycerides, diglycerides, vegetable l-cysteine, wheat enzymes, whole wheat flour, yeast",
      "allergens": [
+      "SESAME",
       "SOY",
       "WHEAT"
      ],
-     "trace_allergens": [
-      "EGG",
-      "TREENUTS"
-     ],
+     "trace_allergens": [],
      "tags": [
       "vegan"
      ],
-     "order": 5
+     "order": 4
     },
     {
      "name": "Greek Lemon Roasted Potatoes",
@@ -1181,7 +1166,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 6
+     "order": 5
     },
     {
      "name": "Mediterranean Bar",
@@ -1191,7 +1176,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 7
+     "order": 6
     },
     {
      "name": "Burger Bar",
@@ -1201,7 +1186,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 8
+     "order": 7
     },
     {
      "name": "Grilled Chicken",
@@ -1222,28 +1207,7 @@
       "WHEAT"
      ],
      "tags": [],
-     "order": 9
-    },
-    {
-     "name": "Grilled Vegan/Vegetarian",
-     "recipe_id": "13468741",
-     "description": "",
-     "ingredients": "chef's choice grilled vegan OR vegetarian option",
-     "allergens": [],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "SOY",
-      "TREENUTS",
-      "WHEAT"
-     ],
-     "tags": [],
-     "order": 10
+     "order": 8
     },
     {
      "name": "Handmade Pizza",
@@ -1258,7 +1222,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 11
+     "order": 9
     },
     {
      "name": "Panini Station",
@@ -1276,27 +1240,22 @@
       "TREENUTS"
      ],
      "tags": [],
-     "order": 12
+     "order": 10
     },
     {
-     "name": "Soup of the Day",
-     "recipe_id": "SoupoftheDay",
+     "name": "Sweet Citrus Salad",
+     "recipe_id": "5600237",
      "description": "",
-     "ingredients": "chef's choice soup of the day",
-     "allergens": [],
+     "ingredients": "baby spinach, oranges, dried cranberries, red onions, balsamic vinaigrette (balsamic vinegar [wine vinegar, grape juice], vegetable oil [soybean oil, canola oil, and/or olive oil], sugar, salt, garlic, dijon mustard [vinegar, mustard seed, salt, white wine, fruit pectin, spice], xanthan gum, mustard flour, parsley, artificial flavor)",
+     "allergens": [
+      "SOY"
+     ],
      "trace_allergens": [],
-     "tags": [],
-     "order": 13
-    },
-    {
-     "name": "Composed Salad",
-     "recipe_id": "123116546",
-     "description": "",
-     "ingredients": "chef's choice composed salad",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [],
-     "order": 14
+     "tags": [
+      "gluten-free",
+      "vegan"
+     ],
+     "order": 11
     },
     {
      "name": "Performance Bar",
@@ -1306,7 +1265,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 15
+     "order": 12
     },
     {
      "name": "Craveable Grains",
@@ -1319,7 +1278,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 16
+     "order": 13
     },
     {
      "name": "Flavor Forward Legumes",
@@ -1332,7 +1291,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 17
+     "order": 14
     },
     {
      "name": "Pasta Marinara",
@@ -1349,23 +1308,23 @@
      "tags": [
       "vegan"
      ],
-     "order": 18
+     "order": 15
     },
     {
-     "name": "Pesto Sauce",
-     "recipe_id": "6128910",
+     "name": "Creamy Marinara",
+     "recipe_id": "CreamyMar(lakeside)",
      "description": "",
-     "ingredients": "basil, canola oil, parmesan cheese (milk, bacterial culture, salt, microbial enzymes, extra virgin olive oil, garlic, salt, lemon juice concentrate, natural flavor, ascorbic acid, xanthan gum, soy lecithin, chamomile extract, rosemary extract)",
+     "ingredients": "tomatoes, tomato paste, cream, milk powder, butter, parmesan cheese, flour, soybean oil, sugar, salt, onion, garlic, spices, citric acid, natural flavor",
      "allergens": [
       "MILK",
-      "SOY"
+      "SOY",
+      "WHEAT"
      ],
      "trace_allergens": [],
      "tags": [
-      "gluten-free",
       "vegetarian"
      ],
-     "order": 19
+     "order": 16
     },
     {
      "name": "Penne Pasta (Gluten-Free)",
@@ -1378,7 +1337,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 20
+     "order": 17
     }
    ],
    "Dinner": [
@@ -1448,21 +1407,6 @@
      "order": 4
     },
     {
-     "name": "Yuca Fries",
-     "recipe_id": "3613270",
-     "description": "",
-     "ingredients": "yuca/cassava, mashed potato, vegetable palm oil, yuca/cassava starch, salt, dextrose, xanthan gum",
-     "allergens": [],
-     "trace_allergens": [
-      "MILK",
-      "SOY"
-     ],
-     "tags": [
-      "vegan"
-     ],
-     "order": 5
-    },
-    {
      "name": "Grilled Cajun Steak Protein Bowl",
      "recipe_id": "GSPB99",
      "description": "",
@@ -1485,7 +1429,7 @@
      "tags": [
       "gluten-free"
      ],
-     "order": 6
+     "order": 5
     },
     {
      "name": "Seasonal Steamed Vegetables",
@@ -1498,38 +1442,20 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 7
+     "order": 6
     },
     {
-     "name": "Herb Roasted Sweet Potatoes",
-     "recipe_id": "5555274",
+     "name": "Herb Roasted Potatoes",
+     "recipe_id": "Herbroastpota17",
      "description": "",
-     "ingredients": "sweet potatoes, chives, thyme, rosemary, thyme, garlic, canola/olive oil blend, salt, pepper",
+     "ingredients": "rosemary, thyme, oregano, salt, black pepper, oil blend",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
       "gluten-free",
-      "vegan"
-     ],
-     "order": 8
-    },
-    {
-     "name": "Hush Puppies",
-     "recipe_id": "3383806",
-     "description": "",
-     "ingredients": "enriched flour, milk, egg, salt, onions, brown sugar",
-     "allergens": [
-      "EGG",
-      "MILK",
-      "WHEAT"
-     ],
-     "trace_allergens": [
-      "SOY"
-     ],
-     "tags": [
       "vegetarian"
      ],
-     "order": 9
+     "order": 7
     },
     {
      "name": "Creamy Mac & Cheese",
@@ -1544,7 +1470,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 10
+     "order": 8
     },
     {
      "name": "Panini Station",
@@ -1562,7 +1488,7 @@
       "TREENUTS"
      ],
      "tags": [],
-     "order": 11
+     "order": 9
     },
     {
      "name": "Soup of the Day",
@@ -1572,7 +1498,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 12
+     "order": 10
     },
     {
      "name": "Assorted Dinner Rolls",
@@ -1591,7 +1517,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 13
+     "order": 11
     },
     {
      "name": "Composed Salad",
@@ -1601,7 +1527,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 14
+     "order": 12
     },
     {
      "name": "Performance Bar",
@@ -1611,7 +1537,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 15
+     "order": 13
     },
     {
      "name": "Craveable Grains",
@@ -1624,7 +1550,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 16
+     "order": 14
     },
     {
      "name": "Flavor Forward Legumes",
@@ -1637,7 +1563,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 17
+     "order": 15
     },
     {
      "name": "Pasta Marinara",
@@ -1654,23 +1580,23 @@
      "tags": [
       "vegan"
      ],
-     "order": 18
+     "order": 16
     },
     {
-     "name": "Pesto Sauce",
-     "recipe_id": "6128910",
+     "name": "Creamy Pesto",
+     "recipe_id": "7728050",
      "description": "",
-     "ingredients": "basil, canola oil, parmesan cheese (milk, bacterial culture, salt, microbial enzymes, extra virgin olive oil, garlic, salt, lemon juice concentrate, natural flavor, ascorbic acid, xanthan gum, soy lecithin, chamomile extract, rosemary extract)",
+     "ingredients": "basil, canola oil, parmesan cheese (milk), olive oil, garlic, salt, lemon juice concentrate, natural flavor, xanthan gum, soy lecithin, chamomile extract, rosemary extract, white sauce (flour [wheat], butter, cream, milk powder, onion powder, white pepper, garlic, nutmeg, salt), parsley",
      "allergens": [
       "MILK",
-      "SOY"
+      "SOY",
+      "WHEAT"
      ],
      "trace_allergens": [],
      "tags": [
-      "gluten-free",
       "vegetarian"
      ],
-     "order": 19
+     "order": 17
     },
     {
      "name": "Penne Pasta (Gluten-Free)",
@@ -1683,7 +1609,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 20
+     "order": 18
     }
    ]
   },
@@ -4044,10 +3970,10 @@
      "order": 4
     },
     {
-     "name": "Steamed Jasmine Rice",
-     "recipe_id": "5134594",
+     "name": "White Rice Pilaf",
+     "recipe_id": "5080677",
      "description": "",
-     "ingredients": "jasmine rice, water, salt",
+     "ingredients": "white rice pilaf, carrot, onion, canola/olive oil blend, salt, white pepper, bay leaf, vegetable soup base",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
@@ -4057,19 +3983,6 @@
      "order": 5
     },
     {
-     "name": "Lemon Herb Roasted Potatoes",
-     "recipe_id": "5412489",
-     "description": "",
-     "ingredients": "potatoes, lemon juice, thyme, parsley, turmeric, lemon pepper, canola/olive oil blend, garlic, salt, pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 6
-    },
-    {
      "name": "Soup of the Day",
      "recipe_id": "SoupoftheDay",
      "description": "",
@@ -4077,7 +3990,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 7
+     "order": 6
     },
     {
      "name": "Composed Salad",
@@ -4087,7 +4000,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 8
+     "order": 7
     },
     {
      "name": "Performance Bar",
@@ -4097,7 +4010,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 9
+     "order": 8
     },
     {
      "name": "Craveable Grains",
@@ -4110,7 +4023,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 10
+     "order": 9
     },
     {
      "name": "Flavor Forward Legumes",
@@ -4123,7 +4036,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 11
+     "order": 10
     },
     {
      "name": "Alfredo Sauce",
@@ -4138,7 +4051,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 12
+     "order": 11
     },
     {
      "name": "Pasta",
@@ -4154,7 +4067,7 @@
      "tags": [
       "vegan"
      ],
-     "order": 13
+     "order": 12
     }
    ],
    "Dinner": [
