@@ -6,19 +6,19 @@ name: Daily menu refresh
 
 on:
   schedule:
-    # Four times a day. R&DE edits today's and the coming days' menus during
-    # the day -- the afternoon scrape found changed meals in days already on
-    # file every day in September 2026 -- so twice a day left the board wrong
-    # until dinner. GitHub starts scheduled runs late: in September 2026 the
-    # 08:30 UTC slot started around 13:30 and the 21:30 slot around 23:50. The
-    # slots are set against those delays, so each run should land about when
-    # it is useful (PDT; PST is an hour earlier):
-    #   03:17 UTC, 20:17 PT: tomorrow's edits, drawn overnight
-    #   08:17 UTC, 01:17 PT: the window rolls to a new day; lands before breakfast
-    #   15:17 UTC, 08:17 PT: lands before lunch
-    #   20:17 UTC, 13:17 PT: lands before dinner
-    # Off the hour and the half hour, where GitHub's scheduler is busiest.
-    - cron: "17 3,8,15,20 * * *"
+    # Every hour, asked for in volume because GitHub does not keep time.
+    # R&DE edits today's and the coming days' menus during the day -- the
+    # afternoon scrape found changed meals in days already on file every day
+    # in September 2026 -- so a board scraped only overnight is wrong by lunch.
+    # Four slots set against GitHub's usual delays were tried from 2026-09-28:
+    # by November GitHub started two of them a day, two to six hours late, and
+    # dropped the rest without an error, which its documentation allows. On
+    # 2026-12-01 the last scrape was twenty hours old and four services on the
+    # board were wrong. So the slots are many and evenly spread rather than
+    # placed: whichever GitHub keeps, there is one not far behind. A scrape
+    # that finds nothing new commits nothing. Off the hour, where GitHub's
+    # scheduler is busiest.
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 # A late run can start while the next one is still going; two scrapes
