@@ -1531,6 +1531,39 @@
   "vessel": "plate",
   "written_at": "2026-11-05T21:37:37+00:00"
  },
+ "0b4ec4585777": {
+  "avoid": [
+   "whole meat chunks",
+   "sliced meat",
+   "spaghetti",
+   "noodles",
+   "lasagna",
+   "chicken",
+   "pork"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a meat sauce?",
+    "yes": true
+   },
+   {
+    "q": "Is the meat in large whole chunks or slices?",
+    "yes": false
+   },
+   {
+    "q": "Is the meat chicken or pork?",
+    "yes": false
+   }
+  ],
+  "dish": "beef bolognese",
+  "look": "thick tomato-based sauce, hearty chunks of ground beef, small diced carrots and celery, flecks of herbs, rich red color",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Beef Bolognese Sauce",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-03T05:18:50+00:00"
+ },
  "0bc8919ce350": {
   "avoid": [
    "meat",
@@ -15159,6 +15192,41 @@
   "vessel": "bowl",
   "written_at": "2026-11-10T23:10:56+00:00"
  },
+ "59f85ecfd70f": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "rice",
+   "soup",
+   "raw beans"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item green beans?",
+    "yes": true
+   },
+   {
+    "q": "Is there meat or fish in the dish?",
+    "yes": false
+   },
+   {
+    "q": "Are the beans raw and crunchy looking?",
+    "yes": false
+   }
+  ],
+  "dish": "sauteed green beans",
+  "look": "bright green cooked beans, sliced bell peppers, crispy golden fried shallots, translucent onions, glistening with sauce",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Hawaiian Green Beans",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-03T05:18:50+00:00"
+ },
  "5a926099bc93": {
   "avoid": [
    "meat",
@@ -23916,6 +23984,40 @@
   "vessel": "bowl",
   "written_at": "2026-10-23T08:44:54+00:00"
  },
+ "92c80b40d285": {
+  "avoid": [
+   "skewers",
+   "wings",
+   "whole chicken",
+   "raw chicken",
+   "ground meat",
+   "beef",
+   "pork",
+   "fish"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item chicken?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken served on a skewer?",
+    "yes": false
+   },
+   {
+    "q": "Is the meat ground or minced?",
+    "yes": false
+   }
+  ],
+  "dish": "jerk chicken",
+  "look": "roasted chicken pieces, dark reddish-brown spicy jerk glaze, charred skin, moist meat, visible bits of pepper and spice in the sauce",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Garlicky Jerk Chicken",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-03T05:18:50+00:00"
+ },
  "9310285edc99": {
   "avoid": [
    "cheese",
@@ -24105,6 +24207,41 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-10T21:35:00+00:00"
+ },
+ "93c596bb9b26": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "rice",
+   "soup",
+   "dry vegetables"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item vegetables in a sauce?",
+    "yes": true
+   },
+   {
+    "q": "Is there meat or poultry in the dish?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a dry stir-fry without sauce?",
+    "yes": false
+   }
+  ],
+  "dish": "vegetable curry",
+  "look": "assorted cooked seasonal vegetables, creamy orange-tinted coconut milk sauce, thick sauce, visible spices",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Masala Vegetables",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-03T05:18:50+00:00"
  },
  "93d2e7846a94": {
   "avoid": [
@@ -40010,6 +40147,41 @@
   "vessel": "bowl",
   "written_at": "2026-10-15T08:38:16+00:00"
  },
+ "ec87905b873b": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "noodles",
+   "soup",
+   "raw rice"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item fried rice?",
+    "yes": true
+   },
+   {
+    "q": "Is there meat or seafood in the rice?",
+    "yes": false
+   },
+   {
+    "q": "Is the rice white and unseasoned?",
+    "yes": false
+   }
+  ],
+  "dish": "pineapple fried rice",
+  "look": "browned grains of rice, small yellow pineapple chunks, bright green peas, diced orange carrots, scrambled egg bits, flecks of green onion",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Hawaiian Fried Rice",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-03T05:18:50+00:00"
+ },
  "ecbc2cfda5cb": {
   "avoid": [
    "beef steak",
@@ -42872,6 +43044,40 @@
   "revisions": 1,
   "vessel": "bowl",
   "written_at": "2026-10-27T21:14:05+00:00"
+ },
+ "fbf5ad37e8cd": {
+  "avoid": [
+   "beef",
+   "chicken",
+   "lettuce",
+   "tomato",
+   "fries",
+   "wrap",
+   "sandwich with sliced meat",
+   "raw meat"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a burger patty in a bun?",
+    "yes": true
+   },
+   {
+    "q": "Is the patty made of sliced deli meat?",
+    "yes": false
+   },
+   {
+    "q": "Is the meat beef?",
+    "yes": false
+   }
+  ],
+  "dish": "pork burger",
+  "look": "a cooked pork patty, browned exterior, juicy texture, nestled inside a soft toasted bun, slightly glistening",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Hamburger Bun",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-03T05:18:50+00:00"
  },
  "fc2f8e08a917": {
   "avoid": [
