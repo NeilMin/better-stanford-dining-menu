@@ -13376,6 +13376,41 @@
   "vessel": "bowl",
   "written_at": "2026-09-27T05:20:07+00:00"
  },
+ "4e7cf253d68c": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "broth",
+   "soup",
+   "rice"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food fluffy couscous tossed with dried fruit?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat or seafood visible in the dish?",
+    "yes": false
+   },
+   {
+    "q": "Is the couscous served in a liquid broth or soup?",
+    "yes": false
+   }
+  ],
+  "dish": "fruited couscous salad",
+  "look": "fluffy steamed golden semolina couscous, tossed with plump dark raisins, dried ruby-red cranberries, finely diced sweet onions, scattered fresh chopped green mint leaves",
+  "model": "gemini-flash-latest",
+  "name": "Fruited Couscous",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-04T22:36:37+00:00"
+ },
  "4e7fbd0d3520": {
   "avoid": [
    "salmon",
@@ -24047,6 +24082,39 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-27T09:37:08+00:00"
+ },
+ "9039d7617cec": {
+  "avoid": [
+   "whole roast chicken",
+   "dry fried chicken",
+   "skewers",
+   "shrimp",
+   "beef",
+   "flatbread",
+   "noodles"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item poultry chunks in a yellow curry sauce?",
+    "yes": true
+   },
+   {
+    "q": "Is the meat dry-fried or grilled with no sauce?",
+    "yes": false
+   },
+   {
+    "q": "Is the protein red meat or seafood?",
+    "yes": false
+   }
+  ],
+  "dish": "chicken coconut curry",
+  "look": "bite-sized cooked chicken chunks, rich yellow coconut curry gravy, tender cubed potatoes, sliced orange carrots, diced red bell peppers, chopped green onions, thick savory stew",
+  "model": "gemini-flash-latest",
+  "name": "Coconut Curry Chicken",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-04T22:36:37+00:00"
  },
  "90df5dee67e5": {
   "avoid": [
@@ -42049,6 +42117,38 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-15T08:38:16+00:00"
+ },
+ "f1028830bf10": {
+  "avoid": [
+   "sliced steak",
+   "beef patties",
+   "noodles",
+   "raw meat",
+   "burger bun",
+   "chopsticks"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish a bowl of rice topped with minced meat?",
+    "yes": true
+   },
+   {
+    "q": "Is the meat served in large whole slices or steak cuts?",
+    "yes": false
+   },
+   {
+    "q": "Is the base of the dish noodles instead of rice?",
+    "yes": false
+   }
+  ],
+  "dish": "ground beef donburi",
+  "look": "steamed white rice, saucy crumbled browned ground beef, sliced dark shiitake mushrooms, soft-boiled egg halved with jammy yolk, thinly sliced fresh green scallions, glossy savory tamari glaze",
+  "model": "gemini-flash-latest",
+  "name": "Asian Beef Rice Bowl",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-04T22:36:37+00:00"
  },
  "f13bc4e91841": {
   "avoid": [
