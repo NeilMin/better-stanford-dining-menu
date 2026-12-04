@@ -62,6 +62,42 @@
   "vessel": "plate",
   "written_at": "2026-10-09T04:10:00+00:00"
  },
+ "001a21268638": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "tortilla chips",
+   "tacos",
+   "blended smooth salsa",
+   "cooked tomato sauce"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish a chunky salsa of diced tomatoes and fresh vegetables?",
+    "yes": true
+   },
+   {
+    "q": "Is the salsa blended smooth or cooked like a pasta sauce?",
+    "yes": false
+   },
+   {
+    "q": "Are there pieces of meat, poultry, or seafood in the bowl?",
+    "yes": false
+   }
+  ],
+  "dish": "pico de gallo",
+  "look": "a portion of fresh chunky salsa, diced ripe red tomatoes, finely chopped raw white onion, minced green serrano chilis, scattered chopped fresh cilantro, glistening natural juices",
+  "model": "gemini-3.6-flash",
+  "name": "Salsa Mexicana",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-04T15:51:12+00:00"
+ },
  "0049d73a4656": {
   "avoid": [
    "raw chicken",
@@ -25985,11 +26021,15 @@
    "ground beef",
    "battered fish sticks",
    "shredded beef",
-   "nachos"
+   "nachos",
+   "white sauce",
+   "cheese",
+   "avocado",
+   "shredded lettuce"
   ],
   "checks": [
    {
-    "q": "Are the main items soft corn tacos filled with flaked fish?",
+    "q": "Are the main items soft tacos filled with fish?",
     "yes": true
    },
    {
@@ -26002,13 +26042,13 @@
    }
   ],
   "dish": "fish tacos",
-  "look": "two soft warm corn tortillas, filled with flaky achiote-tinted white fish, crisp shredded green cabbage, finely diced white onions, lime wedges",
-  "model": "gemini-flash-latest",
+  "look": "two warm soft corn tortillas, filled with reddish achiote-marinated flaked white fish, crisp shredded green cabbage, finely diced white onions, served with lime wedges",
+  "model": "gemini-3.6-flash",
   "name": "Tacos de Pescado",
   "rev": 6,
-  "revisions": 0,
+  "revisions": 1,
   "vessel": "plate",
-  "written_at": "2026-12-04T06:02:10+00:00"
+  "written_at": "2026-12-04T16:16:16+00:00"
  },
  "9c2074f141e8": {
   "avoid": [
@@ -27499,6 +27539,42 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-12-04T06:29:18+00:00"
+ },
+ "a470021e4852": {
+  "avoid": [
+   "chip bag",
+   "packaging",
+   "dip",
+   "sandwich",
+   "burger",
+   "french fries",
+   "meat",
+   "chicken",
+   "beef",
+   "pork"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food potato chips?",
+    "yes": true
+   },
+   {
+    "q": "Is the food cut into long sticks like french fries?",
+    "yes": false
+   },
+   {
+    "q": "Are the potatoes whole or raw?",
+    "yes": false
+   }
+  ],
+  "dish": "kettle-cooked potato chips",
+  "look": "a heaping pile of thick-cut kettle potato chips, golden amber color, folded and curled wavy shapes, blistered bubbly surface texture, visible fine salt granules, rustic dark skin-on edges",
+  "model": "gemini-flash-latest",
+  "name": "Kettle Cooked Potato Chips",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-04T15:07:12+00:00"
  },
  "a4c19062c365": {
   "avoid": [
@@ -30935,6 +31011,41 @@
   "vessel": "plate",
   "written_at": "2026-10-10T08:41:25+00:00"
  },
+ "b57adc02bf83": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "french fries",
+   "potato chips",
+   "raw potatoes"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food mashed potatoes?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat, chicken, or fish in the dish?",
+    "yes": false
+   },
+   {
+    "q": "Are the potatoes fried like french fries or chips?",
+    "yes": false
+   }
+  ],
+  "dish": "mashed potatoes with chives",
+  "look": "a mound of smooth whipped white mashed potatoes, soft decorative swirls, shallow pool of melted yellow butter in the center, sprinkle of finely chopped fresh green chives",
+  "model": "gemini-3.6-flash",
+  "name": "Mashed Potatoes with Chives",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-04T15:37:00+00:00"
+ },
  "b5c82d78c302": {
   "avoid": [
    "chicken",
@@ -31388,6 +31499,38 @@
   "revisions": 1,
   "vessel": "plate",
   "written_at": "2026-09-27T05:00:57+00:00"
+ },
+ "b803ea841a40": {
+  "avoid": [
+   "ground beef",
+   "burger patty",
+   "skewers",
+   "raw meat",
+   "gravy soup",
+   "french fries"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item sliced seared steak?",
+    "yes": true
+   },
+   {
+    "q": "Is the meat ground or crumbled like mince?",
+    "yes": false
+   },
+   {
+    "q": "Is the beef raw or uncooked?",
+    "yes": false
+   }
+  ],
+  "dish": "strip steak with sautéed mushrooms",
+  "look": "thick slices of seared beef steak, dark caramelized crust, pink juicy interior, topped with crispy browned sliced mushrooms, soft golden onion strands, sprinkle of minced fresh parsley",
+  "model": "gemini-3.6-flash",
+  "name": "NY Steak & Crispy Mushrooms",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-04T15:37:00+00:00"
  },
  "b83eb4dece62": {
   "avoid": [
@@ -35034,9 +35177,9 @@
    "fish",
    "shrimp",
    "sandwich",
-   "cheese",
-   "patty",
-   "sliced bread"
+   "seeds",
+   "almonds",
+   "nuts"
   ],
   "checks": [
    {
@@ -35053,13 +35196,13 @@
    }
   ],
   "dish": "Dutch crunch roll",
-  "look": "golden-brown oval bread roll, distinctive mottled pattern of crispy crackled rice crust across top, soft baked sides, white flour dusting",
+  "look": "unsliced Dutch crunch bread roll, tiger bread, prominent deeply crackled and crazed mottled dark golden-brown rice-paste crust pattern across top surface, pale soft baked sides, single round roll",
   "model": "gemini-3.6-flash",
   "name": "Dutch Crunch Roll",
   "rev": 6,
-  "revisions": 0,
+  "revisions": 1,
   "vessel": "plate",
-  "written_at": "2026-12-04T06:31:25+00:00"
+  "written_at": "2026-12-04T16:47:57+00:00"
  },
  "cb302502718a": {
   "avoid": [
