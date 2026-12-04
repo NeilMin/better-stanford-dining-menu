@@ -652,7 +652,7 @@
    "seen": "A plate of scrambled yellow tofu mixed with broccoli, green beans, and carrots, topped with a parsley leaf."
   },
   "last_seen": "2026-12-09",
-  "min_order": 3,
+  "min_order": 1,
   "model": "sdxl",
   "name": "Tasty Tofu Scramble",
   "needs_image": true,
@@ -842,22 +842,22 @@
   "generated_at": "2026-11-10T13:39:58+00:00",
   "icon": "plate",
   "image": "05f91c62f0af.webp",
-  "ingredients": "ground chicken, hoisin sauce, fish sauce, vegetarian oyster sauce, soy sauce, Thai chili, Thai basil, cornstarch, salt, pepper",
+  "ingredients": "HALAL chicken, green beans, Thai basil, oil, garlic, coconut liquid aminos, mushroom seasoning, rice vinegar, Thai chili",
   "is_station": false,
   "judge": {
    "at": "2026-11-10T13:39:57+00:00",
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A white bowl filled with cooked chicken pieces and green beans in a dark sauce."
   },
-  "last_seen": "2026-11-20",
-  "min_order": 8,
+  "last_seen": "2026-12-04",
+  "min_order": 0,
   "model": "sdxl",
   "name": "Thai Basil Chicken",
   "needs_image": true,
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 0,
-  "prompt": "Thai Basil Chicken, tender cooked chicken, succulent poultry texture, made with ground chicken, hoisin sauce, soy sauce, Thai chili, Thai basil, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt": "Thai Basil Chicken, tender cooked chicken, succulent poultry texture, made with HALAL chicken, green beans, Thai basil, garlic, coconut liquid aminos, mushroom seasoning, Thai chili, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
   "prompt_rev": 9,
   "seed": 100235567,
   "station_only": false,
@@ -2636,7 +2636,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A plate of brown noodles topped with green pea pods, microgreens, and a lime wedge."
   },
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-11-12",
   "min_order": 5,
   "model": "sdxl",
   "name": "Tamarind Noodle (FloMo)",
@@ -8382,12 +8382,12 @@
  },
  "3102ecc52224": {
   "brief_rev": 6,
-  "category": "vegetarian",
+  "category": "vegan",
   "first_seen": "2026-09-16",
   "generated_at": "2026-09-16T19:29:14+00:00",
   "icon": "plate",
   "image": "3102ecc52224.webp",
-  "ingredients": "corn, butter (milk), salt",
+  "ingredients": "corn, canola/olive oil blend, salt",
   "is_station": false,
   "judge": {
    "at": "2026-09-27T08:24:40+00:00",
@@ -8402,13 +8402,13 @@
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, meat, pork, steak, beef, poultry, chicken, ribs, bacon, ham, sausage, barbecue meat, meat cuts, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 1,
-  "prompt": "Roasted Corn on the Cob, made with corn, butter, vegetarian, no meat, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt": "Roasted Corn on the Cob, made with corn, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
   "prompt_rev": 2,
   "seed": 822275269,
   "station_only": false,
   "tags": [
    "gluten-free",
-   "vegetarian"
+   "vegan"
   ]
  },
  "31378ddfb8a0": {
@@ -8425,7 +8425,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A plate of breaded fried chicken strips served with a small bowl of white dipping sauce."
   },
-  "last_seen": "2026-12-06",
+  "last_seen": "2026-12-04",
   "min_order": 0,
   "model": "sdxl",
   "name": "Chicken Tenders",
@@ -10881,7 +10881,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A plate of golden-brown breaded strips served with a side of creamy white sauce with green herbs."
   },
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-04",
   "min_order": 1,
   "model": "sdxl",
   "name": "Plant-Forward Tenders",
@@ -13308,7 +13308,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A plate of dark meat chunks in a thick sauce served alongside white rice and a large green leaf."
   },
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-10-27",
   "min_order": 0,
   "model": "sdxl",
   "name": "Coconut Chicken Rendang",
@@ -13779,6 +13779,26 @@
   "station_only": false,
   "tags": [
    "vegetarian"
+  ]
+ },
+ "4e7cf253d68c": {
+  "category": "vegan",
+  "first_seen": "2026-12-05",
+  "icon": "plate",
+  "image": null,
+  "ingredients": "couscous, onions, cranberries, pepper, raisins, canola/olive oil blend, lemon juice, mint, salt, pepper",
+  "is_station": false,
+  "last_seen": "2026-12-05",
+  "min_order": 5,
+  "name": "Fruited Couscous",
+  "needs_image": true,
+  "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
+  "placeholder": false,
+  "priority": 2,
+  "prompt": "Fruited Couscous, steamed fluffy cooked rice grains, glistening and tender, served warm in a ceramic bowl, made with couscous, onions, cranberries, raisins, mint, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "station_only": false,
+  "tags": [
+   "vegan"
   ]
  },
  "4e7fbd0d3520": {
@@ -15128,7 +15148,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A bowl of creamy off-white soup topped with herbs and seeds, served with pieces of yellow cauliflower."
   },
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-12-03",
   "min_order": 0,
   "model": "sdxl",
   "name": "Creamy Cauliflower Soup Bar",
@@ -19101,7 +19121,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A white plate filled with glazed chicken drumsticks garnished with fresh green herbs."
   },
-  "last_seen": "2026-10-19",
+  "last_seen": "2026-12-05",
   "min_order": 0,
   "model": "sdxl",
   "name": "Harissa Chicken",
@@ -19114,8 +19134,7 @@
   "seed": 1854560041,
   "station_only": false,
   "tags": [
-   "gluten-free",
-   "halal"
+   "gluten-free"
   ]
  },
  "6e9382f3e7ed": {
@@ -19448,7 +19467,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A pile of green beans mixed with minced meat in a dark sauce on a white plate."
   },
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-10-30",
   "min_order": 0,
   "model": "sdxl",
   "name": "Thai Basil Chicken (Branner)",
@@ -21538,7 +21557,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A plate of crispy fried rolls filled with shredded orange vegetables and green leafy vegetables."
   },
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-11-07",
   "min_order": 3,
   "model": "sdxl",
   "name": "Spring Rolls",
@@ -22065,7 +22084,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A plate of roasted halved potatoes garnished with fresh green herbs."
   },
-  "last_seen": "2026-11-30",
+  "last_seen": "2026-12-05",
   "min_order": 2,
   "model": "sdxl",
   "name": "Paprika Roasted Potatoes",
@@ -24900,6 +24919,26 @@
   "special": true,
   "station_only": false,
   "tags": []
+ },
+ "9039d7617cec": {
+  "category": "poultry",
+  "first_seen": "2026-12-04",
+  "icon": "plate",
+  "image": null,
+  "ingredients": "chicken, potatoes, onions, bell peppers, carrots, habanero chili, green onions, vegetable soup base (contains carrots, mushroom, celery), canola/olive oil blend, garlic, ginger, coconut milk, curry powder, allspice, thyme, turmeric, salt, pepper",
+  "is_station": false,
+  "last_seen": "2026-12-04",
+  "min_order": 0,
+  "name": "Coconut Curry Chicken",
+  "needs_image": true,
+  "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, clear water, clear broth, watery soup, plain boiled vegetables, dry un-sauced vegetables, clear water, clear broth, plain boiled vegetables, dry vegetables, dry cubes, dry vegetables sitting on paste, watery liquid, soup without curry, salad, raw vegetables, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
+  "placeholder": false,
+  "priority": 0,
+  "prompt": "Coconut Curry Chicken, tender chicken pieces in rich fragrant spiced sauce, made with chicken, potatoes, onions, bell peppers, carrots, habanero chili, green onions, vegetable soup base, appetizing food photography, served in a simple white ceramic bowl, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "station_only": false,
+  "tags": [
+   "gluten-free"
+  ]
  },
  "90df5dee67e5": {
   "brief_rev": 6,
@@ -31096,7 +31135,7 @@
   "image": "b02f5812d513.webp",
   "ingredients": "semolina flour, ricotta cheese (milk, whey, cream, vinegar, salt), romano cheese (milk, cheese culture, sea salt, enzymes), eggs, parmesan cheese (milk, cheese cultures, salt, enzymes), asiago cheese (milk, cheese culture, salt, enzymes), salt, dietary fiber, parsley, spices, garlic powder",
   "is_station": false,
-  "last_seen": "2026-09-22",
+  "last_seen": "2026-12-04",
   "min_order": 17,
   "model": "sdxl",
   "name": "Cheese Ravioli",
@@ -31109,8 +31148,7 @@
   "seed": 2955892754,
   "station_only": false,
   "tags": [
-   "vegetarian",
-   "halal"
+   "vegetarian"
   ]
  },
  "b0318fd4539a": {
@@ -36371,7 +36409,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "Slices of cooked eggplant in a dark sauce topped with chopped green herbs."
   },
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-11-06",
   "min_order": 1,
   "model": "sdxl",
   "name": "Eggplant with Black Bean Sauce",
@@ -40555,7 +40593,7 @@
   "ingredients": "romaine lettuce, kale, radish, tomato, roasted corn, balsamic vinaigrette (balsamic vinegar [wine vinegar, grape juice], vegetable oil [soybean oil, canola oil, and/or olive oil], sugar, salt, garlic, dijon mustard [vinegar, mustard seed, salt), fruit pectin, spice], xanthan gum, mustard flour, parsley, artificial flavor)",
   "is_station": false,
   "last_seen": "2026-12-04",
-  "min_order": 10,
+  "min_order": 9,
   "model": "sdxl",
   "name": "NorKale Salad",
   "needs_image": true,
@@ -41515,7 +41553,7 @@
   "generated_at": "2026-09-20T08:56:05+00:00",
   "icon": "plate",
   "image": "e98a1914f2cc.webp",
-  "ingredients": "chicken, oil, salt pepper, gochujang chili paste, liquid coconut aminos, ginger, garlic, sugar,",
+  "ingredients": "HALAL chicken, oil, salt pepper, gochujang chili paste, liquid coconut aminos, ginger, garlic, sugar,",
   "is_station": false,
   "judge": {
    "at": "2026-09-27T04:48:37+00:00",
@@ -41530,7 +41568,7 @@
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 0,
-  "prompt": "Korean Gochujang Chicken, tender cooked chicken, succulent poultry texture, made with chicken, salt pepper, gochujang chili paste, liquid coconut aminos, ginger, garlic, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt": "Korean Gochujang Chicken, tender cooked chicken, succulent poultry texture, made with HALAL chicken, salt pepper, gochujang chili paste, liquid coconut aminos, ginger, garlic, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
   "prompt_rev": 3,
   "seed": 3918141716,
   "station_only": false,
@@ -43234,6 +43272,24 @@
   "tags": [
    "vegetarian"
   ]
+ },
+ "f1028830bf10": {
+  "category": "beef",
+  "first_seen": "2026-12-04",
+  "icon": "plate",
+  "image": null,
+  "ingredients": "ground beef and mushroom blend, onions, green onions, kombu, shiitake mushrooms, mushroom seasoning, tamari sauce, sugar, seasoned rice vinegar, apple juice, water, steamed rice, eggs, canola/olive oil blend",
+  "is_station": false,
+  "last_seen": "2026-12-04",
+  "min_order": 0,
+  "name": "Asian Beef Rice Bowl",
+  "needs_image": true,
+  "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, lamb, mutton, chicken, chicken breast, turkey, raw rice, uncooked rice, dry rice grains, raw grains, sack of rice, paddy, field, raw rice, uncooked rice, dry rice grains, dry grains, uncooked, sack of rice, burlap sack, grain field, paddy, bulk rice, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
+  "placeholder": false,
+  "priority": 0,
+  "prompt": "Asian Beef Rice Bowl, tender cooked beef, succulent meat texture, rich caramelized sear, made with ground beef and mushroom blend, onions, green onions, kombu, shiitake mushrooms, mushroom seasoning, tamari sauce, seasoned rice vinegar, appetizing food photography, served in a simple white ceramic bowl, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "station_only": false,
+  "tags": []
  },
  "f11feb189299": {
   "category": "poultry",
@@ -45456,7 +45512,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "Two white bowls filled with a dark, smooth sauce."
   },
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-11-29",
   "min_order": 0,
   "model": "sdxl",
   "name": "Char Siu Sauce",
