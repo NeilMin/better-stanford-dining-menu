@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "scraped_at": "2026-12-02T21:00:32-08:00",
+ "scraped_at": "2026-12-03T21:56:54-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -534,24 +534,17 @@
    ],
    "Dinner": [
     {
-     "name": "Chicken Tenders",
-     "recipe_id": "3763205",
+     "name": "Creamy Cajun Chicken",
+     "recipe_id": "4369429",
      "description": "",
-     "ingredients": "[HALAL] chicken tenderloins, water, corn starch, sea salt, rice flour, pea protein isolate, dextrose, baking soda, yellow corn flour, cream of tartar, spice, sunflower oil, guar gum, soybean oil, fried in canola oil",
+     "ingredients": "chicken, bell pepper, onion, celery, cream, cajun spice, canola olive oil, tomato paste, salt, pepper",
      "allergens": [
-      "SOY"
-     ],
-     "trace_allergens": [
-      "COCONUT",
       "EGG",
-      "FISH",
       "MILK",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS",
+      "SOY",
       "WHEAT"
      ],
+     "trace_allergens": [],
      "tags": [],
      "order": 0
     },
@@ -1987,36 +1980,39 @@
    ],
    "Lunch": [
     {
-     "name": "Buttermilk Fried Chicken",
-     "recipe_id": "4980909",
+     "name": "Thai Basil Beef",
+     "recipe_id": "ThaiBasilBeef1",
      "description": "",
-     "ingredients": "[HALAL] chicken, flour (wheat), salt, pepper, buttermilk (milk), tarragon, parsley, blackening spice (paprika, onion powder, garlic powder, thyme, oregano, cayenne pepper, black pepper, salt), fried in canola oil",
+     "ingredients": "beef, green beans, Thai basil, canola/olive oil blend, garlic, tamari sauce, mushroom seasoning, rice vinegar, birds eye chili",
      "allergens": [
-      "MILK",
-      "WHEAT"
+      "SOY"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free"
+     ],
+     "order": 0
+    },
+    {
+     "name": "Stir Fried Eggplant",
+     "recipe_id": "5267332",
+     "description": "",
+     "ingredients": "eggplant, tamari, brown sugar, rice vinegar, sesame oil, crushed red pepper flakes, canola shortening",
+     "allergens": [
+      "SESAME",
+      "SOY"
      ],
      "trace_allergens": [
       "COCONUT",
       "EGG",
       "FISH",
+      "MILK",
       "PEANUTS",
-      "SESAME",
       "SHELLFISH",
-      "SOY",
-      "TREENUTS"
+      "TREENUTS",
+      "WHEAT"
      ],
-     "tags": [],
-     "order": 0
-    },
-    {
-     "name": "Grilled Portobello with Herb Sauce",
-     "recipe_id": "PortHerbSauce1",
-     "description": "",
-     "ingredients": "portobello mushrooms, parsley, garlic, lemon juice, thyme, oregano, dijon mustard, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
-     "trace_allergens": [],
      "tags": [
-      "gluten-free",
       "vegan"
      ],
      "order": 1
@@ -2048,10 +2044,10 @@
      "order": 3
     },
     {
-     "name": "Balsamic Brussels Sprouts",
-     "recipe_id": "4100849",
+     "name": "Steamed Bok Choy",
+     "recipe_id": "4182774",
      "description": "",
-     "ingredients": "brussels sprouts, canola/olive oil blend, salt, pepper, balsamic vinaigrette (canola oil, balsamic vinegar, water, dijon mustard, shallots, beet sugar, salt, pepper)",
+     "ingredients": "bok choy, salt",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
@@ -2061,25 +2057,34 @@
      "order": 4
     },
     {
-     "name": "Creamy Mac & Cheese",
-     "recipe_id": "4233582",
+     "name": "Vegetable Yakisoba",
+     "recipe_id": "5545292",
      "description": "",
-     "ingredients": "macaroni (wheat), cheese sauce (parmesan cheese, white cheddar cheese, fontina cheese, whole milk, butter, flour, Dijon mustard, onions, salt, nutmeg, bay leaf [milk, wheat])",
+     "ingredients": "ramen noodles (wheat), cabbage, carrots, onions, vegetarian oyster sauce (soy, wheat), A-1 steak sauce, ketchup, pickled ginger, mushrooms, mayonnaise (egg, soy), furikake seasoning (nori seaweed, sesame seeds, salt, sugar, korean red pepper, mushroom seasoning [sesame, tree nuts, wheat])",
      "allergens": [
-      "MILK",
+      "EGG",
+      "SESAME",
+      "SOY",
       "WHEAT"
      ],
-     "trace_allergens": [],
+     "trace_allergens": [
+      "COCONUT",
+      "FISH",
+      "MILK",
+      "PEANUTS",
+      "SHELLFISH",
+      "TREENUTS"
+     ],
      "tags": [
       "vegetarian"
      ],
      "order": 5
     },
     {
-     "name": "White Rice Pilaf",
-     "recipe_id": "5080677",
+     "name": "Steamed Rice",
+     "recipe_id": "5121297",
      "description": "",
-     "ingredients": "white rice pilaf, carrot, onion, canola/olive oil blend, salt, white pepper, bay leaf, vegetable soup base",
+     "ingredients": "white rice, salt",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
@@ -2089,16 +2094,20 @@
      "order": 6
     },
     {
-     "name": "Mushroom Gravy",
-     "recipe_id": "3104786",
+     "name": "Dim Sum",
+     "recipe_id": "DimSum1",
      "description": "",
-     "ingredients": "mushrooms, onions, garlic, canola/olive oil blend, balsamic vinegar, vegetarian soup base (contains celery, carrots), cornstarch, beet sugar, parsley, salt",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
+     "ingredients": "",
+     "allergens": [
+      "EGG",
+      "MILK",
+      "SESAME",
+      "SHELLFISH",
+      "SOY",
+      "WHEAT"
      ],
+     "trace_allergens": [],
+     "tags": [],
      "order": 7
     },
     {
@@ -2292,28 +2301,36 @@
    ],
    "Dinner": [
     {
-     "name": "Cuban Style Ropa Vieja",
-     "recipe_id": "CubanRopaVieja1",
+     "name": "Caribbean Jerk Chicken",
+     "recipe_id": "4932752",
      "description": "",
-     "ingredients": "[HALAL] beef, beef soup base, russet potatoes, green and red bell peppers, onions, garlic, green olives, tomatoes, tomato paste, oregano, cumin, bay leaf, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free"
+     "ingredients": "chicken, canola/olive oil blend, white vinegar, habanero chili, onions, thyme, allspice, cinnamon, ginger, molasses, tamari sauce, salt, pepper",
+     "allergens": [
+      "SOY"
      ],
+     "trace_allergens": [
+      "COCONUT",
+      "EGG",
+      "FISH",
+      "MILK",
+      "PEANUTS",
+      "SESAME",
+      "SHELLFISH",
+      "TREENUTS",
+      "WHEAT"
+     ],
+     "tags": [],
      "order": 0
     },
     {
-     "name": "Plant-Forward \"Beef\" Ropa Vieja",
-     "recipe_id": "Plant-Forward Ropa1",
+     "name": "Jamaican Jerk Jackfruit",
+     "recipe_id": "3927334",
      "description": "",
-     "ingredients": "plant-forward gardein beef (soy, wheat), veggie soup base, potatoes, green bell peppers, carrots, onions, celery, olive oil, tomatoes, garlic, tomato paste, canola/olive oil blend, bay leaf, cumin, salt, pepper",
-     "allergens": [
-      "SOY",
-      "WHEAT"
-     ],
+     "ingredients": "jackfruit, jackfruit marinade (Scotch bonnet peppers, green onions, allspice, fresh thyme, garlic, ginger, white onion, salt, black pepper), sweet potatoes, carrots, bell peppers, onions, jackfruit sauce (Scotch bonnet peppers, allspice, fresh thyme, green onions, garlic, ginger, onion, apple cider vinegar, brown sugar, black pepper)",
+     "allergens": [],
      "trace_allergens": [],
      "tags": [
+      "gluten-free",
       "vegan"
      ],
      "order": 1
@@ -3220,6 +3237,46 @@
       "vegan"
      ],
      "order": 10
+    },
+    {
+     "name": "Pork Chile Verde",
+     "recipe_id": "1211200",
+     "description": "",
+     "ingredients": "pork, oil, garlic, onion tomatillo, jalapeno, cilantro, bay leaf, oregano, cumin, chicken base",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free"
+     ],
+     "order": 11
+    },
+    {
+     "name": "Frijoles Maneados",
+     "recipe_id": "3889121",
+     "description": "",
+     "ingredients": "pinto beans, white onions, butter, colorado chile, milk, cheese, salt",
+     "allergens": [
+      "MILK"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free",
+      "vegetarian"
+     ],
+     "order": 12
+    },
+    {
+     "name": "Arroz Blanco",
+     "recipe_id": "3841732",
+     "description": "",
+     "ingredients": "long-grain white rice, water, onions, garlic, vegetable soup base, olive/canola oil blend, salt",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free",
+      "vegan"
+     ],
+     "order": 13
     }
    ]
   },

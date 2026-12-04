@@ -1,6 +1,6 @@
 {
  "date": "2026-12-06",
- "scraped_at": "2026-12-02T21:00:32-08:00",
+ "scraped_at": "2026-12-03T21:56:54-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -1862,34 +1862,34 @@
      "order": 4
     },
     {
-     "name": "Assorted Dinner Rolls",
-     "recipe_id": "5344600",
+     "name": "Hawaiian Roll",
+     "recipe_id": "5805958",
      "description": "",
-     "ingredients": "unbleached wheat flour, malted barley flour, sour culture, salt, yeast, sesame seeds, amaranth, poppy seeds, whole wheat flour, dark rye flour, malt powder (milk), honey, extra virgin olive oil, semolina (wheat), wheat germ",
+     "ingredients": "enriched flour, sugar, liquid sugar, butter, eggs, potato flour, yeast, whey, nonfat milk, soy flour, salt, degerminated yellow corn flour, wheat gluten, sodium stearoyl lactylate, datem, monocalcium phosphate, wheat flour, calcium sulfate, sodium silicoaluminate, ascorbic acid, ammonium sulfate, wheat starch, sorbitan monostearate, enzymes, microcrystalline cellulose, calcium silicate",
      "allergens": [
+      "EGG",
       "MILK",
-      "SESAME",
+      "SOY",
       "WHEAT"
      ],
-     "trace_allergens": [
-      "SOY",
-      "TREENUTS"
-     ],
+     "trace_allergens": [],
      "tags": [
       "vegetarian"
      ],
      "order": 5
     },
     {
-     "name": "Mashed Potatoes with Olive Oil",
-     "recipe_id": "4784631",
+     "name": "Garlic Mashed Potatoes",
+     "recipe_id": "5280474",
      "description": "",
-     "ingredients": "potatoes, olive oil, salt, pepper, paprika, garlic",
-     "allergens": [],
+     "ingredients": "potatoes, cream, butter (milk), canola/olive oil blend, garlic, salt, pepper",
+     "allergens": [
+      "MILK"
+     ],
      "trace_allergens": [],
      "tags": [
       "gluten-free",
-      "vegan"
+      "vegetarian"
      ],
      "order": 6
     },
@@ -2074,17 +2074,25 @@
    ],
    "Dinner": [
     {
-     "name": "Enchiladas de Pollo en Salsa Rojo",
-     "recipe_id": "4954004",
+     "name": "Crispy Cod Fish Tacos",
+     "recipe_id": "5515269",
      "description": "",
-     "ingredients": "corn tortilla, chicken, lettuce, chicken tinga sauce (chipotle pepper, bell peppers, pasilla chili, onions, tomatoes, garlic), canola oil, salsa roja (tomatoes, jalapeno, garlic, cilantro, lime juice, onions, dearbol chili pepper, sugar, puya chili pepper, kosher salt), cheddar cheese, monterey jack cheese, queso fresco, black pepper",
+     "ingredients": "battered cod (cod, wheat flour, canola oil, corn flour, whey (milk), sugar, turmeric, paprika, salt, white pepper, black pepper)",
      "allergens": [
-      "MILK"
+      "FISH",
+      "MILK",
+      "SOY",
+      "WHEAT"
      ],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free"
+     "trace_allergens": [
+      "COCONUT",
+      "EGG",
+      "PEANUTS",
+      "SESAME",
+      "SHELLFISH",
+      "TREENUTS"
      ],
+     "tags": [],
      "order": 0
     },
     {
@@ -3190,6 +3198,49 @@
    ],
    "Lunch": [
     {
+     "name": "Spinach Quiche",
+     "recipe_id": "3982410",
+     "description": "",
+     "ingredients": "eggs, heavy whipping cream, carrageenan, milk, cream cheese, xanthan gum, carob bean gum, guar gum, nutmeg, spinach, gruyere cheese, onion, pie dough (bread flour [bleached wheat flour, azodicarbonamide]), shortening (palm oil, soybean oil, vegetable mono/diglycerides, soy lecithin), salt, black pepper",
+     "allergens": [
+      "EGG",
+      "MILK",
+      "SOY",
+      "WHEAT"
+     ],
+     "trace_allergens": [
+      "COCONUT",
+      "SESAME",
+      "TREENUTS"
+     ],
+     "tags": [
+      "vegetarian"
+     ],
+     "order": 0
+    },
+    {
+     "name": "Sun-Dried Tomato Gruyere Quiche",
+     "recipe_id": "5349806",
+     "description": "",
+     "ingredients": "eggs, heavy whipping cream, carrageenan, milk, cream cheese, xanthan gum, carob bean gum, nutmeg, sun-dried tomatoes, gruyere cheese, onion, pie dough (bread flour [bleached wheat flour, azodicarbonamide]), shortening (palm oil, soybean oil, vegetable mono/diglycerides, soy lecithin), salt, black pepper",
+     "allergens": [
+      "EGG",
+      "MILK",
+      "SOY",
+      "WHEAT"
+     ],
+     "trace_allergens": [
+      "COCONUT",
+      "PEANUTS",
+      "SESAME",
+      "TREENUTS"
+     ],
+     "tags": [
+      "vegetarian"
+     ],
+     "order": 1
+    },
+    {
      "name": "Seasonal Steamed Vegetables",
      "recipe_id": "5561366",
      "description": "",
@@ -3200,7 +3251,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 0
+     "order": 2
     },
     {
      "name": "Seasonal Vegetable Board",
@@ -3213,7 +3264,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 1
+     "order": 3
     },
     {
      "name": "Grilled Chicken",
@@ -3234,7 +3285,7 @@
       "WHEAT"
      ],
      "tags": [],
-     "order": 2
+     "order": 4
     },
     {
      "name": "Panini Station",
@@ -3252,7 +3303,7 @@
       "TREENUTS"
      ],
      "tags": [],
-     "order": 3
+     "order": 5
     },
     {
      "name": "Soup of the Day",
@@ -3262,7 +3313,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 4
+     "order": 6
     },
     {
      "name": "Composed Salad",
@@ -3272,7 +3323,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 5
+     "order": 7
     },
     {
      "name": "Performance Bar",
@@ -3282,7 +3333,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 6
+     "order": 8
     },
     {
      "name": "Craveable Grains",
@@ -3295,7 +3346,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 7
+     "order": 9
     },
     {
      "name": "Flavor Forward Legumes",
@@ -3308,7 +3359,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 8
+     "order": 10
     },
     {
      "name": "Tri Color Cheese Tortellini",
@@ -3322,7 +3373,7 @@
      ],
      "trace_allergens": [],
      "tags": [],
-     "order": 9
+     "order": 11
     },
     {
      "name": "Pasta Alfredo",
@@ -3339,7 +3390,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 10
+     "order": 12
     },
     {
      "name": "Penne Pasta (Gluten-Free)",
@@ -3352,7 +3403,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 11
+     "order": 13
     }
    ],
    "Dinner": [
