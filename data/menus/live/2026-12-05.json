@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "scraped_at": "2026-12-05T06:21:27-08:00",
+ "scraped_at": "2026-12-05T14:18:49-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -1023,36 +1023,19 @@
      "order": 3
     },
     {
-     "name": "Braised Green Beans & Caramelized Onions",
-     "recipe_id": "GreenBeanCarmOn1",
+     "name": "Butter Rice",
+     "recipe_id": "ButterRice1",
      "description": "",
-     "ingredients": "green beans, onions, vegetable soup base, garlic, thyme, parsley, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
+     "ingredients": "rice, butter (milk), and salt",
+     "allergens": [
+      "MILK"
+     ],
      "trace_allergens": [],
      "tags": [
       "gluten-free",
-      "vegan"
-     ],
-     "order": 4
-    },
-    {
-     "name": "Crepe Station",
-     "recipe_id": "crepestation(lake)",
-     "description": "",
-     "ingredients": "",
-     "allergens": [
-      "COCONUT",
-      "EGG",
-      "MILK",
-      "PEANUTS",
-      "SOY",
-      "TREENUTS"
-     ],
-     "trace_allergens": [],
-     "tags": [
       "vegetarian"
      ],
-     "order": 5
+     "order": 4
     },
     {
      "name": "Scrambled Eggs",
@@ -1076,105 +1059,52 @@
      "tags": [
       "vegetarian"
      ],
+     "order": 5
+    },
+    {
+     "name": "Turkey Sausage Patty",
+     "recipe_id": "5961158",
+     "description": "",
+     "ingredients": "turkey, salt, dextrose, spice, spice extractives, hydrolyzed corn protein, citric acid, rosemary extract, calcium lactate",
+     "allergens": [],
+     "trace_allergens": [
+      "WHEAT"
+     ],
+     "tags": [],
      "order": 6
     },
     {
-     "name": "Double Smoked Bacon",
-     "recipe_id": "5781155",
+     "name": "Hash Brown Patty",
+     "recipe_id": "6350846",
      "description": "",
-     "ingredients": "bacon, salt, sugar, sodium phosphate, sodium erythorbate, sodium nitrite",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free"
-     ],
-     "order": 7
-    },
-    {
-     "name": "Meatless Sausage Patty",
-     "recipe_id": "5683548",
-     "description": "",
-     "ingredients": "coconut oil, pea protein, canola oil, natural flavors, dried yeast, rice protein, chicory root fiber, pea fiber, methylcellulose, yeast extract, apple extract, pomegranate extract, salt, vinegar, lemon juice, sunflower lecithin, beet juice extract, carrot",
+     "ingredients": "potatoes, oil (canola oil, corn oil, cottonseed oil, palm oil, soybean oil, or sunflower oil), salt, onion powder, natural flavor, dextrose, disodium dihydrogen pyrophosphate",
      "allergens": [
-      "COCONUT"
+      "SOY"
      ],
      "trace_allergens": [],
      "tags": [
       "gluten-free",
       "vegan"
      ],
-     "order": 8
+     "order": 7
     },
     {
-     "name": "Tater Tots",
-     "recipe_id": "6105956",
+     "name": "Honey Butter Biscuit",
+     "recipe_id": "5930228",
      "description": "",
-     "ingredients": "potatoes, oil (canola oil, soybean oil, cottonseed oil, sunflower oil, or corn oil), dextrose, natural flavor, salt, sodium acid pyrophosphate, fried in canola oil",
-     "allergens": [
-      "SOY"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS",
-      "WHEAT"
-     ],
-     "tags": [
-      "vegan"
-     ],
-     "order": 9
-    },
-    {
-     "name": "Buttermilk Biscuits & Gravy",
-     "recipe_id": "3067945",
-     "description": "",
-     "ingredients": "buttermilk biscuit (flour [wheat], shortening, buttermilk powder [milk], sugar, baking powder, salt), caramelized onion gravy (onions, vegetable soup base, canola/olive oil blend, thyme, bay leaf, butter [milk], flour [wheat], salt, pepper)",
+     "ingredients": "buttermilk biscuit (enriched bleached flour [wheat], shortening [palm oil, monoglycerides, diglycerides, polysorbate 60], buttermilk powder, sugar, baking powder, salt), honey, butter (milk)",
      "allergens": [
       "MILK",
       "WHEAT"
      ],
      "trace_allergens": [
-      "COCONUT",
       "EGG",
-      "FISH",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "SOY",
-      "TREENUTS"
+      "SESAME"
      ],
      "tags": [
       "vegetarian"
      ],
-     "order": 10
-    },
-    {
-     "name": "Turkey Monte Cristo",
-     "recipe_id": "TMC99",
-     "description": "",
-     "ingredients": "wheat, turkey, egg, strawberry jam, cheese, powder sugar",
-     "allergens": [
-      "EGG",
-      "MILK",
-      "SOY",
-      "WHEAT",
-      "TRACEALLERGENS"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "FISH",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS"
-     ],
-     "tags": [],
-     "order": 11
+     "order": 8
     },
     {
      "name": "Omelet Station",
@@ -1196,7 +1126,7 @@
       "WHEAT"
      ],
      "tags": [],
-     "order": 12
+     "order": 9
     },
     {
      "name": "Composed Salad",
@@ -1206,7 +1136,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 13
+     "order": 10
     },
     {
      "name": "Performance Bar",
@@ -1216,7 +1146,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 14
+     "order": 11
     },
     {
      "name": "Craveable Grains",
@@ -1229,7 +1159,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 15
+     "order": 12
     },
     {
      "name": "Flavor Forward Legumes",
@@ -1242,13 +1172,13 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 16
+     "order": 13
     },
     {
-     "name": "Creamy Pesto",
-     "recipe_id": "7728050",
+     "name": "Creamy Marinara",
+     "recipe_id": "CreamyMar(lakeside)",
      "description": "",
-     "ingredients": "basil, canola oil, parmesan cheese (milk), olive oil, garlic, salt, lemon juice concentrate, natural flavor, xanthan gum, soy lecithin, chamomile extract, rosemary extract, white sauce (flour [wheat], butter, cream, milk powder, onion powder, white pepper, garlic, nutmeg, salt), parsley",
+     "ingredients": "tomatoes, tomato paste, cream, milk powder, butter, parmesan cheese, flour, soybean oil, sugar, salt, onion, garlic, spices, citric acid, natural flavor",
      "allergens": [
       "MILK",
       "SOY",
@@ -1258,7 +1188,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 17
+     "order": 14
     },
     {
      "name": "Pasta Marinara",
@@ -1275,7 +1205,7 @@
      "tags": [
       "vegan"
      ],
-     "order": 18
+     "order": 15
     },
     {
      "name": "Penne Pasta (Gluten-Free)",
@@ -1288,7 +1218,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 19
+     "order": 16
     }
    ],
    "Dinner": [
@@ -2530,10 +2460,10 @@
      "order": 1
     },
     {
-     "name": "Seasonal Steamed Vegetables",
-     "recipe_id": "5561366",
+     "name": "Braised Greens",
+     "recipe_id": "4265515",
      "description": "",
-     "ingredients": "seasonal vegetables, salt",
+     "ingredients": "collard greens and/or mustard greens onions, vegetable soup base (contains celery, carrot, mushrooms), apple cider vinegar, garlic, brown sugar, mustard seeds, red pepper flakes, canola/olive oil blend, salt, pepper",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
@@ -2543,10 +2473,10 @@
      "order": 2
     },
     {
-     "name": "Seasonal Vegetable Board",
-     "recipe_id": "4503514",
+     "name": "Red Beans & Rice",
+     "recipe_id": "3362452",
      "description": "",
-     "ingredients": "seasonal roasted vegetables with olive/canola oil blend, salt, pepper",
+     "ingredients": "rice, kidney beans, onions, garlic, parsley, bell peppers, hot sauce, tomato puree, tomato paste, thyme, oregano, cayenne pepper, salt",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
@@ -2556,64 +2486,10 @@
      "order": 3
     },
     {
-     "name": "Braised Green Beans & Caramelized Onions",
-     "recipe_id": "GreenBeanCarmOn1",
+     "name": "Panini Station",
+     "recipe_id": "4532805",
      "description": "",
-     "ingredients": "green beans, onions, vegetable soup base, garlic, thyme, parsley, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 4
-    },
-    {
-     "name": "Creamy Grits with Cheddar Cheese",
-     "recipe_id": "5548756",
-     "description": "",
-     "ingredients": "corn grits, cheddar cheese, unsalted butter, cream, salt, pepper",
-     "allergens": [
-      "MILK"
-     ],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegetarian"
-     ],
-     "order": 5
-    },
-    {
-     "name": "Cheesy Vegan Grits",
-     "recipe_id": "VgnChzGrits1",
-     "description": "",
-     "ingredients": "stone-ground grits, vegetable soup base, vegan butter, vegan cheese, nutritional yeast, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 6
-    },
-    {
-     "name": "Charred Corn & Herb Salad",
-     "recipe_id": "CharrCorHerbSal1",
-     "description": "",
-     "ingredients": "corn, red onions, cilantro, parsley, lime juice, jalapeños, garlic, cumin, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 7
-    },
-    {
-     "name": "Turkey Panini w/Avocado",
-     "recipe_id": "5701862",
-     "description": "",
-     "ingredients": "turkey, avocado, sundried tomato, onion, butter, swiss cheese, arugula, chipotle aioli (mayonnaise, garlic, chipotle peppers, lemon, red wine vinegar, sherry vinegar), ciabatta bread",
+     "ingredients": "(assorted) breads (egg, soy, wheat), cheeses (milk), deli meats, lettuce, tomatoes, and onions",
      "allergens": [
       "EGG",
       "MILK",
@@ -2622,38 +2498,10 @@
      ],
      "trace_allergens": [
       "COCONUT",
-      "FISH",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
       "TREENUTS"
      ],
      "tags": [],
-     "order": 8
-    },
-    {
-     "name": "Grilled Eggplant Pesto Panini",
-     "recipe_id": "4800905",
-     "description": "",
-     "ingredients": "ciabatta bread, eggplant, bell peppers, basil pesto, smoked provolone, balsamic vinaigrette (canola oil, balsamic vinegar, dijon mustard, shallots, beet sugar, salt, pepper)",
-     "allergens": [
-      "MILK",
-      "SOY",
-      "WHEAT"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS"
-     ],
-     "tags": [
-      "vegetarian"
-     ],
-     "order": 9
+     "order": 4
     },
     {
      "name": "Soup of the Day",
@@ -2663,7 +2511,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 10
+     "order": 5
     },
     {
      "name": "Composed Salad",
@@ -2673,7 +2521,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 11
+     "order": 6
     },
     {
      "name": "Performance Bar",
@@ -2683,7 +2531,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 12
+     "order": 7
     },
     {
      "name": "Craveable Grains",
@@ -2696,7 +2544,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 13
+     "order": 8
     },
     {
      "name": "Flavor Forward Legumes",
@@ -2709,23 +2557,22 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 14
+     "order": 9
     },
     {
-     "name": "Creamy Pesto",
-     "recipe_id": "7728050",
+     "name": "Sundried Tomato Tortellini",
+     "recipe_id": "5323544",
      "description": "",
-     "ingredients": "basil, canola oil, parmesan cheese (milk), olive oil, garlic, salt, lemon juice concentrate, natural flavor, xanthan gum, soy lecithin, chamomile extract, rosemary extract, white sauce (flour [wheat], butter, cream, milk powder, onion powder, white pepper, garlic, nutmeg, salt), parsley",
+     "ingredients": "sundried tomato pesto, cheese tortellini (durum wheat flour, ricotta cheese, bread crumbs, romano cheese made from sheep's milk [contains rennet], parmesan cheese, eggs, salt, spices, parsley flakes, nutmeg), shallots, basil, parmesan cheese, canola/olive oil blend, garlic, salt, pepper",
      "allergens": [
+      "EGG",
       "MILK",
       "SOY",
       "WHEAT"
      ],
      "trace_allergens": [],
-     "tags": [
-      "vegetarian"
-     ],
-     "order": 15
+     "tags": [],
+     "order": 10
     },
     {
      "name": "Pasta Marinara",
@@ -2742,7 +2589,7 @@
      "tags": [
       "vegan"
      ],
-     "order": 16
+     "order": 11
     },
     {
      "name": "Penne Pasta (Gluten-Free)",
@@ -2755,7 +2602,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 17
+     "order": 12
     }
    ],
    "Dinner": [
@@ -3847,25 +3694,15 @@
    ],
    "Lunch": [
     {
-     "name": "Sweet & Spicy BBQ Chicken",
-     "recipe_id": "5773326",
+     "name": "North Carolina BBQ Chicken",
+     "recipe_id": "6627271",
      "description": "",
-     "ingredients": "chicken, tamari, vinegar, black pepper, yellow onions, lemon juice, scallions, red chile flakes, annatto seeds, sprite, sazon goya (garlic, coriander seeds, cumin, oregano, annatto seeds, achiote), finadene sauce (lemon juice, tamari, onions, hot peppers, cherry tomatoes, cucumbers)",
-     "allergens": [
-      "SOY"
+     "ingredients": "chicken, honey, dijon mustard, canola/olive oil blend, apple cider vinegar, brown sugar, salt, pepper, allergy-friendly bbq sauce (molasses, ketchup, liquid smoke, chili powder, ginger, garlic, chipotle pepper, dijon mustard, salt, pepper, apple cider vinegar, lemon juice)",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free"
      ],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS",
-      "WHEAT"
-     ],
-     "tags": [],
      "order": 0
     },
     {
@@ -3951,16 +3788,6 @@
      "order": 6
     },
     {
-     "name": "Soup of the Day",
-     "recipe_id": "SoupoftheDay",
-     "description": "",
-     "ingredients": "chef's choice soup of the day",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [],
-     "order": 7
-    },
-    {
      "name": "Composed Salad",
      "recipe_id": "123116546",
      "description": "",
@@ -3968,7 +3795,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 8
+     "order": 7
     },
     {
      "name": "Performance Bar",
@@ -3978,7 +3805,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 9
+     "order": 8
     },
     {
      "name": "Craveable Grains",
@@ -3991,7 +3818,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 10
+     "order": 9
     },
     {
      "name": "Flavor Forward Legumes",
@@ -4004,23 +3831,22 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 11
+     "order": 10
     },
     {
-     "name": "Creamy Pesto",
-     "recipe_id": "7728050",
+     "name": "Marinara Sauce",
+     "recipe_id": "3612835",
      "description": "",
-     "ingredients": "basil, canola oil, parmesan cheese (milk), olive oil, garlic, salt, lemon juice concentrate, natural flavor, xanthan gum, soy lecithin, chamomile extract, rosemary extract, white sauce (flour [wheat], butter, cream, milk powder, onion powder, white pepper, garlic, nutmeg, salt), parsley",
+     "ingredients": "italian tomatoes, diced tomatoes, fresh onions, extra virgin olive oil, garlic, sea salt, oregano, black pepper",
      "allergens": [
-      "MILK",
-      "SOY",
-      "WHEAT"
+      "SOY"
      ],
      "trace_allergens": [],
      "tags": [
-      "vegetarian"
+      "gluten-free",
+      "vegan"
      ],
-     "order": 12
+     "order": 11
     },
     {
      "name": "Pasta",
@@ -4036,7 +3862,7 @@
      "tags": [
       "vegan"
      ],
-     "order": 13
+     "order": 12
     }
    ],
    "Dinner": [

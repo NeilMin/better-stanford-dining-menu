@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "scraped_at": "2026-12-05T06:21:27-08:00",
+ "scraped_at": "2026-12-05T14:18:49-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -4020,26 +4020,42 @@
    ],
    "Lunch": [
     {
-     "name": "Nashville Chicken with Pickled Veggies",
-     "recipe_id": "5118804",
+     "name": "Chicken with Ginger Scallion Oil",
+     "recipe_id": "4353442",
      "description": "",
-     "ingredients": "Buttermilk Fried Chicken (chicken, buttermilk marinade [buttermilk, tarragon, parsley, blackening spice, salt]), hot sauce, flour, honey, sugar, butter, cayenne pepper, pickled vegetables (thyme, canola oil, sugar, cauliflower, onions, cinnamon, garlic, apple cider vinegar, jalapenos, carrots, allspice, turmeric, salt, pepper), smoked paprika, garlic powder, salt, pepper, fried in canola oil",
+     "ingredients": "chicken, tamari sauce, green onions, ginger, garlic, mushroom seasoning, red chili, canola/olive oil blend, salt, pepper",
      "allergens": [
-      "MILK",
+      "SOY"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free"
+     ],
+     "order": 0
+    },
+    {
+     "name": "Spicy Fried Cauliflower",
+     "recipe_id": "5372905",
+     "description": "",
+     "ingredients": "cauliflower, flour, hot sauce, brown sugar, plant-based \"butter\" spread (contains sunflower lecithin), paprika, black pepper, bread crumbs, chipotle pepper, cayenne pepper, garlic powder, celery salt, baking powder, cornstarch, flaxseed meal, salt, pickles, canola oil, oat milk",
+     "allergens": [
+      "SOY",
       "WHEAT"
      ],
      "trace_allergens": [
       "COCONUT",
       "EGG",
       "FISH",
+      "MILK",
       "PEANUTS",
       "SESAME",
       "SHELLFISH",
-      "SOY",
       "TREENUTS"
      ],
-     "tags": [],
-     "order": 0
+     "tags": [
+      "vegan"
+     ],
+     "order": 1
     },
     {
      "name": "Seasonal Steamed Vegetables",
@@ -4052,7 +4068,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 1
+     "order": 2
     },
     {
      "name": "Seasonal Vegetable Board",
@@ -4065,35 +4081,41 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 2
-    },
-    {
-     "name": "Steamed Jasmine Rice",
-     "recipe_id": "5134594",
-     "description": "",
-     "ingredients": "jasmine rice, water, salt",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
      "order": 3
     },
     {
-     "name": "Creamy Mac & Cheese",
-     "recipe_id": "4233582",
+     "name": "Butter Rice",
+     "recipe_id": "ButterRice1",
      "description": "",
-     "ingredients": "macaroni (wheat), cheese sauce (parmesan cheese, white cheddar cheese, fontina cheese, whole milk, butter, flour, Dijon mustard, onions, salt, nutmeg, bay leaf [milk, wheat])",
+     "ingredients": "rice, butter (milk), and salt",
+     "allergens": [
+      "MILK"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free",
+      "vegetarian"
+     ],
+     "order": 4
+    },
+    {
+     "name": "Garlic Bread",
+     "recipe_id": "5398769",
+     "description": "",
+     "ingredients": "french baguette (wheat), unsalted butter (milk), garlic, parsley",
      "allergens": [
       "MILK",
       "WHEAT"
      ],
-     "trace_allergens": [],
+     "trace_allergens": [
+      "EGG",
+      "SOY",
+      "TREENUTS"
+     ],
      "tags": [
       "vegetarian"
      ],
-     "order": 4
+     "order": 5
     },
     {
      "name": "Soup of the Day",
@@ -4103,7 +4125,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 5
+     "order": 6
     },
     {
      "name": "Composed Salad",
@@ -4113,7 +4135,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 6
+     "order": 7
     },
     {
      "name": "Performance Bar",
@@ -4123,7 +4145,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 7
+     "order": 8
     },
     {
      "name": "Craveable Grains",
@@ -4136,7 +4158,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 8
+     "order": 9
     },
     {
      "name": "Flavor Forward Legumes",
@@ -4149,7 +4171,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 9
+     "order": 10
     },
     {
      "name": "Pasta Marinara",
@@ -4166,7 +4188,7 @@
      "tags": [
       "vegan"
      ],
-     "order": 10
+     "order": 11
     }
    ],
    "Dinner": [

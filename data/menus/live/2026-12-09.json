@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "scraped_at": "2026-12-05T06:21:27-08:00",
+ "scraped_at": "2026-12-05T14:18:49-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -4114,13 +4114,15 @@
    ],
    "Lunch": [
     {
-     "name": "Italian Herb-Crusted Chicken Cutlets",
-     "recipe_id": "ItalHerbCutlet1",
+     "name": "Battered Fried Fish",
+     "recipe_id": "5576094",
      "description": "",
-     "ingredients": "[HALAL] chicken, breadcrumbs (wheat), parmesan cheese (milk), eggs, all-purpose flour (wheat), garlic, parsley, dried oregano, dried basil, dried thyme, olive/canola oil blend, salt, black pepper",
+     "ingredients": "pollock, tempura batter, panko bread crumbs, canola shortening, cabbage, salsa mexicana (tomatoes, serrano chili, onions, cilantro, lime juice, canola/olive oil blend, salt) chipotle mayo (mexican crema, chipotle peppers, lime)",
      "allergens": [
       "EGG",
+      "FISH",
       "MILK",
+      "SOY",
       "WHEAT"
      ],
      "trace_allergens": [],
@@ -4128,18 +4130,26 @@
      "order": 0
     },
     {
-     "name": "Eggplant Parmesan",
-     "recipe_id": "4464496",
+     "name": "Fried Eggplant & Chips",
+     "recipe_id": "4278771",
      "description": "",
-     "ingredients": "eggplant, mushrooms, onions, marinara sauce (soy), bread crumbs (wheat), mozzarella cheese & parmesan cheese (milk), canola/olive oil blend, oregano, pepper",
+     "ingredients": "eggplant, flour (wheat), cornstarch, baking powder, nori, garlic, canola/olive oil blend, french fry (potatoes, vegetable oil [canola, palm, soybean, sunflower], modified food starch [potato, corn], rice flour, salt, dextrin, sugar, garlic powder, black pepper, natural flavor, onion powder, dextrose, xanthan gum), salt, pepper, fried in canola oil",
      "allergens": [
-      "MILK",
       "SOY",
       "WHEAT"
      ],
-     "trace_allergens": [],
+     "trace_allergens": [
+      "COCONUT",
+      "EGG",
+      "FISH",
+      "MILK",
+      "PEANUTS",
+      "SESAME",
+      "SHELLFISH",
+      "TREENUTS"
+     ],
      "tags": [
-      "vegetarian"
+      "vegan"
      ],
      "order": 1
     },
@@ -4170,49 +4180,42 @@
      "order": 3
     },
     {
-     "name": "Roasted Zucchini & Cherry Tomatoes",
-     "recipe_id": "RoastZuccCherTom1",
+     "name": "Garlic Fries",
+     "recipe_id": "6417374",
      "description": "",
-     "ingredients": "zucchini, cherry tomatoes, garlic, parmesan cheese (milk), dried oregano, dried basil, olive/canola oil blend, salt, black pepper",
-     "allergens": [
-      "MILK"
+     "ingredients": "french fries, garlic, parsley, canola/olive oil blend, canola shortening",
+     "allergens": [],
+     "trace_allergens": [
+      "COCONUT",
+      "EGG",
+      "FISH",
+      "MILK",
+      "PEANUTS",
+      "SESAME",
+      "SHELLFISH",
+      "SOY",
+      "TREENUTS",
+      "WHEAT"
      ],
-     "trace_allergens": [],
      "tags": [
-      "gluten-free",
-      "vegetarian"
+      "vegan"
      ],
      "order": 4
     },
     {
-     "name": "Fettuccini Alfredo",
-     "recipe_id": "5683556-1",
+     "name": "Creamy Mac & Cheese",
+     "recipe_id": "4233582",
      "description": "",
-     "ingredients": "fettuccini (wheat), milk, heavy cream (milk), parmesan cheese, butter (milk), flour (wheat), garlic, olive/canola oil blend, salt, black pepper",
+     "ingredients": "macaroni (wheat), cheese sauce (parmesan cheese, white cheddar cheese, fontina cheese, whole milk, butter, flour, Dijon mustard, onions, salt, nutmeg, bay leaf [milk, wheat])",
      "allergens": [
       "MILK",
       "WHEAT"
      ],
-     "trace_allergens": [
-      "EGG"
-     ],
+     "trace_allergens": [],
      "tags": [
       "vegetarian"
      ],
      "order": 5
-    },
-    {
-     "name": "Garlic & Herb Roasted Potatoes",
-     "recipe_id": "GarHerbPots1",
-     "description": "",
-     "ingredients": "potatoes, garlic, parsley, rosemary, thyme, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 6
     },
     {
      "name": "Soup of the Day",
@@ -4222,7 +4225,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 7
+     "order": 6
     },
     {
      "name": "Composed Salad",
@@ -4232,7 +4235,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 8
+     "order": 7
     },
     {
      "name": "Performance Bar",
@@ -4242,7 +4245,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 9
+     "order": 8
     },
     {
      "name": "Craveable Grains",
@@ -4255,7 +4258,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 10
+     "order": 9
     },
     {
      "name": "Flavor Forward Legumes",
@@ -4268,23 +4271,24 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 11
+     "order": 10
     },
     {
-     "name": "Pesto Sauce",
-     "recipe_id": "6128910",
+     "name": "Pasta Marinara",
+     "recipe_id": "5095708",
      "description": "",
-     "ingredients": "basil, canola oil, parmesan cheese (milk, bacterial culture, salt, microbial enzymes, extra virgin olive oil, garlic, salt, lemon juice concentrate, natural flavor, ascorbic acid, xanthan gum, soy lecithin, chamomile extract, rosemary extract)",
+     "ingredients": "pasta (wheat), marinara sauce (soy), canola/olive oil blend",
      "allergens": [
-      "MILK",
-      "SOY"
+      "SOY",
+      "WHEAT"
      ],
-     "trace_allergens": [],
+     "trace_allergens": [
+      "EGG"
+     ],
      "tags": [
-      "gluten-free",
-      "vegetarian"
+      "vegan"
      ],
-     "order": 12
+     "order": 11
     }
    ],
    "Dinner": [
