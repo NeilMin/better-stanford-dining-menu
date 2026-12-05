@@ -26976,6 +26976,41 @@
   "vessel": "bowl",
   "written_at": "2026-10-05T10:46:18+00:00"
  },
+ "9fc448974c4a": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "chicken wings",
+   "raw cauliflower",
+   "french fries"
+  ],
+  "checks": [
+   {
+    "q": "Are the main items crispy fried battered cauliflower florets?",
+    "yes": true
+   },
+   {
+    "q": "Does the dish contain bone-in chicken wings or real meat?",
+    "yes": false
+   },
+   {
+    "q": "Does the cauliflower appear raw and uncoated?",
+    "yes": false
+   }
+  ],
+  "dish": "Nashville hot fried cauliflower",
+  "look": "golden-brown battered fried cauliflower florets, craggy crispy crust, glazed with glossy spicy red chile sauce, round green dill pickle chips on top",
+  "model": "gemini-flash-latest",
+  "name": "Spicy Fried Cauliflower",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T22:23:50+00:00"
+ },
  "9fc7014a8431": {
   "avoid": [
    "meat",
@@ -30557,6 +30592,42 @@
   "vessel": "plate",
   "written_at": "2026-10-02T10:04:59+00:00"
  },
+ "b1f4622c8aef": {
+  "avoid": [
+   "spaghetti",
+   "penne",
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "meatballs",
+   "raw pasta"
+  ],
+  "checks": [
+   {
+    "q": "Is the pasta ring-shaped stuffed tortellini?",
+    "yes": true
+   },
+   {
+    "q": "Is the pasta long noodles like spaghetti or straight tubes like penne?",
+    "yes": false
+   },
+   {
+    "q": "Are there visible meatballs or chunks of meat on the pasta?",
+    "yes": false
+   }
+  ],
+  "dish": "tortellini with sun-dried tomato pesto",
+  "look": "plump ring-shaped cheese tortellini, rustic orange-red sun-dried tomato pesto glaze, dark flecks of dried tomato, finely grated parmesan cheese, ribbons of fresh green basil",
+  "model": "gemini-flash-latest",
+  "name": "Sundried Tomato Tortellini",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-05T22:23:50+00:00"
+ },
  "b21b97379996": {
   "avoid": [
    "meat",
@@ -32119,6 +32190,38 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-10-13T20:50:13+00:00"
+ },
+ "ba27e63e152b": {
+  "avoid": [
+   "boneless wings",
+   "chicken tenders",
+   "french fries",
+   "red buffalo sauce",
+   "celery sticks",
+   "raw chicken"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish composed of cooked bone-in chicken wings?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken boneless strips or nuggets?",
+    "yes": false
+   },
+   {
+    "q": "Is the sauce bright red like buffalo sauce?",
+    "yes": false
+   }
+  ],
+  "dish": "chicken wings with green sauce",
+  "look": "crispy browned chicken wings, drumettes and flats, coated with thick pastel-green cilantro jalapeno crema sauce, golden-brown blistered skin, specks of chopped herbs",
+  "model": "gemini-flash-latest",
+  "name": "Chicken Wings with Green Sauce",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T22:23:50+00:00"
  },
  "ba352d0b24ee": {
   "avoid": [
@@ -40050,6 +40153,41 @@
   "vessel": "plate",
   "written_at": "2026-10-02T10:09:55+00:00"
  },
+ "e5996cae8dea": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "andouille sausage",
+   "bacon",
+   "dry uncooked beans"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish cooked red kidney beans served with white rice?",
+    "yes": true
+   },
+   {
+    "q": "Are there sliced sausages or chunks of meat in the dish?",
+    "yes": false
+   },
+   {
+    "q": "Is it a clear broth soup?",
+    "yes": false
+   }
+  ],
+  "dish": "Louisiana red beans and rice",
+  "look": "tender simmered dark-red kidney beans, thick savory reddish-brown bean gravy, finely chopped bell peppers, fluffy mound of steamed long-grain white rice, minced green parsley garnish",
+  "model": "gemini-flash-latest",
+  "name": "Red Beans & Rice",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-05T22:23:50+00:00"
+ },
  "e5b335e732a5": {
   "avoid": [
    "meat",
@@ -41633,6 +41771,38 @@
   "vessel": "plate",
   "written_at": "2026-10-21T09:04:04+00:00"
  },
+ "ef10f88b4fae": {
+  "avoid": [
+   "fried chicken",
+   "breaded cutlet",
+   "noodle soup",
+   "rice bowl",
+   "raw chicken",
+   "skewers"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item sliced cooked chicken?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken crispy, breaded, or deep-fried?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a soup or noodle dish?",
+    "yes": false
+   }
+  ],
+  "dish": "ginger scallion chicken",
+  "look": "sliced tender poached chicken, pale golden skin, glistening spooned minced scallion and ginger relish, thin dark tamari sauce pool, fine slivers of red chili",
+  "model": "gemini-flash-latest",
+  "name": "Chicken with Ginger Scallion Oil",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T22:23:50+00:00"
+ },
  "ef1552985343": {
   "avoid": [
    "tortilla",
@@ -41985,6 +42155,38 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-16T18:54:33+00:00"
+ },
+ "eff6c5e93196": {
+  "avoid": [
+   "patatas bravas",
+   "french fries",
+   "potato wedges",
+   "chicken nuggets",
+   "raw meat",
+   "shredded chicken"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a portion of roasted bone-in chicken?",
+    "yes": true
+   },
+   {
+    "q": "Is the plate primarily filled with fried potatoes?",
+    "yes": false
+   },
+   {
+    "q": "Is the meat shredded or minced?",
+    "yes": false
+   }
+  ],
+  "dish": "Spanish roast chicken with bravas sauce",
+  "look": "roasted chicken quarter, crisp golden-brown skin, thick spicy red-orange bravas sauce drizzled across the top, glossy finish, charred savory edges",
+  "model": "gemini-flash-latest",
+  "name": "Roasted Chicken with Bravas Sauce",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T22:23:50+00:00"
  },
  "f0173d429d11": {
   "avoid": [
