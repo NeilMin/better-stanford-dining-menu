@@ -10202,6 +10202,42 @@
   "vessel": "plate",
   "written_at": "2026-09-27T05:33:17+00:00"
  },
+ "3c4b887fa7b0": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "soup",
+   "noodles",
+   "rice",
+   "curry bowl"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food pan-seared or stir-fried tofu cubes?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat, chicken, or seafood visible?",
+    "yes": false
+   },
+   {
+    "q": "Is the tofu submerged in a broth or soup?",
+    "yes": false
+   }
+  ],
+  "dish": "stir-fried turmeric tofu",
+  "look": "golden yellow tofu cubes, pan-seared crispy edges, sauteed red bell pepper strips, sliced yellow onions, wilted dark green thai basil leaves, glossy light savory sauce coating",
+  "model": "gemini-flash-latest",
+  "name": "Roasted Turmeric Tofu",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T04:24:38+00:00"
+ },
  "3c4c777a6541": {
   "avoid": [
    "raw chicken",
@@ -17650,6 +17686,41 @@
   "vessel": "bowl",
   "written_at": "2026-09-26T23:12:45+00:00"
  },
+ "69c4c2d46c43": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "noodles",
+   "soup",
+   "rice bowl"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item glazed tofu cubes with pineapple and vegetables?",
+    "yes": true
+   },
+   {
+    "q": "Is there visible meat, poultry, or seafood?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a soup or watery broth?",
+    "yes": false
+   }
+  ],
+  "dish": "sweet and sour tofu",
+  "look": "crispy golden fried tofu cubes, coated in glossy reddish-orange sweet and sour glaze, chunks of yellow pineapple, sauteed red bell pepper squares, sliced carrots, scattered chopped green onions",
+  "model": "gemini-flash-latest",
+  "name": "Sweet & Sour Tofu",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T04:24:38+00:00"
+ },
  "69dd99e63b55": {
   "avoid": [
    "meat",
@@ -23670,6 +23741,43 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-30T12:56:00+00:00"
+ },
+ "8f00389e40df": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "raw cabbage",
+   "whole head of cabbage",
+   "rice",
+   "noodles",
+   "soup"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food stir-fried or sauteed napa cabbage?",
+    "yes": true
+   },
+   {
+    "q": "Is the cabbage raw and uncut like a whole head?",
+    "yes": false
+   },
+   {
+    "q": "Are there pieces of meat, poultry, or seafood mixed in?",
+    "yes": false
+   }
+  ],
+  "dish": "stir-fried garlic napa cabbage",
+  "look": "tender wilted napa cabbage leaves and crisp thick white stems, glossy sheen, minced browned garlic bits, thin ginger matchsticks interspersed throughout",
+  "model": "gemini-flash-latest",
+  "name": "Garlic Napa Cabbage",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-05T04:24:38+00:00"
  },
  "8f0329f6beea": {
   "avoid": [
@@ -30974,6 +31082,39 @@
   "vessel": "plate",
   "written_at": "2026-09-27T06:03:50+00:00"
  },
+ "b471a8bfd4c6": {
+  "avoid": [
+   "rice",
+   "curry sauce",
+   "soup",
+   "pita bread",
+   "raw chicken",
+   "skewers",
+   "drumstick bucket"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item roasted bone-in chicken?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken submerged in a soup or curry gravy?",
+    "yes": false
+   },
+   {
+    "q": "Is the chicken raw or pale white?",
+    "yes": false
+   }
+  ],
+  "dish": "turmeric yogurt roasted chicken",
+  "look": "roasted bone-in chicken thighs, vibrant yellow-orange turmeric spice marinade, caramelized charred spots on skin, glistening roasted juices, sprinkle of fresh chopped cilantro",
+  "model": "gemini-flash-latest",
+  "name": "Turmeric Roasted Chicken",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T04:24:38+00:00"
+ },
  "b475ab3bada9": {
   "avoid": [
    "raw chicken",
@@ -36284,6 +36425,42 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-09-30T10:02:25+00:00"
+ },
+ "ced5b9c8b10c": {
+  "avoid": [
+   "meat",
+   "bacon",
+   "sausage",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "raw bread",
+   "sandwich fillings",
+   "savory eggs"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food golden-brown slices of French toast?",
+    "yes": true
+   },
+   {
+    "q": "Are there savory breakfast meats like bacon or sausage on the plate?",
+    "yes": false
+   },
+   {
+    "q": "Does the bread look like plain untoasted sandwich slices?",
+    "yes": false
+   }
+  ],
+  "dish": "French toast",
+  "look": "two thick slices of golden-brown French toast, egg-battered, subtle golden yellow hue, toasted crust, dusting of powdered sugar, small pat of butter melting on top",
+  "model": "gemini-flash-latest",
+  "name": "Summer French Toast",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-05T04:24:38+00:00"
  },
  "ced668d6aecc": {
   "avoid": [
