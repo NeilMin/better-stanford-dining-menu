@@ -2603,6 +2603,42 @@
   "vessel": "plate",
   "written_at": "2026-11-29T12:54:13+00:00"
  },
+ "127de209fdec": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "bacon",
+   "sausage",
+   "waffles",
+   "crepes"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food a stack of pancakes?",
+    "yes": true
+   },
+   {
+    "q": "Is the dish a waffle or a crepe?",
+    "yes": false
+   },
+   {
+    "q": "Are there breakfast meats like bacon or sausage present?",
+    "yes": false
+   }
+  ],
+  "dish": "blueberry pancakes",
+  "look": "a stack of three thick golden-brown multigrain pancakes, visible whole dark blue blueberries baked inside, textured grain flecks, a square pat of melting yellow butter on top, purple blueberry juice dripping down the side",
+  "model": "gemini-3.6-flash",
+  "name": "Multigrain Blueberry Pancakes",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-06T14:04:35+00:00"
+ },
  "12913259bfbe": {
   "avoid": [
    "sandwich bun",
