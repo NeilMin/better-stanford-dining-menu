@@ -2918,20 +2918,30 @@
   ]
  },
  "127de209fdec": {
+  "brief_rev": 6,
   "category": "vegetarian",
   "first_seen": "2026-12-12",
+  "generated_at": "2026-12-07T04:12:40+00:00",
   "icon": "plate",
-  "image": null,
+  "image": "127de209fdec.webp",
   "ingredients": "multigrain pancake mix, blueberries, butter, canola/olive oil blend",
   "is_station": false,
+  "judge": {
+   "at": "2026-12-07T04:12:40+00:00",
+   "judge": "gemma-4-26b-a4b-it",
+   "seen": "A stack of pancakes topped with blueberries and a purple syrup, served on a white plate with extra blueberries around the base."
+  },
   "last_seen": "2026-12-12",
   "min_order": 8,
+  "model": "sdxl",
   "name": "Multigrain Blueberry Pancakes",
   "needs_image": true,
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 2,
   "prompt": "Multigrain Blueberry Pancakes, made with multigrain pancake mix, blueberries, butter, vegetarian, no meat, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt_rev": 9,
+  "seed": 310239753,
   "station_only": false,
   "tags": [
    "vegetarian"
@@ -42732,6 +42742,16 @@
   "placeholder": false,
   "priority": 2,
   "prompt": "Crunchy Corn Taco Shell, made with lime, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "rejected": {
+   "at": "2026-12-07T05:54:47+00:00",
+   "brief_rev": 6,
+   "failed": [
+    "Are the shells filled with meat, cheese, or other ingredients?"
+   ],
+   "pictures": 4,
+   "seen": "Five crispy corn taco shells filled with corn kernels and cilantro on a white plate.",
+   "tries": 1
+  },
   "station_only": false,
   "tags": [
    "gluten-free",

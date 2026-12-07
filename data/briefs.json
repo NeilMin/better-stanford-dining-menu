@@ -41563,6 +41563,42 @@
   "vessel": "plate",
   "written_at": "2026-11-29T12:53:45+00:00"
  },
+ "ee074d7bdd83": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "cheese",
+   "fillings",
+   "stuffed taco",
+   "cilantro"
+  ],
+  "checks": [
+   {
+    "q": "Are the main items crispy folded corn taco shells?",
+    "yes": true
+   },
+   {
+    "q": "Are the shells filled with meat, cheese, or other ingredients?",
+    "yes": false
+   },
+   {
+    "q": "Are these soft tortilla wraps or flat tortilla chips?",
+    "yes": false
+   }
+  ],
+  "dish": "crispy corn taco shells",
+  "look": "empty plain golden-yellow hard corn taco shells, hollow U-shaped crisp folded tortillas, completely empty interior, dry toasted corn texture, fresh green lime wedge on the side",
+  "model": "gemini-3.6-flash",
+  "name": "Crunchy Corn Taco Shell",
+  "rev": 6,
+  "revisions": 1,
+  "vessel": "plate",
+  "written_at": "2026-12-07T05:06:51+00:00"
+ },
  "ee2aeee45b10": {
   "avoid": [
    "pale white potatoes",
