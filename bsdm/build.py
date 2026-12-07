@@ -10,7 +10,7 @@ from __future__ import annotations
 import html as html_lib
 import json
 import shutil
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from bsdm import logos as logolib
@@ -25,8 +25,8 @@ from bsdm.menus import TZ
 DOMAIN = "stanford-dining.neilmin.com"
 
 
-def schedule_for(hall: dict, day: date) -> dict:
-    """The meal -> [open, close] table this hall runs on `day`."""
+def _matching_schedule(hall: dict, day: date) -> dict | None:
+    """First schedule entry in `hall` covering `day`, or None."""
     iso = day.isoformat()
     weekday = day.weekday()
     for sched in hall.get("schedules", []):
@@ -35,11 +35,45 @@ def schedule_for(hall: dict, day: date) -> dict:
         if sched.get("to") and sched["to"] < iso:
             continue
         if weekday in sched.get("days", []):
-            meals = dict(sched.get("meals", {}))
-            if _late_night_on(hall, day):
-                meals["Late Night"] = hall["late_night"]["hours"]
-            return meals
-    return {}
+            return sched
+    return None
+
+
+def schedule_for(hall: dict, day: date) -> dict:
+    """The meal -> [open, close] table this hall runs on `day`."""
+    sched = _matching_schedule(hall, day)
+    if not sched:
+        return {}
+    meals = dict(sched.get("meals", {}))
+    if _late_night_on(hall, day):
+        meals["Late Night"] = hall["late_night"]["hours"]
+    return meals
+
+
+def _closure_kind(labels: str) -> str:
+    low = labels.lower()
+    for keyword in ("winter", "spring", "thanksgiving"):
+        if keyword in low:
+            return keyword
+    return "break"
+
+
+def _closure_info(halls: list[dict], day: date) -> dict | None:
+    """If every active hall is shut by schedule on `day`, describe the break."""
+    active = [h for h in halls if h.get("active")]
+    if not active or any(schedule_for(h, day) for h in active):
+        return None
+    matched = [s for h in active if (s := _matching_schedule(h, day)) is not None]
+    if not any(s.get("meals") == {} for s in matched):
+        return None
+    labels = " ".join(s.get("label", "") for s in matched)
+    out = {"kind": _closure_kind(labels)}
+    for offset in range(1, 61):
+        probe = day + timedelta(days=offset)
+        if any(schedule_for(h, probe) for h in active):
+            out["reopens"] = probe.isoformat()
+            break
+    return out
 
 
 def _late_night_on(hall: dict, day: date) -> bool:
@@ -167,6 +201,7 @@ def build_payload(root: Path) -> dict:
     menus: dict[str, dict] = {}
     hours: dict[str, dict] = {}
     notices: dict[str, dict] = {}
+    closures: dict[str, dict] = {}
 
     for day in days:
         iso = day["date"]
@@ -264,6 +299,9 @@ def build_payload(root: Path) -> dict:
             for text in on_poster["notes"]:
                 if text_zh := zhlib.get(zh_table, "specials", text):
                     zh_specials[text] = text_zh
+        if not any(menus[iso].values()):
+            if info := _closure_info(config["halls"], as_date):
+                closures[iso] = info
 
     def hall_public(h: dict) -> dict:
         out = {
@@ -310,6 +348,7 @@ def build_payload(root: Path) -> dict:
         "menus": menus,
         "hours": hours,
         "notices": notices,
+        "closures": closures,
     }
 
 

@@ -108,6 +108,15 @@
       noMatch: "Nothing on this menu matches the filters.",
       noneListed: "Nothing specific listed for this meal.",
       allShut: "Every dining hall is closed this week.",
+      breakGreeting: (kind) => ({
+        winter: "Happy Winter Break!",
+        spring: "Happy Spring Break!",
+        thanksgiving: "Happy Thanksgiving!",
+      }[kind] || null),
+      breakBody: (reopens) => (reopens
+        ? `No dining halls are open until ${reopens}.`
+        : "No dining halls are open."),
+      monthDay: (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
       identical: "These menus are identical — go wherever is closest.",
       share: "Share",
       shareTip: "Share this day, meal and these halls",
@@ -199,6 +208,15 @@
       noMatch: "这份菜单中没有符合筛选条件的菜品。",
       noneListed: "这一餐未列出具体菜品。",
       allShut: "本周各食堂均休息。",
+      breakGreeting: (kind) => ({
+        winter: "寒假愉快！",
+        spring: "春假愉快！",
+        thanksgiving: "感恩节快乐！",
+      }[kind] || null),
+      breakBody: (reopens) => (reopens
+        ? `各食堂休息至 ${reopens}恢复供餐。`
+        : "各食堂休息中。"),
+      monthDay: (d) => d.toLocaleDateString("zh-CN", { month: "long", day: "numeric" }),
       identical: "这几家的菜单完全相同——去离你最近的那家就好。",
       share: "分享",
       shareTip: "分享当前的日期、餐次和食堂",
@@ -1188,9 +1206,13 @@
     // window -- a closure, not a fault. Said plainly, because a blank board
     // looks like something went wrong. Counted before the message is appended,
     // so the row arithmetic above never sees it.
+    const closure = (DATA.closures || {})[state.date] || null;
     const columns = board.childElementCount;
     if (!columns) {
-      board.append(el("p", { className: "empty", textContent: t("allShut") }));
+      const msg = closureMessage(closure);
+      board.append(msg
+        ? el("p", { className: "empty empty-break" }, closureChildren(msg))
+        : el("p", { className: "empty", textContent: t("allShut") }));
     }
 
     // ...and how many halls are up decides how wide the board asks to be, which
@@ -1208,7 +1230,7 @@
     renderPins();
     syncPagers();
 
-    renderNotices(spread, servingHalls.length);
+    renderNotices(spread, servingHalls.length, columns);
     // A render can switch the language under the tip or resize the row it points at.
     if (tour) drawTour(false);
     if (lateNightTip) drawLateNightTip();
@@ -1232,28 +1254,54 @@
     return { spread, serving };
   }
 
+  /** Break greeting and reopen notice for a campus-wide closed day, or null. */
+  function closureMessage(closure) {
+    if (!closure) return null;
+    const greeting = t("breakGreeting", closure.kind);
+    const reopens = closure.reopens
+      ? t("monthDay", new Date(closure.reopens + "T12:00:00"))
+      : null;
+    return { greeting, body: t("breakBody", reopens) };
+  }
+
+  function closureChildren(msg) {
+    const kids = [];
+    if (msg.greeting) {
+      kids.push(el("span", { className: "break-tag", textContent: msg.greeting }));
+      if (!/[！。]$/.test(msg.greeting)) kids.push(" ");
+    }
+    kids.push(el("span", { textContent: msg.body }));
+    return kids;
+  }
+
   /** Whatever the specials calendar says to the whole campus at once, and the
    *  one thing the line of counts over the board used to say that nothing else
    *  does: that the halls picked are serving exactly the same menu, so there is
    *  nothing to compare. The counts themselves are in every column's header. */
-  function renderNotices(spread, servingCount) {
+  function renderNotices(spread, servingCount, columns = 0) {
     const node = document.getElementById("notices");
-    const notes = noticesFor(state.date);
-    node.replaceChildren(...notes.map((text) => {
+    const items = [];
+    const closure = columns > 0 ? (DATA.closures || {})[state.date] : null;
+    const msg = closureMessage(closure);
+    if (msg) {
+      items.push(el("p", { className: "notice notice-break" }, closureChildren(msg)));
+    }
+    for (const text of noticesFor(state.date)) {
       const zh = zhSpecial(text);
       const line = el("p", { className: "notice" }, [
         el("span", { className: "special-tag", textContent: t("special") }),
         el("span", { textContent: zh || text }),
       ]);
       if (zh) line.append(el("span", { className: "special-en", textContent: text }));
-      return line;
-    }));
+      items.push(line);
+    }
     // Not said of a late night: its one listed item is the shakes, which is
     // all R&DE publishes, not all that is served -- the two late nights cook
     // different food, and "go to the nearest one" would be our invention.
     const identical = state.meal !== "Late Night" && servingCount >= 2 && spread.size > 0 &&
       [...spread.values()].every((n) => n === servingCount);
-    if (identical) node.append(el("p", { className: "notice", textContent: t("identical") }));
+    if (identical) items.push(el("p", { className: "notice", textContent: t("identical") }));
+    node.replaceChildren(...items);
   }
 
   // The logos run from Branner's roundel, taller than it is wide, to Lakeside's

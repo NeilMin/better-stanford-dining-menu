@@ -640,6 +640,7 @@ main { margin: 0; padding: 32px var(--gutter) 96px; }
 }
 
 .special-tag { margin-right: 8px; font-weight: 600; color: var(--cardinal); }
+.break-tag { font-weight: 600; color: var(--cardinal); }
 
 /* Same rule as a dish name: the Chinese is what you read, the English under it
    is what matches the sign at the counter. */
@@ -1500,6 +1501,7 @@ dialog.lightbox {
 }
 
 .empty {
+  margin: 0;
   padding: 24px 16px;
   border-radius: var(--radius);
   background: var(--sunk);
@@ -1507,6 +1509,7 @@ dialog.lightbox {
   font-size: 15px;
   text-align: center;
 }
+.empty-break { color: var(--ink); }
 
 /* Side by side across the page, as many columns as fit: on a laptop the four
    pieces sit in one row, each narrow enough to read, instead of one column

@@ -835,3 +835,98 @@ class TestOpeningMeal:
                    payload=[["2026-10-13T01:00", ["arrillaga"]]],
                    prelude=prelude, tmp_path=tmp_path)
         assert got == [{"date": "2026-10-13", "meal": "Breakfast"}]
+
+
+class TestClosuresUI:
+    """Campus-wide closures show a concise break greeting with the reopen date
+    both on an all-closed week and on closed days before the reopening day."""
+
+    def test_closure_message_formats_break_and_reopen_date(self, tmp_path):
+        cases = [
+            {"kind": "winter", "reopens": "2027-01-02"},
+            {"kind": "winter"},
+            {"kind": "break", "reopens": "2027-01-02"},
+            None,
+        ]
+        got_en = call(
+            ["UI", "t", "closureMessage"],
+            "return INPUT.map((c) => closureMessage(c));",
+            payload=cases,
+            prelude="const state = { lang: 'en' };",
+            tmp_path=tmp_path,
+        )
+        assert got_en == [
+            {"greeting": "Happy Winter Break!", "body": "No dining halls are open until Jan 2."},
+            {"greeting": "Happy Winter Break!", "body": "No dining halls are open."},
+            {"greeting": None, "body": "No dining halls are open until Jan 2."},
+            None,
+        ]
+
+        got_zh = call(
+            ["UI", "t", "closureMessage"],
+            "return INPUT.map((c) => closureMessage(c));",
+            payload=cases,
+            prelude="const state = { lang: 'zh' };",
+            tmp_path=tmp_path,
+        )
+        assert got_zh == [
+            {"greeting": "寒假愉快！", "body": "各食堂休息至 1月2日恢复供餐。"},
+            {"greeting": "寒假愉快！", "body": "各食堂休息中。"},
+            {"greeting": None, "body": "各食堂休息至 1月2日恢复供餐。"},
+            None,
+        ]
+
+    def test_notice_renders_only_when_columns_exist_on_a_closed_day(self, tmp_path):
+        prelude = """
+        const state = { lang: 'en', meal: 'Dinner', date: '2026-12-30' };
+        const DATA = {
+          notices: {},
+          closures: {
+            '2026-12-30': { kind: 'winter', reopens: '2027-01-02' },
+            '2027-01-01': { kind: 'winter', reopens: '2027-01-02' },
+          },
+        };
+        const noticesNode = {
+          children: [],
+          replaceChildren(...kids) { this.children = kids; },
+        };
+        const document = { getElementById: (id) => (id === 'notices' ? noticesNode : null) };
+        const el = (tag, props = {}, kids = []) => ({ tag, ...props, kids: [].concat(kids) });
+        const noticesFor = () => [];
+        const zhSpecial = () => null;
+        """
+        code = """
+        const snap = () => noticesNode.children.map((n) => ({
+          cls: n.className,
+          text: n.kids.map((k) => (typeof k === 'string' ? k : k.textContent)).join(''),
+        }));
+        renderNotices(new Map(), 0, 0);
+        const fullWeekEmptyBoard = snap();
+        state.date = '2026-12-30';
+        renderNotices(new Map(), 0, 3);
+        const closedDayWithColumns = snap();
+        state.lang = 'zh';
+        renderNotices(new Map(), 0, 3);
+        const closedDayZh = snap();
+        state.lang = 'en';
+        state.date = '2027-01-02';
+        renderNotices(new Map(), 3, 3);
+        const reopenDay = snap();
+        return { fullWeekEmptyBoard, closedDayWithColumns, closedDayZh, reopenDay };
+        """
+        got = call(
+            ["UI", "t", "closureMessage", "closureChildren", "renderNotices"],
+            code,
+            prelude=prelude,
+            tmp_path=tmp_path,
+        )
+        assert got["fullWeekEmptyBoard"] == []
+        assert got["closedDayWithColumns"] == [{
+            "cls": "notice notice-break",
+            "text": "Happy Winter Break! No dining halls are open until Jan 2.",
+        }]
+        assert got["closedDayZh"] == [{
+            "cls": "notice notice-break",
+            "text": "寒假愉快！各食堂休息至 1月2日恢复供餐。",
+        }]
+        assert got["reopenDay"] == []

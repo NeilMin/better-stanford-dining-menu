@@ -245,6 +245,98 @@ class TestHoursDecideWhatIsServed:
         assert list(got["newhall"]) == ["Breakfast", "Lunch", "Dinner"]
 
 
+class TestClosures:
+    """When every active hall is closed by schedule (e.g. Winter Break), the
+    payload carries the break kind and the earliest reopening date."""
+
+    FALL = {"from": "2026-09-18", "to": None, "days": [0, 1, 2, 3, 4, 5, 6],
+            "meals": {"Lunch": ["11:00", "14:00"], "Dinner": ["17:00", "20:00"]}}
+    WINTER = {"from": "2026-12-13", "to": "2027-01-01", "days": [0, 1, 2, 3, 4, 5, 6],
+              "label": "Winter Break closure: reopens Jan 2", "meals": {}}
+
+    def test_winter_break_week_records_kind_and_reopen_date(self, project):
+        project.set_today("2026-12-13")
+        project.add_hall("arrillaga", schedules=[self.WINTER, self.FALL])
+        project.add_hall("branner", schedules=[
+            {"from": "2026-12-12", "to": "2027-01-03", "days": [0, 1, 2, 3, 4, 5, 6],
+             "label": "Winter Break closure: reopens Jan 4", "meals": {}},
+            self.FALL,
+        ])
+        project.add_hall("evgr", active=False, schedules=[])
+        project.write_catalog({})
+        project.write_menu("2026-12-13", {})
+        # R&DE's site still lists campus-wide breakfast on closed days; build drops it.
+        project.write_menu("2026-12-14", {"arrillaga": {"Breakfast": [dish("Oatmeal")]}})
+
+        payload = buildlib.build_payload(project.root)
+        assert payload["halls"] == []
+        assert payload["closures"] == {
+            "2026-12-13": {"kind": "winter", "reopens": "2027-01-02"},
+            "2026-12-14": {"kind": "winter", "reopens": "2027-01-02"},
+        }
+
+    def test_transition_week_marks_closed_days_until_reopen_date(self, project):
+        project.set_today("2026-12-30")
+        project.add_hall("arrillaga", schedules=[self.WINTER, self.FALL])
+        project.write_catalog({})
+        for iso in ("2026-12-30", "2026-12-31", "2027-01-01"):
+            project.write_menu(iso, {})
+        project.write_menu("2027-01-02", {"arrillaga": {"Lunch": [dish("Pasta")]}})
+
+        payload = buildlib.build_payload(project.root)
+        assert [h["id"] for h in payload["halls"]] == ["arrillaga"]
+        assert payload["closures"] == {
+            "2026-12-30": {"kind": "winter", "reopens": "2027-01-02"},
+            "2026-12-31": {"kind": "winter", "reopens": "2027-01-02"},
+            "2027-01-01": {"kind": "winter", "reopens": "2027-01-02"},
+        }
+        assert "2027-01-02" not in payload["closures"]
+
+    def test_partially_open_day_is_not_a_campus_closure(self, project):
+        project.set_today("2026-12-12")
+        project.add_hall("arrillaga", schedules=[
+            {"from": "2026-12-10", "to": "2027-01-01", "days": [0, 1, 2, 3, 4, 5, 6],
+             "label": "Winter Break closure", "meals": {}},
+            self.FALL,
+        ])
+        project.add_hall("lakeside", schedules=[self.WINTER, self.FALL])
+        project.write_catalog({})
+        project.write_menu("2026-12-12", {"lakeside": {"Lunch": [dish("Brunch")]}})
+
+        payload = buildlib.build_payload(project.root)
+        assert payload["closures"] == {}
+
+    def test_indefinite_closure_omits_reopens(self, project):
+        project.set_today("2026-12-13")
+        project.add_hall("arrillaga", schedules=[
+            {"from": "2026-12-13", "to": None, "days": [0, 1, 2, 3, 4, 5, 6],
+             "label": "Winter Break closure", "meals": {}},
+        ])
+        project.write_catalog({})
+        project.write_menu("2026-12-13", {})
+
+        payload = buildlib.build_payload(project.root)
+        assert payload["closures"] == {"2026-12-13": {"kind": "winter"}}
+
+    def test_empty_menus_on_scheduled_day_is_not_a_break(self, project):
+        project.set_today("2026-09-17")
+        project.add_hall("wilbur")
+        project.write_catalog({})
+        project.write_menu("2026-09-17", {})
+
+        payload = buildlib.build_payload(project.root)
+        assert payload["closures"] == {}
+
+    def test_real_config_winter_break_closure_window(self, repo):
+        halls = json.loads((repo / "config" / "halls.json").read_text())["halls"]
+        assert buildlib._closure_info(halls, date(2026, 12, 12)) is None
+        assert buildlib._closure_info(halls, date(2026, 12, 13)) == {
+            "kind": "winter", "reopens": "2027-01-02"}
+        assert buildlib._closure_info(halls, date(2027, 1, 1)) == {
+            "kind": "winter", "reopens": "2027-01-02"}
+        assert buildlib._closure_info(halls, date(2027, 1, 2)) is None
+
+
 class TestDishesAndVariants:
     def test_a_menu_entry_references_a_dish_and_a_variant(self, site):
         payload = buildlib.build_payload(site.root)
