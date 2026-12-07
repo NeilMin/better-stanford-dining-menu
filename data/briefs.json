@@ -43675,6 +43675,43 @@
   "vessel": "plate",
   "written_at": "2026-09-27T06:14:59+00:00"
  },
+ "f7d100759fdc": {
+  "avoid": [
+   "skewers",
+   "wings",
+   "ground meat",
+   "whole chicken",
+   "raw chicken",
+   "pork",
+   "beef",
+   "fish",
+   "shrimp",
+   "tacos",
+   "sandwiches"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item grilled chicken?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken served on a skewer?",
+    "yes": false
+   },
+   {
+    "q": "Is the meat ground or minced?",
+    "yes": false
+   }
+  ],
+  "dish": "huli huli chicken",
+  "look": "grilled chicken pieces, glossy dark brown pineapple-soy glaze, charred skin, juicy tender meat, glistening sauce",
+  "model": "gemma-4-26b-a4b-it",
+  "name": "Grilled Huli Huli Chicken",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-07T15:37:36+00:00"
+ },
  "f7dce61b9b39": {
   "avoid": [
    "beans",
