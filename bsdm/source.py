@@ -34,7 +34,7 @@ def path(root: Path) -> Path:
 
 
 def record(root: Path, *, halls: list[str], window: list[str],
-           specials_url: str | None) -> dict:
+           specials_url: str | None, hours_error: str | None = None) -> dict:
     """Write down what the source is currently offering."""
     snapshot = {
         "seen_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
@@ -42,6 +42,8 @@ def record(root: Path, *, halls: list[str], window: list[str],
         "window": [window[0], window[-1]] if window else [],
         "specials_url": specials_url,
     }
+    if hours_error:
+        snapshot["hours_error"] = hours_error
     path(root).write_text(json.dumps(snapshot, indent=1, ensure_ascii=False) + "\n")
     return snapshot
 
@@ -120,6 +122,14 @@ def drift(root: Path, config: dict) -> list[str]:
             f"makes of it with\n"
             f"  python scripts/fetch_specials.py --dry-run data/specials/{linked['file']}\n"
             f"  Once bsdm/specials.py reads it, the next scrape parses it again by itself."
+        )
+
+    if hours_err := snapshot.get("hours_error"):
+        found.append(
+            f"The R&DE hours page or linked holiday schedule changed, and auto-sync failed: "
+            f"{hours_err}\n"
+            "  Inspect the diff with `make hours-diff` and test with "
+            "`uv run python scripts/sync_hours.py --dry-run`."
         )
 
     return found

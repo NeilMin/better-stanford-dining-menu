@@ -21,7 +21,8 @@ This file covers the invariants that are easy to break and only visible across s
 | `bsdm/cloudflare.py` | Cloudflare Workers AI client, which no workflow calls any more: `gen_images.py --backend cloudflare` (FLUX.2 [klein]) and `translate.py`'s last resort (Llama 3.3 70B). |
 | `bsdm/specials.py` | Canva PDF geometric parser via PyMuPDF for dinner specials. |
 | `bsdm/logos.py` | Cropping hall logos from the campus map JPEG using `config/logos.json`. |
-| `bsdm/hours.py` | Fingerprinting and diffing the R&DE Dining Locations & Hours page. |
+| `bsdm/hours.py` | Fingerprinting, linked holiday PDF/page extraction, and diffing the R&DE Dining Locations & Hours page. |
+| `bsdm/hours_sync.py` | LLM extraction + deterministic compilation/validation to sync `config/halls.json` schedules and holiday closures. |
 | `bsdm/source.py` | Monitors R&DE dropdown for new/removed halls; triggers red CI notification. |
 | `bsdm/zh.py` | Bilingual translation tokenization and translation table (`data/zh.json`) management. |
 | `bsdm/comfy.py` | ComfyUI HTTP client (SDXL / Flux on port `8189`). |
@@ -50,7 +51,8 @@ make translate     # fill in data/zh.json (Gemma with GEMINI_API_KEY)
 make site          # render site/ from data/
 make serve         # build, then preview at http://127.0.0.1:8777
 make verify        # re-fetch today's dinner live and diff it against what is stored
-make hours-diff    # show how the R&DE hours page moved; hours-accept records the new baseline
+make hours-diff    # show how the R&DE hours page or holiday PDFs moved; hours-accept records the new baseline
+make hours-sync    # parse and sync changed R&DE hours/holiday PDFs into config/halls.json
 make source-check  # is R&DE offering a hall config/halls.json has never heard of?
 make logos-check   # has R&DE redrawn the map the logo crop boxes point into?
 ```
@@ -319,10 +321,18 @@ live source, never as a finding on their own.
 **The scraper is sequential by necessity.** `__VIEWSTATE` / `__EVENTVALIDATION` rotate per
 response, so requests cannot be parallelised.
 
-**`config/halls.json` is hand-transcribed ground truth**, not parsed output. The R&DE hours page
-is prose. `make hours-diff` / `make hours-accept` manage the baseline when it changes. Its
-`aliases` field is separate ground truth for one job only: matching the names the specials poster
-uses ("AFDC", "Casper", and "Wibur", which is a typo R&DE keeps re-making). Matching already
+**`config/halls.json` static metadata is hand-maintained; schedules and holiday closures auto-sync.**
+`bsdm/hours.py` watches the Dining Locations & Hours page (excluding site nav and the biweekly
+dinner-specials banner) plus any linked holiday/break PDFs (like the Winter Break schedule PDF in
+the top info banner). When the fingerprint moves, `scripts/update.py` (or `make hours-sync`) runs
+`bsdm/hours_sync.py` using `bsdm/llm.py` to extract term schedules, special-week hours, and
+closures, compiles partial closing/reopening boundary days deterministically in Python, and merges
+them into `config/halls.json` (`"source": "auto"`) before updating `data/hours_snapshot.json` —
+while preserving static metadata, historical entries (`to < today`), and any `"manual": true`
+overrides. If no LLM key/quota is available (`Unavailable`), it leaves the snapshot untouched and
+warns; if parsing/validation fails (`HoursSyncError`), `bsdm/source.py` flags it for attention. Its
+`aliases` field remains separate ground truth for one job only: matching the names the specials
+poster uses ("AFDC", "Casper", and "Wibur", which is a typo R&DE keeps re-making). Matching already
 ignores case and punctuation, so only genuinely different words belong there.
 
 **The hours page decides which services exist; the menu site only what they serve.** R&DE's menu
@@ -337,17 +347,16 @@ a new term's hours must be transcribed before they start: a closure is a schedul
 `"meals": {}` above the term's own, and `make hours-diff` is what says the page has moved. A hall
 config has never heard of keeps all its services; `bsdm/source.py` turns that run red anyway.
 
-**The Late Night meal is not scraped; it is written in from config, so a break has to be typed in.**
+**The Late Night meal is not scraped; it is written in from config, so closures come from `late_night.closed`.**
 R&DE's menu site has no late night, and the hours page names only the Shake Smart shakes, so
 `bsdm/build.py` adds a "Late Night" service with that one dish (`LATE_NIGHT_DISH`) on the weekdays
 `late_night.days` lists. Two checks stand in for a source: `schedule_for()` (the hall's own term
 schedule, minus `late_night.closed`), and the scrape showing the hall serving *something* that day.
 The second covers a hall shut outright. The first is the only thing that knows about a late night
 R&DE closes while the hall stays open -- Thanksgiving 2026 shut both late nights after Nov 19
-while the halls served through Nov 20 and Thanksgiving week, and for a release the board showed
-Shake Smart through all of it, because the closure sat on the hours page and nobody copied it into
-`closed`. Before each break, read the hours page for the late nights and add the range. The
-service belongs to the evening it opens on: at 1am the open one is *yesterday's*, which is what
+while the halls served through Nov 20 and Thanksgiving week, and Winter Break shut them on dates
+different from the regular halls. `bsdm/hours_sync.py` now extracts both inline late-night prose
+and break-PDF rows into `late_night.closed` automatically. The service belongs to the evening it opens on: at 1am the open one is *yesterday's*, which is what
 `upcoming()` and `serviceStatus()` in `web/app.js` read, and a link spells the meal `late-night`
 because a chat app ends a link at a space. Its logos come off R&DE's Shake Smart banner, not the
 map, which is why `logos.write()` keeps index entries it did not cut; its picture is R&DE's own

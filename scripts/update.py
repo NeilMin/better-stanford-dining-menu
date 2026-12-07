@@ -18,8 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from bsdm import hours as hourslib  # noqa: E402
+from bsdm import hours_sync  # noqa: E402
 from bsdm import menus as menuslib  # noqa: E402
 from bsdm.catalog import build as build_catalog, summarize as summarize_catalog  # noqa: E402
+from bsdm.llm import LLMError, Unavailable, pick as pick_llm  # noqa: E402
 from bsdm.scrape import MenuScraper, Service  # noqa: E402
 from bsdm import source as sourcelib  # noqa: E402
 from bsdm import specials as specialslib  # noqa: E402
@@ -84,6 +86,8 @@ def main() -> int:
     ap.add_argument("--halls", help="comma-separated hall ids to limit the scrape to")
     ap.add_argument("--skip-hours", action="store_true")
     ap.add_argument("--skip-specials", action="store_true")
+    ap.add_argument("--llm", choices=["auto", "gemini", "claude"], default="auto",
+                    help="LLM backend for syncing changed hours (default: auto)")
     ap.add_argument("--show-hours-diff", action="store_true",
                     help="print how the R&DE hours page differs from the snapshot and exit")
     ap.add_argument("--accept-hours", action="store_true",
@@ -104,11 +108,59 @@ def main() -> int:
         format="%(message)s",
     )
 
+    def active_halls(cfg: dict) -> list[dict]:
+        items = [h for h in cfg["halls"] if h["active"]]
+        if args.halls:
+            wanted = {s.strip() for s in args.halls.split(",")}
+            items = [h for h in items if h["id"] in wanted]
+        return items
+
     config = load_config()
-    halls = [h for h in config["halls"] if h["active"]]
-    if args.halls:
-        wanted = {s.strip() for s in args.halls.split(",")}
-        halls = [h for h in halls if h["id"] in wanted]
+
+    # The hours page is fetched once before scraping and read for two things:
+    # keeping config/halls.json in sync with any updated term/holiday schedules
+    # (so scheduled_meals() is already current for the scrape below), and
+    # discovering which specials calendar it is currently linking to.
+    page = None
+    if not (args.skip_hours and args.skip_specials):
+        try:
+            page = hourslib.fetch_page()
+        except Exception as exc:  # network flakiness must not fail the menu run
+            log.warning("Could not fetch the hours page: %s", exc)
+
+    hours_checked = False
+    hours_error: str | None = None
+    if not args.skip_hours and page is not None:
+        hours_checked = True
+        snapshot_path = ROOT / "data" / "hours_snapshot.json"
+        try:
+            result = hourslib.check(snapshot_path, html=page, write_first=False)
+            if result["first_run"] or result["changed"]:
+                try:
+                    sync_res = hours_sync.sync(
+                        ROOT, result["bundle"], llm=pick_llm(args.llm, role="hours")
+                    )
+                except Unavailable as exc:
+                    log.warning("!! R&DE hours page CHANGED (auto-sync unavailable: %s) -- re-check config/halls.json", exc)
+                    log.warning("   run: python scripts/update.py --show-hours-diff")
+                except (hours_sync.HoursSyncError, LLMError) as exc:
+                    hours_error = str(exc)
+                    log.warning("!! R&DE hours page CHANGED (auto-sync failed: %s) -- re-check config/halls.json", exc)
+                    log.warning("   run: python scripts/update.py --show-hours-diff")
+                else:
+                    hourslib.check(snapshot_path, update=True, bundle=result["bundle"])
+                    config = load_config()
+                    if sync_res["changed_halls"]:
+                        log.info("Hours synced from R&DE (%s); snapshot updated.",
+                                 ", ".join(sync_res["changed_halls"]))
+                    else:
+                        log.info("Hours page changed (no schedule diff); snapshot updated.")
+            else:
+                log.info("Hours page unchanged.")
+        except Exception as exc:
+            log.warning("Hours check failed: %s", exc)
+
+    halls = active_halls(config)
 
     scraper = MenuScraper(delay=args.delay)
     scraper.prime()
@@ -172,28 +224,6 @@ def main() -> int:
     log.info("Stations: %d standing counters across %d halls (%d days of history)",
              n_stations, len(table["halls"]), table["days_analyzed"])
 
-    # The hours page is fetched once and read for two things: whether the hours
-    # themselves moved, and which specials calendar it is currently linking to.
-    page = None
-    if not (args.skip_hours and args.skip_specials):
-        try:
-            page = hourslib.fetch_page()
-        except Exception as exc:  # network flakiness must not fail the menu run
-            log.warning("Could not fetch the hours page: %s", exc)
-
-    if not args.skip_hours and page is not None:
-        try:
-            result = hourslib.check(ROOT / "data" / "hours_snapshot.json", html=page)
-            if result["first_run"]:
-                log.info("Hours snapshot created.")
-            elif result["changed"]:
-                log.warning("!! R&DE hours page CHANGED -- re-check config/halls.json")
-                log.warning("   run: python scripts/update.py --show-hours-diff")
-            else:
-                log.info("Hours page unchanged.")
-        except Exception as exc:
-            log.warning("Hours check failed: %s", exc)
-
     # Specials live in a PDF poster that is replaced every fortnight and linked
     # only from that page, so an edition not saved while it is up is gone. A
     # poster we cannot read is still archived, and still must not cost us the
@@ -254,10 +284,13 @@ def main() -> int:
     # argument -- the dropdown was still read in full, so halls are always fair.
     if not specials_checked:
         specials_url = sourcelib.load(ROOT).get("specials_url")
+    if not hours_checked:
+        hours_error = sourcelib.load(ROOT).get("hours_error")
     sourcelib.record(
         ROOT, halls=scraper.available_halls(),
         window=[d.isoformat() for d in days],
         specials_url=specials_url,
+        hours_error=hours_error,
     )
 
     # Said here too, so a local run shows it. CI is where it has teeth.

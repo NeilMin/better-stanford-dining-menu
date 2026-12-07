@@ -139,3 +139,13 @@ class TestDrift:
         project.add_hall("stern", menu_key="Stern")
         snapshot(project, ["Wilbur", "Toyon"], specials_url=None)
         assert len(sourcelib.drift(project.root, project.config)) == 3
+
+    def test_hours_sync_failure_is_reported(self, project):
+        project.set_today("2026-12-06")
+        project.add_hall("wilbur", menu_key="Wilbur")
+        sourcelib.record(
+            project.root, halls=["Wilbur"], window=["2026-12-06"],
+            specials_url="https://x/p.pdf", hours_error="invalid closure span",
+        )
+        found = sourcelib.drift(project.root, project.config)
+        assert len(found) == 1 and "invalid closure span" in found[0]

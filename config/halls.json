@@ -1,10 +1,10 @@
 {
   "_source": "https://rde.stanford.edu/dining-hospitality/dining-locations-hours",
   "_captured": "2026-12-06",
-  "_note": "Hand-transcribed ground truth. The source page is prose, not structured data, so scripts/check_hours.py watches it for changes rather than parsing it. When it reports a diff, re-transcribe this file.",
+  "_note": "Ground truth schedules for R&DE dining halls. Static hall metadata (menu_key, aliases, colors, address) is hand-maintained; schedules and late_night.closed are auto-synced by bsdm/hours_sync.py when the R&DE hours page or linked holiday PDFs change (entries marked \"manual\": true are never overwritten).",
   "_schema": {
     "menu_key": "value submitted to the rdeapps lstLocations dropdown",
-    "schedules": "ordered list; first entry whose date range covers the target date wins. 'days' uses 0=Mon..6=Sun. A day no entry gives meals to is a day the hall is shut (a closure is an entry with \"meals\": {}), and the build drops whatever R&DE's menu site lists for it: that site attaches the campus-wide breakfast to every hall on every day, Casper's weekends and the holidays included.",
+    "schedules": "ordered list; first entry whose date range covers the target date wins. 'days' uses 0=Mon..6=Sun. A day no entry gives meals to is a day the hall is shut (a closure is an entry with \"meals\": {}), and the build drops whatever R&DE's menu site lists for it: that site attaches the campus-wide breakfast to every hall on every day, Casper's weekends and the holidays included. Optional 'source': 'auto' (managed by hours_sync) or 'manual': true (never overwritten).",
     "meals": "meal name -> [open, close] in 24h local time. A weekend has one meal before dinner, the page's Brunch/Lunch: it is filed as Lunch, because that is where the menu site lists the brunch dishes, and it keeps the brunch's hours, not a lunch's.",
     "late_night": "a service that runs past midnight: 'days' are the weekdays it *opens* on (0=Mon), 'hours' close the next morning. It is offered only on a day the hall's own schedule covers, and never inside a 'closed' range (inclusive dates, the night it would open on): R&DE shuts it for breaks on dates the regular meals do not share. The build adds it to the menu itself -- R&DE's menu site does not list it.",
     "accent": "the hall's colour on the R&DE dinner specials calendar, read off the PDF's fills (Sept 14-25, 2026 edition). A light pastel by design: text on it stays dark, and it is what a special's panel is washed in.",

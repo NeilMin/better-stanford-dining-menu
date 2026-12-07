@@ -93,16 +93,19 @@ so requests are sequential. A full pass is ~180 requests and takes about three m
 almost everywhere. Images are drawn once and reused across every hall and week the dish appears
 in, so the steady-state cost is the handful of genuinely new dishes each day.
 
-**Hours are transcribed, not parsed.** `config/halls.json` is hand-written ground truth from the
+**Hours and holiday closures sync automatically.** Static hall metadata in `config/halls.json`
+is hand-maintained, while `scripts/update.py` watches the
 [Dining Locations & Hours](https://rde.stanford.edu/dining-hospitality/dining-locations-hours)
-page. That page is prose — orientation-week exceptions and a "Fall Hours Begin Friday" line
-sitting above a weekday table — and a parser for it would be guesswork that rots silently.
-Instead `scripts/update.py` fingerprints the page and warns when it changes:
+page and any linked break/holiday PDFs (like Winter Break closures) — skipping nav chrome and the
+biweekly dinner-specials banner. When hours move, `bsdm/hours_sync.py` extracts term and holiday
+schedules via the Gemini free tier, compiles partial closing/reopening days deterministically, and
+updates `config/halls.json` and `data/hours_snapshot.json` (preserving historical entries and any
+`"manual": true` overrides):
 
 ```sh
 make hours-diff      # see what moved
-# ...edit config/halls.json to match...
-make hours-accept    # record the new baseline
+make hours-sync      # parse and sync changed R&DE hours/holiday PDFs
+make hours-accept    # record the current hours baseline as-is
 ```
 
 **Tests.** `make test` runs the suite: no network, no GPU, a couple of seconds. It is organised

@@ -463,3 +463,148 @@ class TestVerifyStored:
     def test_a_meal_that_hall_does_not_serve_is_empty(self, project, verify):
         project.write_menu("2026-09-17", {"wilbur": {"Dinner": []}})
         assert verify.stored("2026-09-17", "wilbur", "Breakfast") == []
+
+
+class TestUpdateHoursSync:
+    """scripts/update.py syncs changed R&DE hours before scraping, leaves the
+    snapshot un-accepted when unavailable, and records parse errors for CI."""
+
+    def _run_update(self, project, monkeypatch, *, html="<html><body>Dining Locations &amp; Hours</body></html>", llm_obj):
+        from bsdm import hours as hourslib
+        from bsdm import specials as specialslib
+        from bsdm import source as sourcelib
+
+        project.set_today("2026-12-06")
+        project.add_hall(
+            "arrillaga",
+            name="Arrillaga Family Dining Commons",
+            short="Arrillaga",
+            schedules=[{
+                "from": "2026-09-18",
+                "to": None,
+                "label": "Fall Hours",
+                "days": [0, 1, 2, 3, 4, 5, 6],
+                "meals": {"Breakfast": ["07:30", "10:00"], "Lunch": ["11:00", "15:00"], "Dinner": ["17:00", "20:30"]},
+            }],
+        )
+
+        class EmptyScraper:
+            def __init__(self, delay=0.4):
+                pass
+
+            def prime(self):
+                pass
+
+            def available_days(self):
+                return [date(2026, 12, 6)]
+
+            def available_halls(self):
+                return ["Arrillaga"]
+
+            def fetch(self, menu_key, day, meal):
+                from bsdm.scrape import Service
+                return Service(menu_key, day.isoformat(), meal, [])
+
+        monkeypatch.setattr(update, "ROOT", project.root)
+        monkeypatch.setattr(update, "MenuScraper", EmptyScraper)
+        monkeypatch.setattr(update, "pick_llm", lambda which, role="hours": llm_obj)
+        monkeypatch.setattr(hourslib, "fetch_page", lambda timeout=30: html)
+        monkeypatch.setattr(specialslib, "update", lambda root, cfg, html=None: {
+            "url": "https://x/p.pdf", "status": "unchanged", "entries": 0,
+        })
+        monkeypatch.setattr("sys.argv", ["update.py"])
+        code = update.main()
+        return code, sourcelib.load(project.root)
+
+    def _valid_reply(self):
+        return json.dumps({
+            "halls": {
+                "arrillaga": {
+                    "term": {
+                        "label": "Fall Hours",
+                        "from": None,
+                        "rules": [{
+                            "days": [0, 1, 2, 3, 4, 5, 6],
+                            "meals": {
+                                "Breakfast": ["07:30", "10:00"],
+                                "Lunch": ["11:00", "15:00"],
+                                "Dinner": ["17:00", "20:30"],
+                            },
+                        }],
+                    },
+                    "specials": [],
+                    "closures": [{
+                        "label": "Winter Break",
+                        "last_service_date": "2026-12-09",
+                        "last_meal": "Lunch",
+                        "last_meal_end": "13:30",
+                        "reopen_date": "2027-01-02",
+                        "reopen_meal": "Brunch",
+                    }],
+                    "late_night": None,
+                }
+            }
+        })
+
+    def test_syncs_changed_hours_and_updates_snapshot(self, project, monkeypatch):
+        class GoodLLM:
+            def __init__(self, reply):
+                self._reply = reply
+
+            def available(self):
+                return True
+
+            def ask(self, prompt, system=""):
+                return self._reply
+
+        code, src = self._run_update(project, monkeypatch, llm_obj=GoodLLM(self._valid_reply()))
+        assert code == 0
+        assert "hours_error" not in src
+        assert (project.root / "data" / "hours_snapshot.json").exists()
+        scheds = project.config["halls"][0]["schedules"]
+        assert any(s["from"] == "2026-12-10" and s["meals"] == {} for s in scheds)
+
+    def test_unavailable_llm_keeps_snapshot_missing_and_no_hours_error(self, project, monkeypatch):
+        from bsdm.llm import Unavailable
+
+        class MissingKeyLLM:
+            def available(self):
+                return False
+
+            def ask(self, prompt, system=""):
+                raise Unavailable("GEMINI_API_KEY is not set")
+
+        code, src = self._run_update(project, monkeypatch, llm_obj=MissingKeyLLM())
+        assert code == 0
+        assert "hours_error" not in src
+        assert not (project.root / "data" / "hours_snapshot.json").exists()
+
+    def test_invalid_extraction_records_hours_error_and_leaves_snapshot(self, project, monkeypatch):
+        class BrokenLLM:
+            def available(self):
+                return True
+
+            def ask(self, prompt, system=""):
+                return "not json"
+
+        code, src = self._run_update(project, monkeypatch, llm_obj=BrokenLLM())
+        assert code == 0
+        assert "hours_error" in src
+        assert not (project.root / "data" / "hours_snapshot.json").exists()
+
+    def test_unchanged_snapshot_does_not_call_llm(self, project, monkeypatch):
+        from bsdm import hours as hourslib
+
+        html = "<html><body>Dining Locations &amp; Hours</body></html>"
+        hourslib.check(project.root / "data" / "hours_snapshot.json", html=html)
+
+        class NeverCalledLLM:
+            def available(self):
+                return True
+
+            def ask(self, prompt, system=""):
+                raise AssertionError("LLM should not be called when snapshot matches")
+
+        code, src = self._run_update(project, monkeypatch, html=html, llm_obj=NeverCalledLLM())
+        assert code == 0
+        assert "hours_error" not in src

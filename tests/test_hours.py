@@ -85,3 +85,99 @@ class TestCheck:
 
 def test_diff_says_so_when_there_is_no_baseline(tmp_path):
     assert hourslib.diff(tmp_path / "missing.json") == "(no snapshot yet)"
+
+
+RDE_HTML = """<html><head><title>Dining Locations &amp; Hours | Stanford R&amp;DE</title></head>
+<body>
+<header><nav>Top header navigation</nav></header>
+<main>
+  <div class="field--name-field-content-top-banner">
+    <div class="paragraph paragraph--type--top-info-banner">
+      <a href="/sites/default/files/2026-12/Winter_Break.pdf">
+        View Winter Break Hours of Operation for Dining Halls, Cafés, and Markets
+      </a>
+    </div>
+  </div>
+  <div class="field--name-field-content-hero">
+    <div class="paragraph paragraph--type--hero"><h1>DINING LOCATIONS &amp; HOURS</h1></div>
+  </div>
+  <div class="field--name-field-content">
+    <div class="paragraph paragraph-bg-cardinal-red">
+      <a href="/sites/default/files/2026-11/Specials.pdf">
+        View Monday - Friday Dinner Specials at our Dining Halls for Nov 23 - Dec 4
+      </a>
+    </div>
+    <div class="paragraph">
+      <h2>Arrillaga Family Dining Commons</h2>
+      <p>Fall Hours</p>
+      <p>Dinner: 5:00 p.m. - 8:30 p.m.</p>
+      <a href="https://maps.app.goo.gl/abc">489 Arguello Mall</a>
+      <a href="#magnolia">Lakeside</a>
+      <a href="/dining-hospitality/operations-calendar">Academic Calendar</a>
+      <a href="http://rdeapps.stanford.edu/dininghallmenu/">View Daily Menus</a>
+    </div>
+    <div class="paragraph"><h2>Meet Your Dining Team</h2><p>Promo</p></div>
+  </div>
+</main>
+<footer>Footer text</footer>
+</body></html>"""
+
+
+class TestRdeStructureAndAttachments:
+    def test_strips_chrome_and_biweekly_specials_banner_while_keeping_top_holiday_banner(self):
+        text = hourslib.fetch_hours_text(html=RDE_HTML)
+        assert "Top header navigation" not in text
+        assert "Footer text" not in text
+        assert "Dinner Specials" not in text
+        assert "View Winter Break Hours" in text
+        assert "Arrillaga Family Dining Commons" in text
+        assert "Meet Your Dining Team" not in text
+
+    def test_biweekly_specials_banner_change_does_not_trigger_hours_change(self, tmp_path):
+        snap = tmp_path / "hours_snapshot.json"
+        hourslib.check(snap, html=RDE_HTML, fetcher=lambda u: (b"<html><body>Winter Break</body></html>", "text/html"))
+        moved_specials = RDE_HTML.replace("Nov 23 - Dec 4", "Dec 7 - Dec 18")
+        res = hourslib.check(snap, html=moved_specials, fetcher=lambda u: (b"<html><body>Winter Break</body></html>", "text/html"))
+        assert not res["changed"]
+
+    def test_finds_only_holiday_hours_links(self):
+        links = hourslib.find_hours_links(RDE_HTML)
+        assert links == [{
+            "url": "https://rde.stanford.edu/sites/default/files/2026-12/Winter_Break.pdf",
+            "label": "View Winter Break Hours of Operation for Dining Halls, Cafés, and Markets",
+        }]
+
+    def test_attachment_bytes_change_triggers_changed(self, tmp_path):
+        snap = tmp_path / "hours_snapshot.json"
+        hourslib.check(snap, html=RDE_HTML, fetcher=lambda u: (b"<html><body>Closed Dec 10</body></html>", "text/html"))
+        res = hourslib.check(snap, html=RDE_HTML, fetcher=lambda u: (b"<html><body>Closed Dec 11</body></html>", "text/html"))
+        assert res["changed"]
+        assert "Closed Dec 11" in res["attachments"][0]["text"]
+
+    def test_write_first_false_defers_snapshot_creation_until_update(self, tmp_path):
+        snap = tmp_path / "hours_snapshot.json"
+        res = hourslib.check(snap, html=PAGE, write_first=False)
+        assert res["first_run"]
+        assert not snap.exists()
+        hourslib.check(snap, html=PAGE, update=True, bundle=res["bundle"])
+        assert snap.exists()
+
+    def test_extracts_pdf_tables_cleanly(self):
+        import pymupdf
+
+        doc = pymupdf.open()
+        page = doc.new_page()
+        # Draw a small 2x2 grid table with text inside cells
+        page.draw_rect(pymupdf.Rect(50, 50, 350, 110))
+        page.draw_line((50, 80), (350, 80))
+        page.draw_line((200, 50), (200, 110))
+        page.insert_text((60, 70), "Dining Hall")
+        page.insert_text((210, 70), "Closing")
+        page.insert_text((60, 100), "Wilbur Dining")
+        page.insert_text((210, 100), "After Dinner Dec 11")
+        blob = doc.tobytes()
+
+        extracted = hourslib.extract_attachment_text("https://x/wb.pdf", blob, "application/pdf")
+        assert "Dining Hall | Closing" in extracted
+        assert "Wilbur Dining | After Dinner Dec 11" in extracted
+

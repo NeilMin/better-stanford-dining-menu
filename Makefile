@@ -2,7 +2,7 @@
 PY := uv run python
 
 .PHONY: all test update images images-todo logos logos-check specials translate site serve \
-        clean hours-diff hours-accept verify catalog source-check
+        clean hours-diff hours-accept hours-sync verify catalog source-check
 
 all: update site           ## scrape the week and rebuild the site
 
@@ -49,6 +49,9 @@ hours-diff:                ## show how the R&DE hours page changed
 
 hours-accept:              ## record the current hours page as the new baseline
 	$(PY) scripts/update.py --accept-hours
+
+hours-sync:                ## sync config/halls.json from R&DE hours page and holiday PDFs
+	$(PY) scripts/sync_hours.py
 
 source-check:              ## is R&DE offering a hall config/halls.json has never heard of?
 	$(PY) scripts/check_source.py

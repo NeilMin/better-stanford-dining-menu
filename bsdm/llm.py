@@ -323,6 +323,19 @@ def pick(which: str = "auto", claude_model: str = "sonnet", role: str = "judge")
         if role == "brief":
             # Room for a batch of briefs and the thinking before them.
             return Chain(Gemini(model=m, max_tokens=16384) for m in BRIEF_MODELS)
+        if role == "hours":
+            # Hours sync runs during update.py; fail over quickly on slow/overloaded
+            # Flash models and keep Gemma thinking minimal on long schedule prompts.
+            return Chain(
+                Gemini(
+                    model=m,
+                    max_tokens=8192,
+                    timeout=60,
+                    retries=1,
+                    thinking="minimal" if m.startswith("gemma") else None,
+                )
+                for m in BRIEF_MODELS
+            )
         return Gemini()
 
     if which == "claude":
