@@ -2779,6 +2779,42 @@
   "vessel": "bowl",
   "written_at": "2026-10-30T23:57:20+00:00"
  },
+ "13bfd9ea19d5": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "soup",
+   "broth",
+   "fried spring rolls",
+   "noodles"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food cooked dumplings?",
+    "yes": true
+   },
+   {
+    "q": "Are the dumplings served submerged in a bowl of soup broth?",
+    "yes": false
+   },
+   {
+    "q": "Is there visible pork, chicken, or shrimp filling?",
+    "yes": false
+   }
+  ],
+  "dish": "steamed edamame dumplings",
+  "look": "plump steamed Asian dumplings, delicate pleated white wrappers showing green edamame filling inside, glistening surface, garnished with toasted white sesame seeds and thin scallion rings",
+  "model": "gemini-3.6-flash",
+  "name": "Edamame Dumplings",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-08T05:17:07+00:00"
+ },
  "13d7bb8eea9f": {
   "avoid": [
    "meat",
@@ -7223,6 +7259,41 @@
   "vessel": "plate",
   "written_at": "2026-09-26T23:09:50+00:00"
  },
+ "2cc9dc3ba695": {
+  "avoid": [
+   "smoothie",
+   "smoothie bowl",
+   "thick puree",
+   "ice cubes",
+   "cold drink",
+   "star anise",
+   "whole oranges",
+   "savory soup",
+   "meat"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a hot red fruit punch served with cookies?",
+    "yes": true
+   },
+   {
+    "q": "Is the drink filled with ice cubes?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a savory meal?",
+    "yes": false
+   }
+  ],
+  "dish": "Hot Fruit Punch with Cookies",
+  "look": "steaming translucent ruby-red spiced fruit punch liquid in a mug, orange wheel garnish, cinnamon stick, served beside crisp baked chocolate chip cookies and sugar cookies",
+  "model": "gemini-3.6-flash",
+  "name": "Hot Fruit Punch with Assorted Cookies",
+  "rev": 6,
+  "revisions": 1,
+  "vessel": "plate",
+  "written_at": "2026-12-08T06:14:23+00:00"
+ },
  "2cd1bb486126": {
   "avoid": [
    "meat",
@@ -10514,6 +10585,38 @@
   "vessel": "plate",
   "written_at": "2026-10-02T10:06:48+00:00"
  },
+ "3d900239d9df": {
+  "avoid": [
+   "cold milk",
+   "coffee",
+   "iced drink",
+   "meat",
+   "savory soup",
+   "raw dough"
+  ],
+  "checks": [
+   {
+    "q": "Is the main drink warm dark hot chocolate?",
+    "yes": true
+   },
+   {
+    "q": "Is the beverage iced or cold?",
+    "yes": false
+   },
+   {
+    "q": "Is the main dish a savory broth?",
+    "yes": false
+   }
+  ],
+  "dish": "cardamom hot chocolate with cookies and donut holes",
+  "look": "steaming dark chocolate liquid topped with cream foam, dusting of ground brown cardamom, golden sugar-dusted donut holes, crisp chocolate chip cookies on the side",
+  "model": "gemini-3.6-flash",
+  "name": "Cardamom Hot Chocolate served with Cookies & Donut Holes",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-08T05:15:15+00:00"
+ },
  "3dbe16c37588": {
   "avoid": [
    "meat",
@@ -12456,6 +12559,42 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-09T10:51:50+00:00"
+ },
+ "48b87d45f2ff": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "burger patty",
+   "taco shell",
+   "spaghetti",
+   "meatballs"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food loose cooked crumbles or mince?",
+    "yes": true
+   },
+   {
+    "q": "Is the food formed into a burger patty or meatballs?",
+    "yes": false
+   },
+   {
+    "q": "Is there real meat or poultry in the dish?",
+    "yes": false
+   }
+  ],
+  "dish": "plant-based ground beef",
+  "look": "a heap of browned plant-based ground beef crumbles, textured dark brown mince, savory caramelized edges, glossy sheen, finely flecked with green chopped parsley",
+  "model": "gemini-3.6-flash",
+  "name": "Meatless \"Beef\" Crumbles",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-08T05:17:07+00:00"
  },
  "490687d05e3f": {
   "avoid": [
@@ -19698,6 +19837,38 @@
   "vessel": "plate",
   "written_at": "2026-09-27T05:43:05+00:00"
  },
+ "765350cdec83": {
+  "avoid": [
+   "spaghetti tomato sauce",
+   "macaroni",
+   "pho",
+   "pad thai",
+   "raw ground meat",
+   "rice"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item noodles tossed with minced meat in chili oil?",
+    "yes": true
+   },
+   {
+    "q": "Are the noodles coated in Italian red pasta sauce?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish made with rice instead of noodles?",
+    "yes": false
+   }
+  ],
+  "dish": "dan dan noodles",
+  "look": "chewy wheat noodles tossed in chili oil sauce, topped with seasoned minced pork, chopped roasted peanuts, sliced red chili, chopped green scallions",
+  "model": "gemini-3.6-flash",
+  "name": "Spicy Dan Dan Noodles",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-08T05:15:15+00:00"
+ },
  "769bc6de495a": {
   "avoid": [
    "meat",
@@ -22017,6 +22188,38 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-10-28T03:49:46+00:00"
+ },
+ "867d22741339": {
+  "avoid": [
+   "burrito",
+   "taco",
+   "enchilada",
+   "quesadilla",
+   "raw meat",
+   "hard shell taco"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a steamed corn husk tamale with rice and beans?",
+    "yes": true
+   },
+   {
+    "q": "Is the main item a tortilla wrap like a burrito?",
+    "yes": false
+   },
+   {
+    "q": "Is the tamale wrapped in plastic foil instead of corn husk?",
+    "yes": false
+   }
+  ],
+  "dish": "tamales with rice and beans",
+  "look": "steamed corn husk tamale partially peeled open showing corn masa and shredded meat filling, side of red Mexican rice, refried black beans, sprinkle of queso fresco",
+  "model": "gemini-3.6-flash",
+  "name": "Tamales con Arroz y Frijoles",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-08T05:15:15+00:00"
  },
  "86ab20d5a48c": {
   "avoid": [
@@ -26977,6 +27180,38 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-10-07T11:12:33+00:00"
+ },
+ "9fb6f14d884b": {
+  "avoid": [
+   "deep fried chicken",
+   "raw chicken",
+   "pasta",
+   "noodles",
+   "tacos",
+   "beef steak"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item chicken pieces in orange-red curry sauce?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken breaded or deep fried?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a dry sandwich or wrap?",
+    "yes": false
+   }
+  ],
+  "dish": "chicken tikka masala",
+  "look": "tender roasted chicken chunks drenched in orange-red tikka masala curry sauce, fluffy white basmati rice, charred garlic naan bread, roasted spiced mixed vegetables",
+  "model": "gemini-3.6-flash",
+  "name": "Chicken Tikka Masala, Masala Vegetables, Naan Bread, Steamed Basmati Rice",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-08T05:15:15+00:00"
  },
  "9fbf83fc6102": {
   "avoid": [
@@ -33429,6 +33664,39 @@
   "vessel": "plate",
   "written_at": "2026-11-04T21:33:03+00:00"
  },
+ "bf2d21cc818b": {
+  "avoid": [
+   "raw chicken",
+   "grilled chicken",
+   "noodles",
+   "soup",
+   "sushi",
+   "naan",
+   "tacos"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item fried breaded sliced chicken cutlet with brown curry?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken unbreaded or raw?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish served with pasta or noodles?",
+    "yes": false
+   }
+  ],
+  "dish": "chicken katsu curry",
+  "look": "crispy panko-breaded golden chicken cutlet sliced into strips, dark brown savory curry sauce with carrots, mound of white jasmine rice, creamy cabbage coleslaw",
+  "model": "gemini-3.6-flash",
+  "name": "Chicken Katsu Curry",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-08T05:15:15+00:00"
+ },
  "bf2d3e810d6e": {
   "avoid": [
    "savory pizza",
@@ -36973,6 +37241,38 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-09-27T06:03:50+00:00"
+ },
+ "d1141a2c476b": {
+  "avoid": [
+   "untoasted bread",
+   "raw cheese",
+   "bacon",
+   "burger",
+   "cold sandwich",
+   "pasta"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a toasted cheese sandwich paired with red soup?",
+    "yes": true
+   },
+   {
+    "q": "Is the sandwich untoasted white bread?",
+    "yes": false
+   },
+   {
+    "q": "Does the sandwich contain meat like a burger patty?",
+    "yes": false
+   }
+  ],
+  "dish": "grilled cheese sandwich and tomato soup",
+  "look": "golden buttered toasted bread slice melted yellow cheddar cheese cut diagonally, accompanied by thick red tomato soup swirl of cream",
+  "model": "gemini-3.6-flash",
+  "name": "Grilled Cheese and Tomato Soup",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-08T05:15:15+00:00"
  },
  "d1bf15a7c58a": {
   "avoid": [
@@ -41073,6 +41373,38 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-03T08:46:53+00:00"
+ },
+ "eb0e8f38e89d": {
+  "avoid": [
+   "ice cream",
+   "cake slice",
+   "pie",
+   "un-toasted marshmallow",
+   "savory food",
+   "meat"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a toasted marshmallow chocolate graham cracker sandwich?",
+    "yes": true
+   },
+   {
+    "q": "Is the marshmallow raw and untoasted white?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a slice of cake or pie?",
+    "yes": false
+   }
+  ],
+  "dish": "s'mores dessert",
+  "look": "golden toasted marshmallow with light charred brown patches, melted gooey milk chocolate layer, sandwiched between crisp square honey graham crackers",
+  "model": "gemini-3.6-flash",
+  "name": "S’mores Dessert",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-08T05:15:15+00:00"
  },
  "eb2932382f79": {
   "avoid": [
