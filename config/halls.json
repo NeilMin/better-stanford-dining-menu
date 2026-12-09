@@ -1,6 +1,6 @@
 {
   "_source": "https://rde.stanford.edu/dining-hospitality/dining-locations-hours",
-  "_captured": "2026-12-06",
+  "_captured": "2026-12-08",
   "_note": "Ground truth schedules for R&DE dining halls. Static hall metadata (menu_key, aliases, colors, address) is hand-maintained; schedules and late_night.closed are auto-synced by bsdm/hours_sync.py when the R&DE hours page or linked holiday PDFs change (entries marked \"manual\": true are never overwritten).",
   "_schema": {
     "menu_key": "value submitted to the rdeapps lstLocations dropdown",
@@ -16,7 +16,9 @@
     {
       "id": "arrillaga",
       "menu_key": "Arrillaga",
-      "aliases": ["AFDC"],
+      "aliases": [
+        "AFDC"
+      ],
       "name": "Arrillaga Family Dining Commons",
       "short": "Arrillaga",
       "address": "489 Arguello Mall, Stanford, CA 94305",
@@ -27,24 +29,198 @@
       "mark": "#B8B8EA",
       "dark_wash": "#2C2B3F",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:00","14:30"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","10:00"], "Lunch": ["11:30","14:30"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-11-23", "to": "2026-11-27", "label": "Thanksgiving Week Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","10:00"], "Lunch": ["11:00","14:00"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-12-09", "to": "2026-12-09", "label": "Winter Break: closes after lunch (1:30 p.m.) Dec 9", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","10:00"], "Lunch": ["11:00","13:30"]}},
-        {"from": "2026-12-10", "to": "2027-01-01", "label": "Winter Break closure: after lunch Dec 9, reopens with brunch Jan 2", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","10:00"], "Lunch": ["11:00","15:00"], "Dinner": ["17:00","20:30"]}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [5,6],
-         "meals": {"Lunch": ["09:30","13:30"], "Dinner": ["17:00","20:00"]}}
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-09",
+          "label": "Winter Break: closes after lunch (13:30) Dec 9",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "10:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ]
+          },
+          "source": "auto"
+        },
+        {
+          "from": "2026-12-10",
+          "to": "2027-01-01",
+          "label": "Winter Break closure: after lunch Dec 9, reopens with lunch Jan 2",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "14:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "10:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "14:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-23",
+          "to": "2026-11-27",
+          "label": "Thanksgiving Week Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "10:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "14:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "10:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "15:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:30"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "09:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        }
       ],
-      "late_night": {"name": "Arrillaga Nights", "days": [1,2,3,4,5], "hours": ["21:00","02:00"],
-                     "closed": [{"from": "2026-11-20", "to": "2026-11-30", "label": "Thanksgiving: closes after service Nov 19, reopens Dec 1"},
-                                {"from": "2026-12-09", "to": "2027-01-04", "label": "Winter Break: closes after service Dec 8, reopens Jan 5"}]}
+      "late_night": {
+        "name": "Arrillaga Nights",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "hours": [
+          "21:00",
+          "02:00"
+        ],
+        "closed": [
+          {
+            "from": "2026-11-20",
+            "to": "2026-11-30",
+            "label": "Thanksgiving: closes after service Nov 19, reopens Dec 1"
+          },
+          {
+            "from": "2026-12-09",
+            "to": "2027-01-04",
+            "label": "Winter Break: closes after service Dec 8, reopens Jan 5",
+            "source": "auto"
+          }
+        ]
+      }
     },
     {
       "id": "lakeside",
@@ -59,31 +235,229 @@
       "mark": "#FFC000",
       "dark_wash": "#3C2B02",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["18:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-16", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:00"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-09-17", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:30"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-11-23", "to": "2026-11-27", "label": "Thanksgiving Week Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","10:00"], "Lunch": ["11:00","14:00"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-12-12", "to": "2026-12-12", "label": "Winter Break: closes after brunch Dec 12", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["09:30","13:30"]}},
-        {"from": "2026-12-13", "to": "2027-01-01", "label": "Winter Break closure: after brunch Dec 12, reopens with brunch Jan 2", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","10:00"], "Lunch": ["11:00","14:00"], "Dinner": ["17:00","20:30"]}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [5,6],
-         "meals": {"Lunch": ["09:30","13:30"], "Dinner": ["17:00","20:00"]}}
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-12",
+          "label": "Winter Break: closes after brunch Dec 12",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "09:30",
+              "13:30"
+            ]
+          },
+          "source": "auto"
+        },
+        {
+          "from": "2026-12-13",
+          "to": "2027-01-01",
+          "label": "Winter Break closure: after lunch Dec 12, reopens with lunch Jan 2",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "18:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-16",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-17",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-23",
+          "to": "2026-11-27",
+          "label": "Thanksgiving Week Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "10:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "14:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "10:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "14:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:30"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "09:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        }
       ],
-      "late_night": {"name": "Late Night at Lakeside", "days": [6,0,1,2,3], "hours": ["21:30","02:00"],
-                     "closed": [{"from": "2026-11-20", "to": "2026-11-28", "label": "Thanksgiving: closes after service Nov 19, reopens Nov 29"},
-                                {"from": "2026-12-11", "to": "2027-01-03", "label": "Winter Break: closes after service Dec 10, reopens Jan 4"}]}
+      "late_night": {
+        "name": "Late Night at Lakeside",
+        "days": [
+          6,
+          0,
+          1,
+          2,
+          3
+        ],
+        "hours": [
+          "21:30",
+          "02:00"
+        ],
+        "closed": [
+          {
+            "from": "2026-11-20",
+            "to": "2026-11-28",
+            "label": "Thanksgiving: closes after service Nov 19, reopens Nov 29"
+          },
+          {
+            "from": "2026-12-11",
+            "to": "2027-01-03",
+            "label": "Winter Break: closes after service Dec 10, reopens Jan 4",
+            "source": "auto"
+          }
+        ]
+      }
     },
     {
       "id": "wilbur",
       "menu_key": "Wilbur",
-      "aliases": ["Wibur"],
+      "aliases": [
+        "Wibur"
+      ],
       "name": "Wilbur Dining",
       "short": "Wilbur",
       "address": "658 Escondido Rd, Stanford, CA 94305",
@@ -94,20 +468,162 @@
       "mark": "#8EB6F8",
       "dark_wash": "#212E43",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["18:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-16", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:00"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-09-17", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:30"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-11-21", "to": "2026-11-27", "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-12-12", "to": "2027-01-01", "label": "Winter Break closure: after dinner Dec 11, reopens with brunch Jan 2", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:00","13:30"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [5,6],
-         "meals": {"Lunch": ["10:30","13:30"], "Dinner": ["17:00","20:00"]}}
+        {
+          "from": "2026-12-12",
+          "to": "2027-01-01",
+          "label": "Winter Break closure: after dinner Dec 11, reopens with lunch Jan 2",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "18:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-16",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-17",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-21",
+          "to": "2026-11-27",
+          "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {}
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "10:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        }
       ],
       "late_night": null
     },
@@ -124,27 +640,168 @@
       "mark": "#7ED957",
       "dark_wash": "#1E3515",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","10:00"], "Lunch": ["11:00","13:30"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:00","13:00"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-11-21", "to": "2026-11-27", "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-12-12", "to": "2026-12-12", "label": "Winter Break: closes after brunch Dec 12", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["10:30","13:30"]}},
-        {"from": "2026-12-13", "to": "2027-01-01", "label": "Winter Break closure: after brunch Dec 12, reopens with brunch Jan 2", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:00","13:30"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [5,6],
-         "meals": {"Lunch": ["10:30","13:30"], "Dinner": ["17:00","20:00"]}}
+        {
+          "from": "2026-12-12",
+          "to": "2026-12-12",
+          "label": "Winter Break: closes after brunch Dec 12",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "10:30",
+              "13:30"
+            ]
+          },
+          "source": "auto"
+        },
+        {
+          "from": "2026-12-13",
+          "to": "2027-01-01",
+          "label": "Winter Break closure: after lunch Dec 12, reopens with lunch Jan 2",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "10:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "13:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-21",
+          "to": "2026-11-27",
+          "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {}
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "10:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        }
       ],
       "late_night": null
     },
     {
       "id": "florencemoore",
       "menu_key": "FlorenceMoore",
-      "aliases": ["FloMo"],
+      "aliases": [
+        "FloMo"
+      ],
       "name": "Florence Moore Dining",
       "short": "FloMo",
       "address": "436 Mayfield Ave, Stanford, CA 94305",
@@ -155,20 +812,162 @@
       "mark": "#BEC754",
       "dark_wash": "#2E310C",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["18:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-16", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:00"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-09-17", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:30"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-11-21", "to": "2026-11-27", "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-12-12", "to": "2027-01-01", "label": "Winter Break closure: after dinner Dec 11, reopens with brunch Jan 2", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:00","13:30"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [5,6],
-         "meals": {"Lunch": ["10:30","13:30"], "Dinner": ["17:00","20:00"]}}
+        {
+          "from": "2026-12-12",
+          "to": "2027-01-01",
+          "label": "Winter Break closure: after dinner Dec 11, reopens with lunch Jan 2",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "18:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-16",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-17",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-21",
+          "to": "2026-11-27",
+          "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {}
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "10:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        }
       ],
       "late_night": null
     },
@@ -185,27 +984,171 @@
       "mark": "#F997AA",
       "dark_wash": "#422329",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["18:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-16", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:00"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-09-17", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:30","13:30"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-11-21", "to": "2026-11-27", "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-12-12", "to": "2027-01-01", "label": "Winter Break closure: after dinner Dec 11, reopens with brunch Jan 2", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Breakfast": ["07:30","09:00"], "Lunch": ["11:00","13:30"], "Dinner": ["17:00","20:00"]}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [5,6],
-         "meals": {"Lunch": ["10:30","13:30"], "Dinner": ["17:00","20:00"]}}
+        {
+          "from": "2026-12-12",
+          "to": "2027-01-01",
+          "label": "Winter Break closure: after dinner Dec 11, reopens with lunch Jan 2",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "18:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-16",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-17",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-21",
+          "to": "2026-11-27",
+          "label": "Thanksgiving closure: after service Nov 20, reopens with brunch Nov 28",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {}
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Breakfast": [
+              "07:30",
+              "09:00"
+            ],
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "10:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        }
       ],
       "late_night": null
     },
     {
       "id": "gerhardcasper",
       "menu_key": "GerhardCasper",
-      "aliases": ["Casper"],
+      "aliases": [
+        "Casper"
+      ],
       "name": "Gerhard Casper Dining Commons",
       "short": "Casper",
       "address": "661 Escondido Rd, Stanford, CA 94305",
@@ -216,18 +1159,152 @@
       "mark": "#E5B474",
       "dark_wash": "#3A2B16",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["18:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-16", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:30","13:00"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-09-17", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:30","13:30"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-11-21", "to": "2026-11-29", "label": "Thanksgiving closure: after service Nov 20, reopens with lunch Nov 30", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-12-09", "to": "2027-01-03", "label": "Winter Break closure: after dinner Dec 8, reopens with lunch Jan 4", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["17:00","20:00"]}}
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-09",
+          "label": "Winter Break: closes after lunch Dec 9",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ]
+          },
+          "source": "auto"
+        },
+        {
+          "from": "2026-12-10",
+          "to": "2027-01-03",
+          "label": "Winter Break closure: after lunch Dec 9, reopens with lunch Jan 4",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "18:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-16",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:30",
+              "13:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-17",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-21",
+          "to": "2026-11-29",
+          "label": "Thanksgiving closure: after service Nov 20, reopens with lunch Nov 30",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {}
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "20:00"
+            ]
+          }
+        }
       ],
       "late_night": null,
       "closed_note": "No weekend service listed on the R&DE hours page."
@@ -245,18 +1322,131 @@
       "mark": "#8ACFB4",
       "dark_wash": "#1B342B",
       "schedules": [
-        {"from": "2026-09-15", "to": "2026-09-15", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["18:00","20:00"]}},
-        {"from": "2026-09-16", "to": "2026-09-16", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:30","13:00"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-09-17", "to": "2026-09-17", "label": "NSO Hours", "days": [0,1,2,3,4,5,6],
-         "meals": {"Lunch": ["11:30","13:30"], "Dinner": ["17:00","19:00"]}},
-        {"from": "2026-11-21", "to": "2026-11-29", "label": "Thanksgiving closure: after service Nov 20, reopens with lunch Nov 30", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-12-12", "to": "2027-01-03", "label": "Winter Break closure: after dinner Dec 11, reopens with lunch Jan 4", "days": [0,1,2,3,4,5,6],
-         "meals": {}},
-        {"from": "2026-09-18", "to": null, "label": "Fall Hours", "days": [0,1,2,3,4],
-         "meals": {"Lunch": ["11:00","13:30"], "Dinner": ["17:00","19:00"]}}
+        {
+          "from": "2026-12-12",
+          "to": "2027-01-03",
+          "label": "Winter Break closure: after dinner Dec 11, reopens with lunch Jan 4",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {},
+          "source": "auto"
+        },
+        {
+          "from": "2026-09-15",
+          "to": "2026-09-15",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "18:00",
+              "20:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-16",
+          "to": "2026-09-16",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:30",
+              "13:00"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-09-17",
+          "to": "2026-09-17",
+          "label": "NSO Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {
+            "Lunch": [
+              "11:30",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        },
+        {
+          "from": "2026-11-21",
+          "to": "2026-11-29",
+          "label": "Thanksgiving closure: after service Nov 20, reopens with lunch Nov 30",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "meals": {}
+        },
+        {
+          "from": "2026-09-18",
+          "to": null,
+          "label": "Fall Hours",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "meals": {
+            "Lunch": [
+              "11:00",
+              "13:30"
+            ],
+            "Dinner": [
+              "17:00",
+              "19:00"
+            ]
+          }
+        }
       ],
       "late_night": null,
       "closed_note": "No weekend service listed on the R&DE hours page."
@@ -277,7 +1467,11 @@
     }
   ],
   "defaults": {
-    "selected": ["arrillaga", "lakeside", "wilbur"],
+    "selected": [
+      "arrillaga",
+      "lakeside",
+      "wilbur"
+    ],
     "highlight": "meat"
   }
 }
