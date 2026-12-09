@@ -11660,30 +11660,19 @@
    "pork",
    "fish",
    "shrimp",
-   "soup",
-   "broth",
    "cheese",
-   "basil leaf",
-   "red pasta sauce",
-   "tomato soup"
+   "dry pasta",
+   "pasta without sauce"
   ],
   "checks": [
    {
-    "q": "Is this pasta with beans and vegetables?",
-    "yes": true
-   },
-   {
     "q": "Does the dish contain meat or seafood?",
-    "yes": false
-   },
-   {
-    "q": "Is the dish served as a watery soup or broth?",
     "yes": false
    }
   ],
   "dish": "Pasta with white beans and roasted vegetables",
   "hand": true,
-  "look": "short penne pasta in a shallow bowl, many large plump white beans visible throughout, roasted zucchini and yellow squash chunks, strips of roasted red pepper, light orange tomato coating, chopped parsley",
+  "look": "deep bowl of penne pasta sitting in a pool of thick bright red tomato sauce and broth, red sauce visible at the bottom and around the pasta, white cannellini beans and dark green kale mixed in, roasted zucchini and red pepper chunks on top, chopped parsley",
   "model": "gemini-flash-latest",
   "name": "Fagioli Pasta with Roasted Vegetables",
   "rev": 6,
