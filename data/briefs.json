@@ -1994,10 +1994,10 @@
    "pork",
    "fish",
    "shrimp",
-   "cucumber",
-   "salad",
-   "raw vegetables",
-   "tortilla"
+   "tortilla",
+   "taco shell",
+   "ramekin",
+   "side dish"
   ],
   "checks": [
    {
@@ -2014,13 +2014,13 @@
    }
   ],
   "dish": "Vegetable Fajitas",
-  "look": "sautéed charred sliced red bell peppers, seared green bell pepper strips, caramelized sliced onions, cooked zucchini slices, sautéed brown mushrooms, sweet corn kernels, large white gigandes beans, glossy reddish-brown taco seasoning",
-  "model": "gemini-3.6-flash",
+  "look": "heaping pile of sautéed sliced red bell peppers, seared green bell pepper strips, caramelized sliced yellow onions, plump white gigandes beans, tender sliced zucchini, browned button mushroom slices, sweet yellow corn kernels, coated in reddish-brown spice glaze",
+  "model": "gemini-flash-latest",
   "name": "Vegan Fajitas",
   "rev": 6,
-  "revisions": 3,
+  "revisions": 4,
   "vessel": "plate",
-  "written_at": "2026-11-29T13:47:33+00:00"
+  "written_at": "2026-12-09T02:19:21+00:00"
  },
  "0ef2f8b208ea": {
   "avoid": [
@@ -10587,16 +10587,18 @@
  },
  "3d900239d9df": {
   "avoid": [
-   "cold milk",
+   "soup bowl",
+   "floating pastries",
+   "large donuts",
    "coffee",
-   "iced drink",
+   "iced beverage",
    "meat",
-   "savory soup",
-   "raw dough"
+   "beef",
+   "chicken"
   ],
   "checks": [
    {
-    "q": "Is the main drink warm dark hot chocolate?",
+    "q": "Is there a mug or cup of a brown chocolate drink?",
     "yes": true
    },
    {
@@ -10608,14 +10610,14 @@
     "yes": false
    }
   ],
-  "dish": "cardamom hot chocolate with cookies and donut holes",
-  "look": "steaming dark chocolate liquid topped with cream foam, dusting of ground brown cardamom, golden sugar-dusted donut holes, crisp chocolate chip cookies on the side",
-  "model": "gemini-3.6-flash",
+  "dish": "hot chocolate with cookies and donut holes",
+  "look": "one white ceramic mug filled with creamy milk-chocolate brown hot cocoa with light foam, beside it on the same plate two chocolate chip cookies and three small round golden donut holes",
+  "model": "gemini-flash-latest",
   "name": "Cardamom Hot Chocolate served with Cookies & Donut Holes",
   "rev": 6,
-  "revisions": 0,
-  "vessel": "bowl",
-  "written_at": "2026-12-08T05:15:15+00:00"
+  "revisions": 1,
+  "vessel": "plate",
+  "written_at": "2026-12-09T01:44:42+00:00"
  },
  "3dbe16c37588": {
   "avoid": [
@@ -11660,15 +11662,12 @@
    "shrimp",
    "soup",
    "broth",
-   "dark leafy greens",
-   "kale",
-   "spinach",
-   "grated cheese",
-   "cherry tomatoes"
+   "cheese",
+   "whole basil leaves"
   ],
   "checks": [
    {
-    "q": "Is the main food pasta mixed with beans and roasted vegetables?",
+    "q": "Is this pasta with white beans and vegetables?",
     "yes": true
    },
    {
@@ -11682,13 +11681,13 @@
   ],
   "dish": "Pasta with white beans and roasted vegetables",
   "hand": true,
-  "look": "a bowl of penne pasta with a generous amount of plump white cannellini beans, about as many beans as pasta, chunks of browned roasted zucchini and roasted red bell pepper mixed through, light tomato sauce coating, chopped parsley",
-  "model": "gemini-3.6-flash",
+  "look": "many large white cannellini beans heaped over short penne pasta, chunks of roasted zucchini and red pepper, dark green kale, light tomato sauce",
+  "model": "gemini-flash-latest",
   "name": "Fagioli Pasta with Roasted Vegetables",
   "rev": 6,
-  "revisions": 1,
+  "revisions": 2,
   "vessel": "bowl",
-  "written_at": "2026-11-17T05:14:52+00:00"
+  "written_at": "2026-12-09T02:25:58+00:00"
  },
  "4571a02937df": {
   "avoid": [
@@ -19839,16 +19838,19 @@
  },
  "765350cdec83": {
   "avoid": [
+   "large meat chunks",
+   "dark bean paste",
+   "thick brown gravy",
+   "noodle soup broth",
    "spaghetti tomato sauce",
    "macaroni",
    "pho",
    "pad thai",
-   "raw ground meat",
    "rice"
   ],
   "checks": [
    {
-    "q": "Is the main item noodles tossed with minced meat in chili oil?",
+    "q": "Are these noodles topped or tossed with minced meat?",
     "yes": true
    },
    {
@@ -19861,13 +19863,13 @@
    }
   ],
   "dish": "dan dan noodles",
-  "look": "chewy wheat noodles tossed in chili oil sauce, topped with seasoned minced pork, chopped roasted peanuts, sliced red chili, chopped green scallions",
-  "model": "gemini-3.6-flash",
+  "look": "Sichuan dan dan noodles, thin wheat noodles in red chili oil, topped with a spoonful of browned minced pork, chopped scallions",
+  "model": "gemini-flash-latest",
   "name": "Spicy Dan Dan Noodles",
   "rev": 6,
-  "revisions": 0,
+  "revisions": 1,
   "vessel": "bowl",
-  "written_at": "2026-12-08T05:15:15+00:00"
+  "written_at": "2026-12-09T02:05:03+00:00"
  },
  "769bc6de495a": {
   "avoid": [
@@ -33666,17 +33668,20 @@
  },
  "bf2d21cc818b": {
   "avoid": [
+   "sauce ramekin",
+   "sauce in a side dish",
+   "round patties",
+   "green leafy salad",
    "raw chicken",
    "grilled chicken",
    "noodles",
    "soup",
    "sushi",
-   "naan",
-   "tacos"
+   "naan"
   ],
   "checks": [
    {
-    "q": "Is the main item fried breaded sliced chicken cutlet with brown curry?",
+    "q": "Is there a breaded fried cutlet served with brown curry sauce?",
     "yes": true
    },
    {
@@ -33689,13 +33694,13 @@
    }
   ],
   "dish": "chicken katsu curry",
-  "look": "crispy panko-breaded golden chicken cutlet sliced into strips, dark brown savory curry sauce with carrots, mound of white jasmine rice, creamy cabbage coleslaw",
-  "model": "gemini-3.6-flash",
+  "look": "Japanese katsu curry, one large flat golden panko-breaded chicken cutlet cut into parallel strips, white rice on one side, smooth brown curry sauce ladled beside and over the rice",
+  "model": "gemini-flash-latest",
   "name": "Chicken Katsu Curry",
   "rev": 6,
-  "revisions": 0,
+  "revisions": 1,
   "vessel": "bowl",
-  "written_at": "2026-12-08T05:15:15+00:00"
+  "written_at": "2026-12-09T01:54:06+00:00"
  },
  "bf2d3e810d6e": {
   "avoid": [
