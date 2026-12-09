@@ -493,6 +493,12 @@ JSON block so a dish name cannot close the script tag early.
   so old saves that carry them still open on the meal coming up. The build's LCP preload
   (`find_lcp_image()`) still assumes Dinner: the build cannot know the viewer's clock, and
   dinner is the busiest window.
+- **Once the page is up, only the reader moves the meal.** `upcoming()` picks it on arrival;
+  after that a day or a set of halls that does not serve it leaves it picked, each column says
+  why it is empty, and its chip keeps the thumb with the word greyed. `render()` used to swap in
+  the day's last meal after the chips were drawn: Dinner stayed lit over Saturday's lunch, and
+  stepping back to Friday brought Lunch along. A test holds every `state.meal =` to a meal the
+  reader pressed.
 - **A selection that is only the defaults is not saved**, so changing `defaults.selected` in
   `config/halls.json` reaches everyone who never picked a hall. v4 saved it regardless; `legacy()`
   drops the old Arrillaga/Wilbur/FloMo default on the way to v5, keeping any other selection.

@@ -1180,8 +1180,11 @@
     // The hall page's written-out week is for readers that run no script.
     document.getElementById("prerender")?.remove();
 
-    const meals = availableMeals(state.date);
-    if (meals.length && !meals.includes(state.meal)) state.meal = meals[meals.length - 1];
+    // The meal is the reader's: a day or a hall that does not serve it leaves
+    // it picked, and each column says why it is empty. render() once swapped
+    // in that day's last meal, after the chips were drawn -- the bar said
+    // Dinner over a board of Saturday's lunch, and stepping back to Friday
+    // brought Lunch along. Only upcoming(), on arrival, chooses a meal.
 
     const { spread, serving: servingHalls } = tally(matchesDiet);
 

@@ -405,6 +405,10 @@ html:lang(en) .brand span { display: block; overflow: hidden; text-overflow: ell
   box-shadow: var(--shadow-1);
 }
 .chip-seg:disabled { color: var(--ink-3); opacity: .55; }
+/* The meal stays picked on a day that does not serve it (render()). Faded
+   whole, its thumb read fainter than the meal beside it, as if that one were
+   picked: so the thumb stays and only the word goes grey. */
+.chip-seg[aria-pressed="true"]:disabled { opacity: 1; }
 
 /* Halls and filters: one row each, labelled in the margin. */
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

@@ -836,6 +836,20 @@ class TestOpeningMeal:
                    prelude=prelude, tmp_path=tmp_path)
         assert got == [{"date": "2026-10-13", "meal": "Breakfast"}]
 
+    def test_once_the_page_is_up_only_the_reader_moves_the_meal(self):
+        """upcoming() picks the meal on arrival; after that a different day or
+        different halls leave it alone, served or not, and the board says why
+        it is empty. render() used to swap in the day's last meal, after the
+        chips were drawn: Dinner stayed lit over Saturday's lunch, and stepping
+        back to Friday brought Lunch along. So every assignment to state.meal
+        is a meal the reader pressed: its chip, or the Late Night tip's button."""
+        import re
+
+        from jsbridge import APP_JS
+
+        writes = re.findall(r"\bstate\.meal\s*=(?!=)\s*([^;]+);", APP_JS.read_text())
+        assert sorted(writes) == ['"Late Night"', "m"]
+
 
 class TestClosuresUI:
     """Campus-wide closures show a concise break greeting with the reopen date
