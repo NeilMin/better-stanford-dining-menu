@@ -19127,6 +19127,40 @@
   "vessel": "plate",
   "written_at": "2026-09-27T04:53:30+00:00"
  },
+ "7042b427692e": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "real bacon",
+   "burger bun"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a pile of french fries with toppings?",
+    "yes": true
+   },
+   {
+    "q": "Is there real meat or bacon in the dish?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish served as a burger in a bun?",
+    "yes": false
+   }
+  ],
+  "dish": "loaded garlic french fries",
+  "look": "crisp golden shoestring french fries, smothered in rich brown savory gravy, melted shredded vegan cheese, sliced plant-based hot dog rounds, diced sautéed onions, red and green bell pepper bits, minced garlic garnish",
+  "model": "gemini-flash-latest",
+  "name": "Garlic Fries “Poutine”",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-10T07:01:04+00:00"
+ },
  "70446c063eaf": {
   "avoid": [
    "salmon",
@@ -22213,6 +22247,40 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-12-08T05:15:15+00:00"
+ },
+ "86a7500e85d7": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "peas",
+   "raw rice"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food yellow cooked rice?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat or seafood mixed in?",
+    "yes": false
+   },
+   {
+    "q": "Does the rice look white instead of yellow?",
+    "yes": false
+   }
+  ],
+  "dish": "turmeric rice",
+  "look": "fluffy cooked long-grain rice, vibrant bright golden-yellow color, separate tender steamed grains, piled high, lightly glistening surface, solid even yellow tone throughout",
+  "model": "gemini-flash-latest",
+  "name": "Turmeric Rice",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-10T07:01:04+00:00"
  },
  "86ab20d5a48c": {
   "avoid": [
@@ -25304,6 +25372,40 @@
   "revisions": 1,
   "vessel": "plate",
   "written_at": "2026-10-02T12:29:21+00:00"
+ },
+ "954cdc52e7e5": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "rice",
+   "noodles"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish cooked eggplant and bell peppers in sauce?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat or poultry?",
+    "yes": false
+   },
+   {
+    "q": "Is the eggplant raw?",
+    "yes": false
+   }
+  ],
+  "dish": "tamarind eggplant and bell peppers",
+  "look": "tender cooked eggplant chunks with glossy dark purple skin, mixed with tender red and green bell pepper slices, completely coated in a thick, sticky dark-amber tamarind glaze, caramelized edges",
+  "model": "gemini-flash-latest",
+  "name": "Tamarind Eggplant & Peppers",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-10T07:01:04+00:00"
  },
  "95932d2288db": {
   "avoid": [
@@ -44986,6 +45088,40 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-09-27T05:36:06+00:00"
+ },
+ "fd22b82f97b1": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "steak",
+   "mayonnaise"
+  ],
+  "checks": [
+   {
+    "q": "Is the item a bowl of green herb sauce?",
+    "yes": true
+   },
+   {
+    "q": "Is there a steak or cut of meat in the dish?",
+    "yes": false
+   },
+   {
+    "q": "Is the sauce thick and creamy white like mayonnaise?",
+    "yes": false
+   }
+  ],
+  "dish": "chimichurri sauce",
+  "look": "vibrant emerald green herb sauce, finely chopped fresh parsley and cilantro, minced white garlic bits, suspended in glossy translucent red wine vinegar and oil, loose spoonable consistency",
+  "model": "gemini-flash-latest",
+  "name": "Chimichurri Sauce",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-10T07:01:04+00:00"
  },
  "fd6502cd7003": {
   "avoid": [
