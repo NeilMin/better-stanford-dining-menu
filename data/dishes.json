@@ -1935,7 +1935,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "Two breaded cutlets topped with white sauce and black specks, served with broccoli and a small bowl of white sauce."
   },
-  "last_seen": "2026-11-22",
+  "last_seen": "2026-12-09",
   "min_order": 0,
   "model": "sdxl",
   "name": "Chicken Fried Chicken",
@@ -5500,14 +5500,14 @@
   "generated_at": "2026-10-01T00:31:00+00:00",
   "icon": "plate",
   "image": "208de60b7c00.webp",
-  "ingredients": "corn starch, flour, ketchup, pork, vinegar, brown sugar, bell pepper, tamari sauce, pineapple, natural beet coloring, fried in canola oil",
+  "ingredients": "pork, oil, bell peppers, pineapple juice, ketchup, vinegar, brown sugar, coconut liquid aminos, cornstarch",
   "is_station": false,
   "judge": {
    "at": "2026-10-01T00:30:59+00:00",
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A bowl of glazed meat chunks with red and yellow peppers in a dark sauce."
   },
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-11-10",
   "min_order": 0,
   "model": "sdxl",
   "name": "Sweet & Sour Pork",
@@ -5515,11 +5515,13 @@
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 0,
-  "prompt": "Sweet & Sour Pork, tender cooked pork cuts, succulent meat texture, browned edges, made with ketchup, pork, bell pepper, tamari sauce, pineapple, natural beet coloring, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt": "Sweet & Sour Pork, tender cooked pork cuts, succulent meat texture, browned edges, made with pork, bell peppers, ketchup, coconut liquid aminos, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
   "prompt_rev": 9,
   "seed": 546170379,
   "station_only": false,
-  "tags": []
+  "tags": [
+   "gluten-free"
+  ]
  },
  "20baf43c2c36": {
   "category": "vegetarian",
@@ -8278,7 +8280,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A sliced beef steak with a browned exterior and a pink interior, garnished with a sprig of rosemary on a white plate."
   },
-  "last_seen": "2026-12-08",
+  "last_seen": "2026-12-10",
   "min_order": 0,
   "model": "sdxl",
   "name": "Grilled Tri Tip",
@@ -9480,7 +9482,7 @@
   "image": "363e9563d675.webp",
   "ingredients": "potatoes, cream, butter (milk), canola/olive oil blend, garlic, salt, pepper",
   "is_station": false,
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-06",
   "min_order": 3,
   "model": "sdxl",
   "name": "Garlic Mashed Potatoes",
@@ -11334,7 +11336,7 @@
    "seen": "Fried chicken pieces served on a white plate with a small bowl of green sauce in the center."
   },
   "last_seen": "2026-12-09",
-  "min_order": 7,
+  "min_order": 6,
   "model": "sdxl",
   "name": "Nashville Hot Wings",
   "needs_image": true,
@@ -12780,7 +12782,7 @@
   "image": "47bd40b331b0.webp",
   "ingredients": "flour tortilla, cheese, salt, pepper, canola/olive oil blend",
   "is_station": false,
-  "last_seen": "2026-12-09",
+  "last_seen": "2026-12-05",
   "min_order": 6,
   "model": "sdxl",
   "name": "Cheese Quesadilla",
@@ -19557,6 +19559,26 @@
   "station_only": false,
   "tags": []
  },
+ "7042b427692e": {
+  "category": "vegan",
+  "first_seen": "2026-12-10",
+  "icon": "plate",
+  "image": null,
+  "ingredients": "shoestring french fries, plant-based cheese, vegetable oil, flour, onions, celery, bell peppers, cajun seasoning, nutritional yeast, vegetable soup broth, plant-based hotdog (wheat gluten, safflower oil, yeast extract, palm fruit oil, barley malt extract, tomato paste, apple cider vinegar, paprika, spices, sea salt, onions, wheat flour, garlic, natural smoke flavor, celery seed), garlic, canola/olive oil blend",
+  "is_station": false,
+  "last_seen": "2026-12-10",
+  "min_order": 1,
+  "name": "Garlic Fries “Poutine”",
+  "needs_image": true,
+  "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
+  "placeholder": false,
+  "priority": 1,
+  "prompt": "Garlic Fries “Poutine”, made with shoestring french fries, plant-based cheese, onions, celery, bell peppers, cajun seasoning, nutritional yeast, vegetable soup broth, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "station_only": false,
+  "tags": [
+   "vegan"
+  ]
+ },
  "70446c063eaf": {
   "brief_rev": 6,
   "category": "seafood",
@@ -22875,6 +22897,26 @@
   "station_only": false,
   "tags": []
  },
+ "86a7500e85d7": {
+  "category": "other",
+  "first_seen": "2026-12-09",
+  "icon": "plate",
+  "image": null,
+  "ingredients": "Sal, Black pepper, turmeric, onion and oil",
+  "is_station": false,
+  "last_seen": "2026-12-09",
+  "min_order": 4,
+  "name": "Turmeric Rice",
+  "needs_image": true,
+  "negative": "raw rice, uncooked rice, dry rice grains, raw grains, sack of rice, paddy, field, raw rice, uncooked rice, dry rice grains, dry grains, uncooked, sack of rice, burlap sack, grain field, paddy, bulk rice, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
+  "placeholder": false,
+  "priority": 2,
+  "prompt": "Turmeric Rice, steamed fluffy cooked rice grains, glistening and tender, served warm in a ceramic bowl, made with Sal, turmeric, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "station_only": false,
+  "tags": [
+   "gluten-free"
+  ]
+ },
  "86ab20d5a48c": {
   "brief_rev": 6,
   "category": "vegan",
@@ -22920,7 +22962,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "Brown chunks of food in a dark sauce topped with small black spheres, served with a side of more black spheres and a small bowl of dark liquid."
   },
-  "last_seen": "2026-11-22",
+  "last_seen": "2026-12-10",
   "min_order": 0,
   "model": "sdxl",
   "name": "Filipino Pork Adobo",
@@ -25785,7 +25827,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A plate of glazed chicken legs sitting in a dark sauce."
   },
-  "last_seen": "2026-12-02",
+  "last_seen": "2026-12-09",
   "min_order": 0,
   "model": "sdxl",
   "name": "BBQ Chicken (Allergy Friendly)",
@@ -26142,6 +26184,27 @@
   "station_only": false,
   "tags": [
    "vegetarian"
+  ]
+ },
+ "954cdc52e7e5": {
+  "category": "vegan",
+  "first_seen": "2026-12-10",
+  "icon": "plate",
+  "image": null,
+  "ingredients": "eggplant, bell peppers, canola/olive oil blend, salt, pepper, tamarind chutney (cranberry sauce, brown sugar, balsamic vinegar, garam masala, chili powder, salt, cumin)",
+  "is_station": false,
+  "last_seen": "2026-12-10",
+  "min_order": 1,
+  "name": "Tamarind Eggplant & Peppers",
+  "needs_image": true,
+  "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
+  "placeholder": false,
+  "priority": 1,
+  "prompt": "Tamarind Eggplant & Peppers, made with eggplant, bell peppers, tamarind chutney, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "station_only": false,
+  "tags": [
+   "gluten-free",
+   "vegan"
   ]
  },
  "957ca3154d37": {
@@ -27304,7 +27367,7 @@
   "image": "9bfd81d42dfc.webp",
   "ingredients": "tomatoes, tomato paste, cream, milk powder, butter, parmesan cheese, flour, soybean oil, sugar, salt, onion, garlic, spices, citric acid, natural flavor",
   "is_station": false,
-  "last_seen": "2026-12-05",
+  "last_seen": "2026-12-09",
   "min_order": 11,
   "model": "sdxl",
   "name": "Creamy Marinara",
@@ -31789,7 +31852,7 @@
   "image": "b0af1687f4aa.webp",
   "ingredients": "rice, vegetable soup base (contains carrots), onion, celery, canola/olive oil blend, oregano, parsley, sage, thyme, bay leaf, garlic, cayenne pepper, salt, pepper",
   "is_station": false,
-  "last_seen": "2026-12-09",
+  "last_seen": "2026-12-03",
   "min_order": 2,
   "model": "sdxl",
   "name": "Dirty Rice",
@@ -34933,14 +34996,14 @@
   "generated_at": "2026-10-01T00:49:35+00:00",
   "icon": "plate",
   "image": "c0ba05e5dca5.webp",
-  "ingredients": "cabbage, carrots, garlic, vegetarian oyster sauce, canola/olive oil blend, salt",
+  "ingredients": "seasonal vegetables, oil, garlic, coconut liquid aminos, mushroom seasoning, vegetarian stir fry sauce, corn starch",
   "is_station": false,
   "judge": {
    "at": "2026-10-01T00:49:35+00:00",
    "judge": "gemma-4-26b-a4b-it",
    "seen": "A bowl of steamed broccoli and sliced carrots."
   },
-  "last_seen": "2026-12-02",
+  "last_seen": "2026-12-09",
   "min_order": 1,
   "model": "sdxl",
   "name": "Vegetable Stir-Fry",
@@ -34948,11 +35011,12 @@
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 1,
-  "prompt": "Vegetable Stir-Fry, made with cabbage, carrots, garlic, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "prompt": "Vegetable Stir-Fry, made with seasonal vegetables, garlic, coconut liquid aminos, mushroom seasoning, vegetarian stir fry sauce, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
   "prompt_rev": 9,
   "seed": 3233416677,
   "station_only": false,
   "tags": [
+   "gluten-free",
    "vegan"
   ]
  },
@@ -38516,7 +38580,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "Four breaded and fried strips of food on a white plate."
   },
-  "last_seen": "2026-12-09",
+  "last_seen": "2026-11-20",
   "min_order": 0,
   "model": "sdxl",
   "name": "Chicken Tender",
@@ -43347,7 +43411,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "Chicken pieces in a red-brown sauce served over white rice and topped with fresh cilantro."
   },
-  "last_seen": "2026-12-09",
+  "last_seen": "2026-12-03",
   "min_order": 0,
   "model": "sdxl",
   "name": "Chipotle Chicken",
@@ -45927,7 +45991,7 @@
    "judge": "gemma-4-26b-a4b-it",
    "seen": "The photo shows three pieces of battered fried food served with a lemon wedge, a small cup of white sauce, and a bowl of white sauce topped with herbs."
   },
-  "last_seen": "2026-10-23",
+  "last_seen": "2026-12-09",
   "min_order": 0,
   "model": "sdxl",
   "name": "Crispy Cod",
@@ -46156,6 +46220,27 @@
   "seed": 4245613167,
   "station_only": false,
   "tags": []
+ },
+ "fd22b82f97b1": {
+  "category": "vegan",
+  "first_seen": "2026-12-10",
+  "icon": "plate",
+  "image": null,
+  "ingredients": "canola oil, cilantro, parsley, limes, garlic, red wine vinegar, black pepper, salt",
+  "is_station": false,
+  "last_seen": "2026-12-10",
+  "min_order": 5,
+  "name": "Chimichurri Sauce",
+  "needs_image": true,
+  "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
+  "placeholder": false,
+  "priority": 2,
+  "prompt": "Chimichurri Sauce, made with cilantro, parsley, limes, garlic, red wine vinegar, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
+  "station_only": false,
+  "tags": [
+   "gluten-free",
+   "vegan"
+  ]
  },
  "fd6502cd7003": {
   "brief_rev": 6,
