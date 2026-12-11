@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "scraped_at": "2026-12-09T22:53:33-08:00",
+ "scraped_at": "2026-12-10T16:10:22-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -490,30 +490,6 @@
      "order": 3
     },
     {
-     "name": "Egg Roll",
-     "recipe_id": "3364001",
-     "description": "",
-     "ingredients": "enriched flour, calcium propionate, malted barley flour, cabbage, celery, carrots, bok choy, enriched durum flour, wheat flour, water chestnuts, bamboo shoots, salt, modified food starch, cottonseed oil, canola oil, sugar, spice, garlic, wheat gluten, sesame oil, dried onion, maltodextrin, natural flavor, disodium inosinate, disodium guanylate, eggs, sesame oil, cornstarch, fried in canola oil",
-     "allergens": [
-      "EGG",
-      "SESAME",
-      "WHEAT"
-     ],
-     "trace_allergens": [
-      "COCONUT",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SHELLFISH",
-      "SOY",
-      "TREENUTS"
-     ],
-     "tags": [
-      "vegetarian"
-     ],
-     "order": 4
-    },
-    {
      "name": "Garlic Rice",
      "recipe_id": "4505728",
      "description": "",
@@ -524,7 +500,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 5
+     "order": 4
     },
     {
      "name": "Vegetable Chow Mein",
@@ -539,36 +515,41 @@
      "tags": [
       "vegan"
      ],
+     "order": 5
+    },
+    {
+     "name": "Creamy Cajun Chicken",
+     "recipe_id": "4369429",
+     "description": "",
+     "ingredients": "chicken, bell pepper, onion, celery, cream, cajun spice, canola olive oil, tomato paste, salt, pepper",
+     "allergens": [
+      "EGG",
+      "MILK",
+      "SOY",
+      "WHEAT"
+     ],
+     "trace_allergens": [],
+     "tags": [],
      "order": 6
     },
     {
-     "name": "Blackened Chicken Protein Bowl",
-     "recipe_id": "BCPB99",
+     "name": "Roasted Potatoes",
+     "recipe_id": "5018531",
      "description": "",
-     "ingredients": "chicken thigh, blackened seasoning, sweet potato, kale, garlic, honey, salt, citrus, red onion, rice vinegar, tomato, parsley",
-     "allergens": [
-      "TRACEALLERGENS"
+     "ingredients": "potatoes, salt, pepper, canola/olive oil blend",
+     "allergens": [],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free",
+      "vegan"
      ],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "SOY",
-      "TREENUTS",
-      "WHEAT"
-     ],
-     "tags": [],
      "order": 7
     },
     {
-     "name": "Herb Roasted Sweet Potatoes",
-     "recipe_id": "5555274",
+     "name": "Roasted Brussels Sprouts",
+     "recipe_id": "6155000",
      "description": "",
-     "ingredients": "sweet potatoes, chives, thyme, rosemary, thyme, garlic, canola/olive oil blend, salt, pepper",
+     "ingredients": "brussels sprouts, canola/olive oil blend, pepper, salt",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
@@ -578,57 +559,46 @@
      "order": 8
     },
     {
-     "name": "Sauteed Kale",
-     "recipe_id": "4077238",
+     "name": "Cheese Quesadilla",
+     "recipe_id": "5193745",
      "description": "",
-     "ingredients": "kale, canola/olive oil blend, garlic, onions, shallots, salt, pepper",
-     "allergens": [],
+     "ingredients": "flour tortilla, cheese, salt, pepper, canola/olive oil blend",
+     "allergens": [
+      "MILK",
+      "SOY",
+      "WHEAT"
+     ],
      "trace_allergens": [
       "COCONUT",
       "EGG",
       "FISH",
-      "MILK",
       "PEANUTS",
       "SESAME",
       "SHELLFISH",
-      "SOY",
-      "TREENUTS",
-      "WHEAT"
+      "TREENUTS"
      ],
      "tags": [
-      "vegan"
+      "vegetarian"
      ],
      "order": 9
     },
     {
-     "name": "Baked Potato Bar",
-     "recipe_id": "6827028",
+     "name": "Caesar Salad",
+     "recipe_id": "5834444",
      "description": "",
-     "ingredients": "",
-     "allergens": [],
-     "trace_allergens": [],
+     "ingredients": "lettuce, tomatoes, caesar dressing (mayonnaise, parmesan cheese, garlic, lemon juice, anchovy, red wine vinegar, dijon mustard, worcestershire sauce [vinegar, molasses, corn syrup, anchovies, salt, garlic, tamarind concentrate, cloves, natural flavorings, chili pepper extract], hot sauce, salt, pepper), parmesan cheese, croutons (wheat flour, canola and/or sunflower oil, whey, salt, yeast, corn syrup, sugar, onion powder, parsley, paprika, turmeric)",
+     "allergens": [
+      "EGG",
+      "FISH",
+      "MILK",
+      "SOY",
+      "WHEAT"
+     ],
+     "trace_allergens": [
+      "TREENUTS"
+     ],
      "tags": [],
      "order": 10
-    },
-    {
-     "name": "Soup of the Day",
-     "recipe_id": "SoupoftheDay",
-     "description": "",
-     "ingredients": "chef's choice soup of the day",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [],
-     "order": 11
-    },
-    {
-     "name": "Composed Salad",
-     "recipe_id": "123116546",
-     "description": "",
-     "ingredients": "chef's choice composed salad",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [],
-     "order": 12
     },
     {
      "name": "Performance Bar",
@@ -638,7 +608,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 13
+     "order": 11
     },
     {
      "name": "Craveable Grains",
@@ -651,7 +621,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 14
+     "order": 12
     },
     {
      "name": "Flavor Forward Legumes",
@@ -664,41 +634,38 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 15
+     "order": 13
     },
     {
-     "name": "Pasta Marinara",
-     "recipe_id": "5095708",
+     "name": "Marinara Sauce",
+     "recipe_id": "4079962",
      "description": "",
-     "ingredients": "pasta (wheat), marinara sauce (soy), canola/olive oil blend",
+     "ingredients": "tomatoes, tomato paste, soybean oil, sugar, salt, onion, garlic, spices, citric acid, natural flavor",
      "allergens": [
+      "SOY"
+     ],
+     "trace_allergens": [],
+     "tags": [
+      "gluten-free",
+      "vegan"
+     ],
+     "order": 14
+    },
+    {
+     "name": "Creamy Marinara",
+     "recipe_id": "CreamyMar(lakeside)",
+     "description": "",
+     "ingredients": "tomatoes, tomato paste, cream, milk powder, butter, parmesan cheese, flour, soybean oil, sugar, salt, onion, garlic, spices, citric acid, natural flavor",
+     "allergens": [
+      "MILK",
       "SOY",
       "WHEAT"
      ],
-     "trace_allergens": [
-      "EGG"
-     ],
-     "tags": [
-      "vegan"
-     ],
-     "order": 16
-    },
-    {
-     "name": "Pasta Alfredo",
-     "recipe_id": "5683556",
-     "description": "",
-     "ingredients": "pasta (wheat), white sauce (cream, butter, milk powder, flour [wheat], garlic, nutmeg, onion powder, white pepper, salt), mozzarella & parmesan cheese (milk)",
-     "allergens": [
-      "MILK",
-      "WHEAT"
-     ],
-     "trace_allergens": [
-      "EGG"
-     ],
+     "trace_allergens": [],
      "tags": [
       "vegetarian"
      ],
-     "order": 17
+     "order": 15
     },
     {
      "name": "Penne Pasta (Gluten-Free)",
@@ -711,7 +678,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 18
+     "order": 16
     }
    ],
    "Dinner": [
@@ -763,10 +730,10 @@
      "order": 2
     },
     {
-     "name": "Maple Roasted Root Vegetables",
-     "recipe_id": "MapRoastVeg1",
+     "name": "Roasted Carrots",
+     "recipe_id": "7154916",
      "description": "",
-     "ingredients": "root vegetables (carrots, parsnips, sweet potatoes, yukon gold or russet potatoes, red onions), maple syrup, thyme, rosemary, garlic, olive/canola oil blend, salt, black pepper",
+     "ingredients": "carrots, canola/olive oil blend, thyme, garlic, salt, pepper",
      "allergens": [],
      "trace_allergens": [],
      "tags": [
@@ -868,18 +835,17 @@
      "order": 9
     },
     {
-     "name": "Assorted Dinner Rolls",
-     "recipe_id": "5344600",
+     "name": "Honey Butter Biscuit",
+     "recipe_id": "5930228",
      "description": "",
-     "ingredients": "unbleached wheat flour, malted barley flour, sour culture, salt, yeast, sesame seeds, amaranth, poppy seeds, whole wheat flour, dark rye flour, malt powder (milk), honey, extra virgin olive oil, semolina (wheat), wheat germ",
+     "ingredients": "buttermilk biscuit (enriched bleached flour [wheat], shortening [palm oil, monoglycerides, diglycerides, polysorbate 60], buttermilk powder, sugar, baking powder, salt), honey, butter (milk)",
      "allergens": [
       "MILK",
-      "SESAME",
       "WHEAT"
      ],
      "trace_allergens": [
-      "SOY",
-      "TREENUTS"
+      "EGG",
+      "SESAME"
      ],
      "tags": [
       "vegetarian"
@@ -887,38 +853,19 @@
      "order": 10
     },
     {
-     "name": "Garlic Noodle",
-     "recipe_id": "6276161",
+     "name": "Chicken Noodle Soup",
+     "recipe_id": "MollyChxNoodleSoup1",
      "description": "",
-     "ingredients": "spaghetti pasta, watermelon radish, mushroom, unsalted butter, garlic, parmesan cheese, tamari, oyster sauce, pepper, green onion",
+     "ingredients": "chicken stock, chicken meat, carrots, celery, enriched egg noodles, peas, onions, modified food starch, bleached enriched flour, salt, chicken fat, yeast extract, sugar, chicken meat including chicken juices, maltodextrin, water, vegetables (celery, onions, carrots), dehydrated whey (milk), garlic, soy protein isolate, spices, turmeric, cornstarch, beta carotene, dehydrated chicken, citric acid",
      "allergens": [
+      "EGG",
       "MILK",
       "SOY",
       "WHEAT"
      ],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "PEANUTS",
-      "SESAME",
-      "SHELLFISH",
-      "TREENUTS"
-     ],
-     "tags": [
-      "vegetarian"
-     ],
-     "order": 11
-    },
-    {
-     "name": "Soup of the Day",
-     "recipe_id": "SoupoftheDay",
-     "description": "",
-     "ingredients": "chef's choice soup of the day",
-     "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 12
+     "order": 11
     },
     {
      "name": "Composed Salad",
@@ -928,7 +875,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 13
+     "order": 12
     },
     {
      "name": "Performance Bar",
@@ -938,7 +885,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 14
+     "order": 13
     },
     {
      "name": "Craveable Grains",
@@ -951,7 +898,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 15
+     "order": 14
     },
     {
      "name": "Flavor Forward Legumes",
@@ -964,7 +911,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 16
+     "order": 15
     },
     {
      "name": "Pasta Alfredo",
@@ -981,7 +928,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 17
+     "order": 16
     },
     {
      "name": "Pasta Marinara",
@@ -998,7 +945,7 @@
      "tags": [
       "vegan"
      ],
-     "order": 18
+     "order": 17
     },
     {
      "name": "Penne Pasta (Gluten-Free)",
@@ -1011,7 +958,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 19
+     "order": 18
     }
    ]
   },
@@ -3625,25 +3572,16 @@
      "order": 0
     },
     {
-     "name": "Mandarin Ginger Tofu Stir-Fry",
-     "recipe_id": "4537174",
+     "name": "Roasted Turmeric Tofu",
+     "recipe_id": "3721527",
      "description": "",
-     "ingredients": "tofu, onion, kale, salt, pepper, mandarin ginger dressing (canola oil, sesame oil, mandarin tangerine puree, brown sugar, garlic, rice vinegar, ginger, dijon mustard, salt)",
+     "ingredients": "tofu, bell pepper, lemongrass, onion, thai basil, turmeric, garlic, tamari sauce, sugar, canola/olive oil blend",
      "allergens": [
-      "SESAME",
       "SOY"
      ],
-     "trace_allergens": [
-      "COCONUT",
-      "EGG",
-      "FISH",
-      "MILK",
-      "PEANUTS",
-      "SHELLFISH",
-      "TREENUTS",
-      "WHEAT"
-     ],
+     "trace_allergens": [],
      "tags": [
+      "gluten-free",
       "vegan"
      ],
      "order": 1
@@ -3776,11 +3714,13 @@
      "order": 11
     },
     {
-     "name": "Alfredo Sauce (Branner)",
-     "recipe_id": "10001101",
+     "name": "Marinara Sauce",
+     "recipe_id": "3612835",
      "description": "",
-     "ingredients": "non allergen vegan butter, garbanzo flour, oat milk, nutritional yeast, lemon juice, salt",
-     "allergens": [],
+     "ingredients": "italian tomatoes, diced tomatoes, fresh onions, extra virgin olive oil, garlic, sea salt, oregano, black pepper",
+     "allergens": [
+      "SOY"
+     ],
      "trace_allergens": [],
      "tags": [
       "gluten-free",
