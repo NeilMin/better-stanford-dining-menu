@@ -192,7 +192,11 @@ class TestTheCheckoutsOwnData:
     and the specials archive are written by five different jobs."""
 
     def test_it_builds(self, payload):
-        assert payload["window"] and payload["halls"] and payload["dishes"]
+        assert payload["window"] and payload["halls"]
+        if any(payload["hours"].values()):
+            assert payload["dishes"]
+        else:
+            assert set(payload["closures"]) == set(payload["window"])
 
     def test_every_reference_on_the_board_resolves(self, payload):
         check_refs(payload)
@@ -200,10 +204,10 @@ class TestTheCheckoutsOwnData:
     def test_the_window_is_a_run_of_distinct_days_in_order(self, payload):
         assert payload["window"] == sorted(set(payload["window"]))
 
-    def test_every_published_hall_serves_something_in_the_window(self, payload):
-        for hall in payload["halls"]:
-            assert any(hall["id"] in payload["menus"][day] for day in payload["window"]), \
-                hall["id"]
+    def test_every_active_hall_in_config_is_published(self, payload, repo):
+        config = json.loads((repo / "config" / "halls.json").read_text())
+        expected = [h["id"] for h in config["halls"] if h.get("active")]
+        assert [h["id"] for h in payload["halls"]] == expected
 
     def test_every_picture_it_names_is_in_the_checkout(self, payload, repo):
         for did, record in payload["dishes"].items():
@@ -238,6 +242,8 @@ class TestTheCheckoutsOwnData:
 
         if NODE is None:
             pytest.skip("needs node to run web/app.js")
+        if not payload["dishes"] and set(payload["closures"]) == set(payload["window"]):
+            return
         codes = {code for record in payload["dishes"].values() for v in record.get("v", [])
                  for code in (v.get("alg") or []) + (v.get("trace") or [])}
         assert codes, "no allergens anywhere on the board"

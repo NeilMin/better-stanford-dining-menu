@@ -149,3 +149,25 @@ class TestDrift:
         )
         found = sourcelib.drift(project.root, project.config)
         assert len(found) == 1 and "invalid closure span" in found[0]
+
+    def test_no_specials_link_during_break_closure_is_silent(self, project):
+        """R&DE removes or omits the specials banner during Winter/Spring Break;
+        while every active hall is in a scheduled closure, do not page red."""
+        project.set_today("2026-12-16")
+        closure = {"from": "2026-12-13", "to": "2027-01-01", "days": [0, 1, 2, 3, 4, 5, 6],
+                   "label": "Winter Break closure", "meals": {}}
+        project.add_hall("wilbur", menu_key="Wilbur", schedules=[closure])
+        covering_calendar(project, "2026-12-07", "2026-12-11")
+        snapshot(project, ["Wilbur"], specials_url=None, window=["2026-12-16"])
+        assert sourcelib.drift(project.root, project.config) == []
+
+    def test_unreadable_specials_pdf_during_break_still_alerts(self, project):
+        project.set_today("2026-12-16")
+        closure = {"from": "2026-12-13", "to": "2027-01-01", "days": [0, 1, 2, 3, 4, 5, 6],
+                   "label": "Winter Break closure", "meals": {}}
+        project.add_hall("wilbur", menu_key="Wilbur", schedules=[closure])
+        project.write_specials({"url": "https://x/p.pdf", "file": "undated/undated_p.pdf",
+                                "error": "ValueError: bad layout"})
+        snapshot(project, ["Wilbur"], window=["2026-12-16"])
+        found = sourcelib.drift(project.root, project.config)
+        assert len(found) == 1 and "bad layout" in found[0]

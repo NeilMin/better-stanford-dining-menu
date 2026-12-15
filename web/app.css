@@ -135,6 +135,17 @@
   /* `body` only to outrank the rules further down that declare these. */
   body :is(.column, .pin, .chip-hall) { --hall-line: var(--hall-mark, var(--hall)); }
   body .column { --wash: color-mix(in srgb, var(--hall, var(--cardinal)) 24%, #FFFFFF); }
+  .notice-break, .empty-break {
+    --break-bg-1: #FAF7F5; --break-bg-2: #F4EFEA; --break-border: #DFC7C4;
+    --break-sparkle: #C87D20; --break-date-bg: rgb(140 21 21 / .08);
+    --break-date-border: rgb(140 21 21 / .22); --break-date-ink: #7A1111;
+    --wave-1: #8C1515; --wave-2: #B85118; --wave-3: #1E6B7B; --wave-4: #3457A6; --wave-5: #78318B;
+  }
+  :is(.notice-break, .empty-break)[data-kind="winter"] {
+    --break-bg-1: #F3F7FC; --break-bg-2: #EBF2FA; --break-border: #C4D5E8;
+    --break-glow: rgb(107 153 204 / .16);
+  }
+  .winter-snow { --snow-flake: #6B99CC; }
 }
 
 * { box-sizing: border-box; }
@@ -644,7 +655,207 @@ main { margin: 0; padding: 32px var(--gutter) 96px; }
 }
 
 .special-tag { margin-right: 8px; font-weight: 600; color: var(--cardinal); }
-.break-tag { font-weight: 600; color: var(--cardinal); }
+.break-tag {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: var(--cardinal);
+}
+html:lang(zh) .break-tag {
+  font-family: var(--cjk), var(--sans);
+  letter-spacing: 0;
+}
+
+.notice-break, .empty-break {
+  --break-bg-1: light-dark(#FAF7F5, #1D1A19);
+  --break-bg-2: light-dark(#F4EFEA, #231F1D);
+  --break-border: light-dark(#DFC7C4, #473230);
+  --break-sparkle: light-dark(#C87D20, #F5C469);
+  --break-date-bg: light-dark(rgb(140 21 21 / .08), rgb(232 128 127 / .14));
+  --break-date-border: light-dark(rgb(140 21 21 / .22), rgb(232 128 127 / .34));
+  --break-date-ink: light-dark(#7A1111, #F8B0AF);
+  --wave-1: light-dark(#8C1515, #FF8A8A);
+  --wave-2: light-dark(#B85118, #FFD166);
+  --wave-3: light-dark(#1E6B7B, #7EE0CA);
+  --wave-4: light-dark(#3457A6, #82C6FF);
+  --wave-5: light-dark(#78318B, #D9A7FF);
+
+  position: relative;
+  overflow: hidden;
+  padding: 12px 24px;
+  border: 1px solid var(--break-border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--break-bg-1) 0%, var(--break-bg-2) 100%);
+  color: var(--ink);
+  text-align: center;
+}
+
+:is(.notice-break, .empty-break)[data-kind="winter"] {
+  --break-bg-1: light-dark(#F3F7FC, #171D26);
+  --break-bg-2: light-dark(#EBF2FA, #1C2430);
+  --break-border: light-dark(#C4D5E8, #2E3D52);
+  --break-glow: light-dark(rgb(107 153 204 / .16), rgb(221 238 255 / .11));
+  background:
+    radial-gradient(ellipse 80% 110% at 50% 0%, var(--break-glow), transparent 70%),
+    linear-gradient(135deg, var(--break-bg-1) 0%, var(--break-bg-2) 100%);
+}
+
+.break-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px 12px;
+}
+
+.break-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.break-emblem {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--break-sparkle);
+  background: color-mix(in srgb, var(--break-sparkle) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--break-sparkle) 28%, transparent);
+}
+
+.break-body {
+  display: block;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.break-date {
+  display: inline-block;
+  margin: 0 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--break-date-bg);
+  border: 1px solid var(--break-date-border);
+  color: var(--break-date-ink);
+}
+.break-date.before-punct { margin-right: 0; }
+
+.break-wave-word { display: inline-flex; white-space: nowrap; }
+
+.break-wave-char {
+  display: inline-block;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 320% 100%;
+  background-image: linear-gradient(
+    90deg,
+    var(--wave-1) 0%,
+    var(--wave-2) 22%,
+    var(--wave-3) 46%,
+    var(--wave-4) 68%,
+    var(--wave-5) 86%,
+    var(--wave-1) 100%
+  );
+  will-change: transform, background-position;
+  animation:
+    break-flow 5.5s linear calc(var(--i, 0) * -0.45s) infinite,
+    break-wave 2.1s ease-in-out calc(var(--i, 0) * 75ms) infinite;
+}
+
+@keyframes break-flow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 320% 50%; }
+}
+
+@keyframes break-wave {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  35%      { transform: translate3d(0, -4px, 0); }
+  70%      { transform: translate3d(0, 1px, 0); }
+}
+
+.break-sparkle {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--break-sparkle);
+  will-change: transform, opacity;
+  animation: break-sparkle var(--sp-dur, 2.8s) ease-in-out var(--sp-delay, 0s) infinite;
+}
+.break-sparkle-1 { left: 10%; top: 20%; --sp-dur: 2.4s; --sp-delay: 0s; }
+.break-sparkle-2 { right: 10%; top: 22%; --sp-dur: 3.1s; --sp-delay: -1.1s; }
+.break-sparkle-3 { right: 18%; bottom: 16%; --sp-dur: 2.9s; --sp-delay: -1.7s; }
+
+@keyframes break-sparkle {
+  0%, 100% { opacity: .18; transform: scale(.72) rotate(0deg); }
+  50%      { opacity: .9;  transform: scale(1.12) rotate(18deg); }
+}
+
+/* ---------- full-screen winter snowfall ---------- */
+
+.winter-snow {
+  --snow-flake: light-dark(#6B99CC, #DDEEFF);
+
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snow-drop {
+  position: absolute;
+  top: -24px;
+  left: var(--x, 50%);
+  will-change: transform;
+  animation: winter-fall var(--fall-dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+.snow-sway {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--snow-flake);
+  opacity: var(--alpha, .4);
+  will-change: transform;
+  animation: winter-sway var(--sway-dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.snow-dot {
+  width: var(--size, 5px);
+  height: var(--size, 5px);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.winter-snow[data-paused="true"] .snow-drop,
+.winter-snow[data-paused="true"] .snow-sway {
+  animation-play-state: paused;
+}
+
+@keyframes winter-fall {
+  0%   { transform: translate3d(0, -24px, 0); }
+  100% { transform: translate3d(0, calc(100vh + 48px), 0); }
+}
+
+@keyframes winter-sway {
+  0%   { transform: translate3d(calc(var(--sway, 12px) * -1), 0, 0) rotate(-14deg); }
+  100% { transform: translate3d(var(--sway, 12px), 0, 0) rotate(14deg); }
+}
 
 /* Same rule as a dish name: the Chinese is what you read, the English under it
    is what matches the sign at the counter. */
@@ -1797,6 +2008,15 @@ html:lang(zh) .tour-title { font-family: var(--cjk), var(--serif); }
     width: calc(var(--logo-w) * .58);
     height: calc(var(--logo-h) * .58);
   }
+  .notice-break, .empty-break { padding: 16px; }
+  .break-inner { flex-direction: column; gap: 4px; }
+  .break-emblem { width: 24px; height: 24px; }
+  .break-emblem svg { width: 14px; height: 14px; }
+  .break-tag { font-size: 18px; }
+  .break-sparkle-1 { left: 12px; top: 14px; }
+  .break-sparkle-2 { right: 12px; top: 14px; bottom: auto; }
+  .break-sparkle-3 { display: none; }
+  .winter-snow .snow-drop:nth-child(even) { display: none; }
 }
 
 /* Less motion, not none. Nothing moves, grows or slides -- transitions are cut
@@ -1809,4 +2029,7 @@ html:lang(zh) .tour-title { font-family: var(--cjk), var(--serif); }
   }
   .board { scroll-behavior: auto; }
   .tour-ring, .tour-tip { animation: none; }
+  .winter-snow { display: none; }
+  .break-sparkle, .break-wave-char { animation: none; }
+  .break-sparkle { opacity: .45; }
 }

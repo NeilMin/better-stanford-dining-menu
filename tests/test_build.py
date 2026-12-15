@@ -127,7 +127,8 @@ class TestWindow:
 
     def test_a_day_where_nobody_is_serving_publishes(self, project):
         """Over a break the board should say the halls are shut -- which is a
-        different thing from having no day at all."""
+        different thing from having no day at all. Active halls stay in the
+        hall list so the picker and each hall's own page continue to work."""
         project.set_today("2026-09-17")
         project.add_hall("wilbur")
         project.write_catalog({})
@@ -135,7 +136,8 @@ class TestWindow:
 
         payload = buildlib.build_payload(project.root)
         assert payload["window"] == ["2026-09-17"]
-        assert payload["halls"] == [] and payload["menus"]["2026-09-17"] == {}
+        assert [h["id"] for h in payload["halls"]] == ["wilbur"]
+        assert payload["menus"]["2026-09-17"] == {} and payload["dishes"] == {}
 
     def test_late_night_menu_and_logo_included(self, project):
         project.set_today("2026-09-17")  # Thursday (weekday 3)
@@ -269,7 +271,9 @@ class TestClosures:
         project.write_menu("2026-12-14", {"arrillaga": {"Breakfast": [dish("Oatmeal")]}})
 
         payload = buildlib.build_payload(project.root)
-        assert payload["halls"] == []
+        assert [h["id"] for h in payload["halls"]] == ["arrillaga", "branner"]
+        assert payload["menus"] == {"2026-12-13": {}, "2026-12-14": {}}
+        assert payload["dishes"] == {}
         assert payload["closures"] == {
             "2026-12-13": {"kind": "winter", "reopens": "2027-01-02"},
             "2026-12-14": {"kind": "winter", "reopens": "2027-01-02"},
@@ -520,9 +524,14 @@ class TestHallsAndHours:
             "evgr": {"Dinner": [dish("Roast Chicken", "chicken")]}})
         assert [h["id"] for h in buildlib.build_payload(site.root)["halls"]] == ["wilbur"]
 
-    def test_a_hall_serving_nothing_all_window_is_not_a_column(self, site):
+    def test_an_active_hall_serving_nothing_all_window_stays_selectable(self, site):
+        """Every active hall stays selectable in the picker and keeps its page
+        working even when closed all week; inactive halls remain excluded."""
         site.add_hall("stern")
-        assert [h["id"] for h in buildlib.build_payload(site.root)["halls"]] == ["wilbur"]
+        site.add_hall("evgr", active=False)
+        payload = buildlib.build_payload(site.root)
+        assert [h["id"] for h in payload["halls"]] == ["wilbur", "stern"]
+        assert "stern" not in payload["menus"]["2026-09-17"]
 
     def test_hours_come_from_the_transcribed_config(self, site):
         hours = buildlib.build_payload(site.root)["hours"]["2026-09-17"]
@@ -688,6 +697,42 @@ class TestRender:
         home_html = (out / "index.html").read_text()
         assert '<link rel="preload" as="image"' not in home_html
         assert "<!--PRELOAD-->" not in home_html
+
+    def test_full_break_week_builds_site_with_all_active_halls_and_logos(self, project, tmp_path):
+        """When every hall is closed across the whole 7-day window, build()
+        still produces the home board, hall pages, logos, and closure data."""
+        project.set_today("2026-12-15")
+        winter = {"from": "2026-12-13", "to": "2027-01-01", "days": [0, 1, 2, 3, 4, 5, 6],
+                  "label": "Winter Break closure: reopens Jan 2", "meals": {}}
+        reopen = {"from": "2026-09-18", "to": None, "days": [0, 1, 2, 3, 4, 5, 6],
+                  "meals": {"Lunch": ["11:00", "14:00"], "Dinner": ["17:00", "20:00"]}}
+        project.add_hall("arrillaga", schedules=[winter, reopen])
+        project.add_hall("stern", schedules=[winter, reopen])
+        project.add_hall("evgr", active=False, schedules=[])
+        (project.root / "data/logos/index.json").write_text(json.dumps({
+            "arrillaga": {"file": "arrillaga.webp", "w": 40, "h": 20},
+            "stern": {"file": "stern.webp", "w": 40, "h": 20},
+        }))
+        (project.root / "data/logos/arrillaga.webp").write_bytes(b"RIFF----WEBPVP8 ")
+        (project.root / "data/logos/stern.webp").write_bytes(b"RIFF----WEBPVP8 ")
+        project.write_catalog({})
+        project.write_menu("2026-12-15", {})
+        project.with_web()
+
+        out = tmp_path / "site_break"
+        stats = buildlib.build(project.root, out)
+        assert stats["days"] == 1
+        assert stats["halls"] == 2
+        assert stats["dishes"] == 0
+        assert stats["logos"] == 2
+        assert (out / "logo/arrillaga.webp").exists()
+        assert (out / "logo/stern.webp").exists()
+        assert (out / "arrillaga/index.html").exists()
+        assert (out / "stern/index.html").exists()
+        assert not (out / "evgr").exists()
+        data = _script_body((out / "index.html").read_text(), 'id="menu-data"')
+        assert [h["id"] for h in data["halls"]] == ["arrillaga", "stern"]
+        assert data["closures"] == {"2026-12-15": {"kind": "winter", "reopens": "2027-01-02"}}
 
 
 class TestFindLcpImage:

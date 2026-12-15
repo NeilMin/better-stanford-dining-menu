@@ -905,14 +905,32 @@ class TestClosuresUI:
           replaceChildren(...kids) { this.children = kids; },
         };
         const document = { getElementById: (id) => (id === 'notices' ? noticesNode : null) };
-        const el = (tag, props = {}, kids = []) => ({ tag, ...props, kids: [].concat(kids) });
+        const el = (tag, props = {}, kids = []) => ({
+          tag, ...props, dataset: {}, kids: [].concat(kids).filter((k) => k != null),
+        });
         const noticesFor = () => [];
         const zhSpecial = () => null;
         """
         code = """
+        const textOf = (k) => (k == null ? ''
+          : typeof k === 'string' ? k
+          : (k.textContent ?? (k.kids || []).map(textOf).join('')));
+        const findClass = (node, cls) => {
+          const out = [];
+          const walk = (k) => {
+            if (!k || typeof k === 'string') return;
+            if ((k.className || '').split(/\\s+/).includes(cls)) out.push(k);
+            for (const c of (k.kids || [])) walk(c);
+          };
+          walk(node);
+          return out;
+        };
         const snap = () => noticesNode.children.map((n) => ({
           cls: n.className,
-          text: n.kids.map((k) => (typeof k === 'string' ? k : k.textContent)).join(''),
+          kind: n.dataset.kind || null,
+          text: textOf(n),
+          dates: findClass(n, 'break-date').map((d) => textOf(d)),
+          waveLen: findClass(n, 'break-wave-char').length,
         }));
         renderNotices(new Map(), 0, 0);
         const fullWeekEmptyBoard = snap();
@@ -937,10 +955,102 @@ class TestClosuresUI:
         assert got["fullWeekEmptyBoard"] == []
         assert got["closedDayWithColumns"] == [{
             "cls": "notice notice-break",
+            "kind": "winter",
             "text": "Happy Winter Break! No dining halls are open until Jan 2.",
+            "dates": ["Jan 2"],
+            "waveLen": len("HappyWinterBreak!"),
         }]
         assert got["closedDayZh"] == [{
             "cls": "notice notice-break",
+            "kind": "winter",
             "text": "寒假愉快！各食堂休息至 1月2日恢复供餐。",
+            "dates": ["1月2日"],
+            "waveLen": len("寒假愉快！"),
         }]
         assert got["reopenDay"] == []
+
+    def test_winter_snow_syncs_with_closure_kind(self, tmp_path):
+        prelude = """
+        const bodyKids = [];
+        const makeNode = (tag, props = {}, kids = []) => ({
+          tag,
+          ...props,
+          dataset: {},
+          attrs: {},
+          style: { props: {}, setProperty(k, v) { this.props[k] = v; } },
+          kids: [].concat(kids).filter((k) => k != null),
+          setAttribute(k, v) { this.attrs[k] = v; },
+          append(...nodes) { this.kids.push(...nodes.filter((n) => n != null)); },
+          remove() {
+            const idx = bodyKids.indexOf(this);
+            if (idx >= 0) bodyKids.splice(idx, 1);
+          },
+        });
+        const document = {
+          hidden: false,
+          body: { append(...nodes) { bodyKids.push(...nodes); } },
+          getElementById(id) { return bodyKids.find((n) => n.id === id) || null; },
+          createElementNS(_ns, tag) { return makeNode(tag); },
+          addEventListener() {},
+        };
+        const el = (tag, props = {}, kids = []) => makeNode(tag, props, kids);
+        """
+        code = """
+        syncSnow({ kind: 'winter', reopens: '2027-01-02' });
+        const first = document.getElementById('winter-snow');
+        const firstCount = first ? first.kids.length : 0;
+        syncSnow({ kind: 'winter', reopens: '2027-01-02' });
+        const reused = document.getElementById('winter-snow') === first;
+        syncSnow({ kind: 'spring', reopens: '2027-04-06' });
+        const springNode = document.getElementById('winter-snow');
+        syncSnow({ kind: 'winter', reopens: '2027-01-02' });
+        const remounted = Boolean(document.getElementById('winter-snow'));
+        syncSnow(null);
+        const cleared = document.getElementById('winter-snow') === null;
+        return { firstCount, reused, springRemoved: springNode === null, remounted, cleared };
+        """
+        got = call(
+            ["WINTER_FLAKES", "snowVisibilityWired", "syncSnow"],
+            code,
+            prelude=prelude,
+            tmp_path=tmp_path,
+        )
+        assert got == {
+            "firstCount": 24,
+            "reused": True,
+            "springRemoved": True,
+            "remounted": True,
+            "cleared": True,
+        }
+
+    def test_all_closed_week_upcoming_and_share_line(self, tmp_path):
+        prelude = """
+        const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Late Night'];
+        const TODAY = '2026-12-15'; const TOMORROW = '2026-12-16'; const YESTERDAY = '2026-12-14';
+        Date = class extends Date { constructor() { super('2026-12-15T11:00'); } };
+        const DATA = {
+          window: ['2026-12-15', '2026-12-16', '2026-12-17'],
+          halls: [
+            { id: 'arrillaga', short: 'Arrillaga' },
+            { id: 'lakeside', short: 'Lakeside' },
+            { id: 'wilbur', short: 'Wilbur' },
+          ],
+          defaults: { selected: ['arrillaga', 'lakeside', 'wilbur'] },
+          menus: { '2026-12-15': {}, '2026-12-16': {}, '2026-12-17': {} },
+          hours: { '2026-12-15': {}, '2026-12-16': {}, '2026-12-17': {} },
+        };
+        const hallById = new Map(DATA.halls.map((h) => [h.id, h]));
+        const state = { lang: 'en', halls: ['arrillaga', 'lakeside', 'wilbur'], date: '2026-12-15', meal: 'Dinner' };
+        """
+        code = """
+        const openAt = upcoming(state.halls);
+        Object.assign(state, openAt);
+        const line = shareLine();
+        const resetHalls = hallOrder(['arrillaga', 'gone', 'wilbur']);
+        return { openAt, line, resetHalls };
+        """
+        got = call(["UI", "t", "EMPTY", "resolve", "hallOrder", "hoursFor", "service", "tally", "upcoming", "shareLine"],
+                   code, prelude=prelude, tmp_path=tmp_path)
+        assert got["openAt"] == {"date": "2026-12-15", "meal": "Dinner"}
+        assert "Arrillaga vs Lakeside vs Wilbur" in got["line"]
+        assert got["resetHalls"] == ["arrillaga", "wilbur"]

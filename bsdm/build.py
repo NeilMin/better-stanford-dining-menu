@@ -336,10 +336,13 @@ def build_payload(root: Path) -> dict:
         "generated_at_zh": now.strftime("%Y年%-m月%-d日 %H:%M"),
         "stations_computed_from": station_table.get("days_analyzed", 0),
         "window": window,
+        # Every active hall stays selectable in the UI (and keeps its logo and
+        # own page working) even when shut for a break or serving nothing in
+        # the current 7-day window.
         "halls": [
             hall_public(h)
             for h in config["halls"]
-            if h["active"] and any(h["id"] in menus[d] for d in window)
+            if h["active"]
         ],
         "defaults": config["defaults"],
         "dishes": dishes,

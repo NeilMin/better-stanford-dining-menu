@@ -91,13 +91,17 @@ def drift(root: Path, config: dict) -> list[str]:
     # A poster nobody can find is the failure mode the archive cannot recover
     # from, and it is silent by nature: the hours page simply stops linking one.
     # Only worth saying when there is also no calendar on file covering today --
-    # a fortnight with no specials at all is a normal thing for R&DE to publish.
+    # a fortnight with no specials at all is a normal thing for R&DE to publish,
+    # and during a campus-wide break closure there are no services to announce.
+    from bsdm.build import _closure_info
+
     calendars = specialslib.load(root).get("calendars", [])
     if not snapshot.get("specials_url"):
         iso = today().isoformat()
         covered = any(c.get("from") and c.get("to") and c["from"] <= iso <= c["to"]
                       for c in calendars)
-        if not covered:
+        in_break = _closure_info(config.get("halls", []), today()) is not None
+        if not covered and not in_break:
             found.append(
                 "No specials calendar is linked from the hours page, and none on "
                 "file covers today.\n"

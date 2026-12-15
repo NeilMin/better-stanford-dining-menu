@@ -411,6 +411,7 @@
 
   state.halls = hallOrder(state.halls);
   if (!state.halls.length) state.halls = hallOrder(DATA.defaults.selected);
+  if (!state.halls.length && DATA.halls.length) state.halls = [DATA.halls[0].id];
   Object.assign(state, upcoming(state.halls));
   if (!UI[state.lang]) state.lang = fallback.lang;
   const validDiets = new Set(DIET.map((d) => d.key));
@@ -1213,9 +1214,11 @@
     const columns = board.childElementCount;
     if (!columns) {
       const msg = closureMessage(closure);
-      board.append(msg
-        ? el("p", { className: "empty empty-break" }, closureChildren(msg))
-        : el("p", { className: "empty", textContent: t("allShut") }));
+      const emptyNode = msg
+        ? el("p", { className: "empty empty-break" }, closureChildren(msg, closure))
+        : el("p", { className: "empty", textContent: t("allShut") });
+      if (msg && closure?.kind && emptyNode.dataset) emptyNode.dataset.kind = closure.kind;
+      board.append(emptyNode);
     }
 
     // ...and how many halls are up decides how wide the board asks to be, which
@@ -1234,6 +1237,7 @@
     syncPagers();
 
     renderNotices(spread, servingHalls.length, columns);
+    syncSnow(closure);
     // A render can switch the language under the tip or resize the row it points at.
     if (tour) drawTour(false);
     if (lateNightTip) drawLateNightTip();
@@ -1267,14 +1271,182 @@
     return { greeting, body: t("breakBody", reopens) };
   }
 
-  function closureChildren(msg) {
+  function closureChildren(msg, closure = null) {
+    const svgEl = (tag, attrs = {}, kids = []) => {
+      if (typeof document === "undefined" || typeof document.createElementNS !== "function") {
+        return null;
+      }
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      for (const kid of [].concat(kids)) {
+        if (kid) node.append(kid);
+      }
+      return node;
+    };
+    const sparkleSvg = (size) => svgEl("svg", {
+      viewBox: "0 0 24 24",
+      width: size,
+      height: size,
+      fill: "currentColor",
+      "aria-hidden": "true",
+    }, [svgEl("path", { d: "M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" })]);
+
+    const waveNodes = (text) => {
+      let idx = 0;
+      const out = [];
+      const words = text.split(" ");
+      words.forEach((word, wi) => {
+        const chars = Array.from(word).map((ch) => {
+          const chNode = el("span", { className: "break-wave-char", textContent: ch });
+          chNode.style?.setProperty("--i", String(idx++));
+          return chNode;
+        });
+        out.push(el("span", { className: "break-wave-word" }, chars));
+        if (wi < words.length - 1) out.push(" ");
+      });
+      return out;
+    };
+
+    const bodyNodes = () => {
+      const reopens = closure?.reopens
+        ? t("monthDay", new Date(closure.reopens + "T12:00:00"))
+        : null;
+      if (reopens && msg.body.includes(reopens)) {
+        const at = msg.body.indexOf(reopens);
+        const before = msg.body.slice(0, at);
+        const after = msg.body.slice(at + reopens.length);
+        const dateCls = /^[.,。！]/.test(after) ? "break-date before-punct" : "break-date";
+        return [
+          before || null,
+          el("strong", { className: dateCls, textContent: reopens }),
+          after || null,
+        ].filter(Boolean);
+      }
+      return [msg.body];
+    };
+
+    const innerKids = [];
+    if (msg.greeting) {
+      const emblem = el("span", { className: "break-emblem" }, sparkleSvg(16));
+      emblem.setAttribute?.("aria-hidden", "true");
+      const tag = el("span", { className: "break-tag" }, waveNodes(msg.greeting));
+      tag.setAttribute?.("aria-label", msg.greeting);
+      innerKids.push(el("span", { className: "break-head" }, [emblem, tag]));
+      // Kept for screen-reader/plain-text concatenation; flex column collapses it visually.
+      if (!/[！。]$/.test(msg.greeting)) innerKids.push(" ");
+    }
+    innerKids.push(el("span", { className: "break-body" }, bodyNodes()));
+
     const kids = [];
     if (msg.greeting) {
-      kids.push(el("span", { className: "break-tag", textContent: msg.greeting }));
-      if (!/[！。]$/.test(msg.greeting)) kids.push(" ");
+      const sparkles = [
+        ["break-sparkle break-sparkle-1", 12],
+        ["break-sparkle break-sparkle-2", 10],
+        ["break-sparkle break-sparkle-3", 9],
+      ];
+      for (const [cls, size] of sparkles) {
+        const node = el("span", { className: cls }, sparkleSvg(size));
+        node.setAttribute?.("aria-hidden", "true");
+        kids.push(node);
+      }
     }
-    kids.push(el("span", { textContent: msg.body }));
+    kids.push(el("span", { className: "break-inner" }, innerKids));
     return kids;
+  }
+
+  const WINTER_FLAKES = [
+    { x: "3%", size: 14, crystal: true, fall: "15.5s", sway: "4.6s", amp: "16px", delay: "-3.1s", alpha: 0.44 },
+    { x: "7%", size: 5, crystal: false, fall: "12.0s", sway: "3.4s", amp: "10px", delay: "-9.4s", alpha: 0.40 },
+    { x: "11%", size: 12, crystal: true, fall: "17.8s", sway: "5.2s", amp: "18px", delay: "-12.2s", alpha: 0.34 },
+    { x: "15%", size: 4, crystal: false, fall: "11.2s", sway: "3.1s", amp: "9px", delay: "-5.7s", alpha: 0.46 },
+    { x: "19%", size: 16, crystal: true, fall: "14.4s", sway: "4.3s", amp: "14px", delay: "-1.5s", alpha: 0.42 },
+    { x: "23%", size: 5, crystal: false, fall: "13.6s", sway: "3.9s", amp: "12px", delay: "-8.3s", alpha: 0.36 },
+    { x: "27%", size: 11, crystal: true, fall: "18.5s", sway: "5.5s", amp: "16px", delay: "-14.8s", alpha: 0.30 },
+    { x: "31%", size: 4, crystal: false, fall: "10.8s", sway: "3.2s", amp: "8px", delay: "-4.1s", alpha: 0.42 },
+    { x: "36%", size: 13, crystal: true, fall: "16.2s", sway: "4.9s", amp: "15px", delay: "-10.6s", alpha: 0.35 },
+    { x: "40%", size: 6, crystal: false, fall: "12.8s", sway: "3.7s", amp: "11px", delay: "-2.2s", alpha: 0.38 },
+    { x: "45%", size: 15, crystal: true, fall: "14.9s", sway: "4.4s", amp: "14px", delay: "-11.5s", alpha: 0.32 },
+    { x: "49%", size: 4, crystal: false, fall: "11.6s", sway: "3.3s", amp: "9px", delay: "-6.9s", alpha: 0.44 },
+    { x: "53%", size: 12, crystal: true, fall: "17.1s", sway: "5.0s", amp: "17px", delay: "-3.8s", alpha: 0.34 },
+    { x: "58%", size: 5, crystal: false, fall: "13.2s", sway: "3.8s", amp: "10px", delay: "-12.1s", alpha: 0.38 },
+    { x: "62%", size: 16, crystal: true, fall: "15.0s", sway: "4.5s", amp: "15px", delay: "-7.4s", alpha: 0.40 },
+    { x: "66%", size: 4, crystal: false, fall: "10.5s", sway: "3.0s", amp: "8px", delay: "-1.9s", alpha: 0.46 },
+    { x: "71%", size: 11, crystal: true, fall: "18.0s", sway: "5.3s", amp: "16px", delay: "-15.3s", alpha: 0.33 },
+    { x: "75%", size: 5, crystal: false, fall: "12.4s", sway: "3.6s", amp: "11px", delay: "-5.1s", alpha: 0.42 },
+    { x: "79%", size: 14, crystal: true, fall: "14.6s", sway: "4.2s", amp: "13px", delay: "-9.8s", alpha: 0.44 },
+    { x: "83%", size: 6, crystal: false, fall: "11.8s", sway: "3.5s", amp: "10px", delay: "-2.7s", alpha: 0.38 },
+    { x: "87%", size: 17, crystal: true, fall: "16.6s", sway: "4.8s", amp: "18px", delay: "-13.4s", alpha: 0.48 },
+    { x: "91%", size: 4, crystal: false, fall: "11.0s", sway: "3.2s", amp: "9px", delay: "-6.2s", alpha: 0.46 },
+    { x: "94%", size: 13, crystal: true, fall: "15.2s", sway: "4.5s", amp: "14px", delay: "-4.6s", alpha: 0.42 },
+    { x: "97%", size: 5, crystal: false, fall: "13.0s", sway: "3.7s", amp: "10px", delay: "-10.1s", alpha: 0.40 },
+  ];
+  let snowVisibilityWired = false;
+
+  /** Full-screen drifting snowfall while viewing a winter-break day. */
+  function syncSnow(closure) {
+    if (typeof document === "undefined" || !document.body) return;
+    const existing = document.getElementById("winter-snow");
+    if (closure?.kind !== "winter") {
+      existing?.remove();
+      return;
+    }
+    if (existing) return;
+
+    const crystalSvg = (size) => {
+      if (typeof document.createElementNS !== "function") return null;
+      const svgNode = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svgNode.setAttribute("viewBox", "0 0 24 24");
+      svgNode.setAttribute("width", String(size));
+      svgNode.setAttribute("height", String(size));
+      svgNode.setAttribute("fill", "none");
+      svgNode.setAttribute("stroke", "currentColor");
+      svgNode.setAttribute("stroke-width", "1.7");
+      svgNode.setAttribute("stroke-linecap", "round");
+      svgNode.setAttribute("stroke-linejoin", "round");
+      svgNode.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute(
+        "d",
+        "M12 2V22M3.34 7L20.66 17M20.66 7L3.34 17" +
+        "M9.5 4.5L12 7L14.5 4.5M9.5 19.5L12 17L14.5 19.5" +
+        "M4.5 10L7.5 9.5L6.8 6.5M19.5 14L16.5 14.5L17.2 17.5" +
+        "M17.2 6.5L16.5 9.5L19.5 10M6.8 17.5L7.5 14.5L4.5 14",
+      );
+      svgNode.append(path);
+      return svgNode;
+    };
+
+    const flakes = WINTER_FLAKES.map((f) => {
+      const glyph = f.crystal
+        ? crystalSvg(f.size)
+        : (() => {
+            const dot = el("span", { className: "snow-dot" });
+            dot.style?.setProperty("--size", `${f.size}px`);
+            return dot;
+          })();
+      const sway = el("span", { className: "snow-sway" }, glyph);
+      sway.style?.setProperty("--sway-dur", f.sway);
+      sway.style?.setProperty("--sway", f.amp);
+      sway.style?.setProperty("--alpha", String(f.alpha));
+      const drop = el("span", { className: "snow-drop" }, sway);
+      drop.style?.setProperty("--x", f.x);
+      drop.style?.setProperty("--fall-dur", f.fall);
+      drop.style?.setProperty("--delay", f.delay);
+      return drop;
+    });
+
+    const layer = el("div", { id: "winter-snow", className: "winter-snow" }, flakes);
+    layer.setAttribute?.("aria-hidden", "true");
+    if (layer.dataset) layer.dataset.paused = document.hidden ? "true" : "false";
+    document.body.append(layer);
+
+    if (!snowVisibilityWired && typeof document.addEventListener === "function") {
+      snowVisibilityWired = true;
+      document.addEventListener("visibilitychange", () => {
+        const node = document.getElementById("winter-snow");
+        if (node?.dataset) node.dataset.paused = document.hidden ? "true" : "false";
+      });
+    }
   }
 
   /** Whatever the specials calendar says to the whole campus at once, and the
@@ -1287,7 +1459,9 @@
     const closure = columns > 0 ? (DATA.closures || {})[state.date] : null;
     const msg = closureMessage(closure);
     if (msg) {
-      items.push(el("p", { className: "notice notice-break" }, closureChildren(msg)));
+      const notice = el("p", { className: "notice notice-break" }, closureChildren(msg, closure));
+      if (closure?.kind && notice.dataset) notice.dataset.kind = closure.kind;
+      items.push(notice);
     }
     for (const text of noticesFor(state.date)) {
       const zh = zhSpecial(text);
@@ -1786,7 +1960,8 @@
         state.diet = [];
         state.meatFirst = fallback.meatFirst;
         state.photos = fallback.photos;
-        state.halls = fallback.halls.slice();
+        const resetHalls = hallOrder(fallback.halls);
+        state.halls = resetHalls.length ? resetHalls : DATA.halls.slice(0, 1).map((h) => h.id);
         borrowed.delete("halls");
         save();
         render();
@@ -2119,7 +2294,7 @@
 
   /** What goes with the link: enough that the chat learns something without opening it. */
   function shareLine() {
-    const name = (id) => hallById.get(id).short;
+    const name = (id) => hallById.get(id)?.short || id;
     const parts = [
       t("shareWhen", t("meal", state.meal), new Date(state.date + "T12:00:00")),
       state.halls.length > 4 ? t("shareHalls", state.halls.length) : state.halls.map(name).join(" vs "),
