@@ -1016,12 +1016,56 @@ class TestClosuresUI:
             tmp_path=tmp_path,
         )
         assert got == {
-            "firstCount": 24,
+            "firstCount": 36,
             "reused": True,
             "springRemoved": True,
             "remounted": True,
             "cleared": True,
         }
+
+    def test_winter_snow_starts_clear_and_ramps_without_a_band_gap(self, tmp_path):
+        """Snowflakes wait above the top edge until their positive delay elapses,
+        arrive slowly one by one, and keep launching past the first flake's
+        wrap-around on both desktop and mobile (even-indexed subset)."""
+        import re
+        from jsbridge import APP_JS
+
+        css = (APP_JS.parent / "app.css").read_text()
+        drop_rule = re.search(r"\.snow-drop\s*\{([^}]+)\}", css)
+        sway_rule = re.search(r"\.snow-sway\s*\{([^}]+)\}", css)
+        fall_zero = re.search(r"@keyframes winter-fall\s*\{\s*0%\s*\{([^}]+)\}", css)
+        assert drop_rule and "backwards" in drop_rule.group(1)
+        assert sway_rule and "backwards" in sway_rule.group(1)
+        assert fall_zero and "translate3d(0, 0, 0)" in fall_zero.group(1)
+
+        flakes = call(
+            ["WINTER_FLAKES"],
+            "return WINTER_FLAKES;",
+            tmp_path=tmp_path,
+        )
+        assert len(flakes) == 36
+        # Phone hides nth-child(even) (1-based), leaving 0-based even indices.
+        for label, subset in [("desktop", flakes), ("mobile", flakes[::2])]:
+            ordered = sorted(subset, key=lambda f: float(f["delay"].rstrip("s")))
+            delays = [float(f["delay"].rstrip("s")) for f in ordered]
+            falls = [float(f["fall"].rstrip("s")) for f in ordered]
+            xs = [float(f["x"].rstrip("%")) for f in ordered]
+
+            assert all(d >= 0 for d in delays), f"{label} has negative delay"
+            assert delays[0] <= 0.5, f"{label} opens too late"
+            assert delays[1] - delays[0] >= 1.0, f"{label} initial flakes not one-by-one"
+            assert delays[-1] >= delays[0] + falls[0], (
+                f"{label} finishes launching before first flake wraps, creating a gap"
+            )
+            assert any(f["crystal"] for f in subset) and any(not f["crystal"] for f in subset), (
+                f"{label} should mix crystals and dots"
+            )
+            assert ordered[0]["crystal"] and ordered[1]["crystal"], (
+                f"{label} should lead with recognizable crystal flakes"
+            )
+            assert all(abs(a - b) >= 20 for a, b in zip(xs, xs[1:])), (
+                f"{label} consecutive arrivals should jump across the screen"
+            )
 
     def test_all_closed_week_upcoming_and_share_line(self, tmp_path):
         prelude = """

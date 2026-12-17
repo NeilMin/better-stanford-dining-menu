@@ -822,7 +822,8 @@ html:lang(zh) .break-tag {
   top: -24px;
   left: var(--x, 50%);
   will-change: transform;
-  animation: winter-fall var(--fall-dur, 14s) linear var(--delay, 0s) infinite;
+  /* backwards: until its delay is up a flake waits above the screen. */
+  animation: winter-fall var(--fall-dur, 14s) linear var(--delay, 0s) infinite backwards;
 }
 
 .snow-sway {
@@ -832,7 +833,7 @@ html:lang(zh) .break-tag {
   color: var(--snow-flake);
   opacity: var(--alpha, .4);
   will-change: transform;
-  animation: winter-sway var(--sway-dur, 4s) ease-in-out var(--delay, 0s) infinite alternate;
+  animation: winter-sway var(--sway-dur, 4s) ease-in-out var(--delay, 0s) infinite alternate backwards;
 }
 
 .snow-dot {
@@ -848,7 +849,7 @@ html:lang(zh) .break-tag {
 }
 
 @keyframes winter-fall {
-  0%   { transform: translate3d(0, -24px, 0); }
+  0%   { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(0, calc(100vh + 48px), 0); }
 }
 

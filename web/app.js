@@ -1354,31 +1354,49 @@
     return kids;
   }
 
+  // `delay` is when each flake enters at the top, so the screen starts clear
+  // and fills progressively: one crystal at first, then closer together until
+  // all 36 span the viewport by ~19s. `max(delay)` exceeds the earliest flake's
+  // fall duration on both desktop and phone (1st, 3rd, 5th... entries, the only
+  // ones `<= 720px` keeps), so early wraps overlap late entries without leaving
+  // an empty band at the top. Both subsets mix crystals and dots evenly.
   const WINTER_FLAKES = [
-    { x: "3%", size: 14, crystal: true, fall: "15.5s", sway: "4.6s", amp: "16px", delay: "-3.1s", alpha: 0.44 },
-    { x: "7%", size: 5, crystal: false, fall: "12.0s", sway: "3.4s", amp: "10px", delay: "-9.4s", alpha: 0.40 },
-    { x: "11%", size: 12, crystal: true, fall: "17.8s", sway: "5.2s", amp: "18px", delay: "-12.2s", alpha: 0.34 },
-    { x: "15%", size: 4, crystal: false, fall: "11.2s", sway: "3.1s", amp: "9px", delay: "-5.7s", alpha: 0.46 },
-    { x: "19%", size: 16, crystal: true, fall: "14.4s", sway: "4.3s", amp: "14px", delay: "-1.5s", alpha: 0.42 },
-    { x: "23%", size: 5, crystal: false, fall: "13.6s", sway: "3.9s", amp: "12px", delay: "-8.3s", alpha: 0.36 },
-    { x: "27%", size: 11, crystal: true, fall: "18.5s", sway: "5.5s", amp: "16px", delay: "-14.8s", alpha: 0.30 },
-    { x: "31%", size: 4, crystal: false, fall: "10.8s", sway: "3.2s", amp: "8px", delay: "-4.1s", alpha: 0.42 },
-    { x: "36%", size: 13, crystal: true, fall: "16.2s", sway: "4.9s", amp: "15px", delay: "-10.6s", alpha: 0.35 },
-    { x: "40%", size: 6, crystal: false, fall: "12.8s", sway: "3.7s", amp: "11px", delay: "-2.2s", alpha: 0.38 },
-    { x: "45%", size: 15, crystal: true, fall: "14.9s", sway: "4.4s", amp: "14px", delay: "-11.5s", alpha: 0.32 },
-    { x: "49%", size: 4, crystal: false, fall: "11.6s", sway: "3.3s", amp: "9px", delay: "-6.9s", alpha: 0.44 },
-    { x: "53%", size: 12, crystal: true, fall: "17.1s", sway: "5.0s", amp: "17px", delay: "-3.8s", alpha: 0.34 },
-    { x: "58%", size: 5, crystal: false, fall: "13.2s", sway: "3.8s", amp: "10px", delay: "-12.1s", alpha: 0.38 },
-    { x: "62%", size: 16, crystal: true, fall: "15.0s", sway: "4.5s", amp: "15px", delay: "-7.4s", alpha: 0.40 },
-    { x: "66%", size: 4, crystal: false, fall: "10.5s", sway: "3.0s", amp: "8px", delay: "-1.9s", alpha: 0.46 },
-    { x: "71%", size: 11, crystal: true, fall: "18.0s", sway: "5.3s", amp: "16px", delay: "-15.3s", alpha: 0.33 },
-    { x: "75%", size: 5, crystal: false, fall: "12.4s", sway: "3.6s", amp: "11px", delay: "-5.1s", alpha: 0.42 },
-    { x: "79%", size: 14, crystal: true, fall: "14.6s", sway: "4.2s", amp: "13px", delay: "-9.8s", alpha: 0.44 },
-    { x: "83%", size: 6, crystal: false, fall: "11.8s", sway: "3.5s", amp: "10px", delay: "-2.7s", alpha: 0.38 },
-    { x: "87%", size: 17, crystal: true, fall: "16.6s", sway: "4.8s", amp: "18px", delay: "-13.4s", alpha: 0.48 },
-    { x: "91%", size: 4, crystal: false, fall: "11.0s", sway: "3.2s", amp: "9px", delay: "-6.2s", alpha: 0.46 },
-    { x: "94%", size: 13, crystal: true, fall: "15.2s", sway: "4.5s", amp: "14px", delay: "-4.6s", alpha: 0.42 },
-    { x: "97%", size: 5, crystal: false, fall: "13.0s", sway: "3.7s", amp: "10px", delay: "-10.1s", alpha: 0.40 },
+    { x: "3.0%", size: 4, crystal: false, fall: "15.8s", sway: "3.8s", amp: "9px", delay: "6.2s", alpha: 0.44 },
+    { x: "5.7%", size: 13, crystal: true, fall: "20.0s", sway: "5.3s", amp: "17px", delay: "12.8s", alpha: 0.30 },
+    { x: "8.4%", size: 5, crystal: false, fall: "15.2s", sway: "3.6s", amp: "10px", delay: "18.6s", alpha: 0.40 },
+    { x: "11.1%", size: 6, crystal: false, fall: "16.6s", sway: "3.7s", amp: "10px", delay: "8.0s", alpha: 0.36 },
+    { x: "13.7%", size: 5, crystal: false, fall: "16.4s", sway: "3.7s", amp: "11px", delay: "14.1s", alpha: 0.42 },
+    { x: "16.4%", size: 15, crystal: true, fall: "19.2s", sway: "4.5s", amp: "15px", delay: "1.1s", alpha: 0.36 },
+    { x: "19.1%", size: 15, crystal: true, fall: "16.0s", sway: "4.7s", amp: "15px", delay: "9.5s", alpha: 0.38 },
+    { x: "21.8%", size: 6, crystal: false, fall: "16.8s", sway: "3.8s", amp: "12px", delay: "15.5s", alpha: 0.38 },
+    { x: "24.5%", size: 5, crystal: false, fall: "14.2s", sway: "3.4s", amp: "10px", delay: "3.6s", alpha: 0.42 },
+    { x: "27.2%", size: 14, crystal: true, fall: "18.4s", sway: "4.6s", amp: "14px", delay: "11.0s", alpha: 0.42 },
+    { x: "29.9%", size: 14, crystal: true, fall: "16.4s", sway: "4.8s", amp: "14px", delay: "16.8s", alpha: 0.40 },
+    { x: "32.5%", size: 5, crystal: false, fall: "14.4s", sway: "3.3s", amp: "9px", delay: "5.6s", alpha: 0.39 },
+    { x: "35.2%", size: 5, crystal: false, fall: "14.8s", sway: "3.5s", amp: "10px", delay: "12.3s", alpha: 0.38 },
+    { x: "37.9%", size: 12, crystal: true, fall: "18.0s", sway: "4.7s", amp: "16px", delay: "18.2s", alpha: 0.37 },
+    { x: "40.6%", size: 12, crystal: true, fall: "18.8s", sway: "5.2s", amp: "13px", delay: "7.4s", alpha: 0.34 },
+    { x: "43.3%", size: 4, crystal: false, fall: "15.6s", sway: "3.4s", amp: "9px", delay: "13.7s", alpha: 0.43 },
+    { x: "46.0%", size: 14, crystal: true, fall: "15.4s", sway: "4.6s", amp: "16px", delay: "0.0s", alpha: 0.44 },
+    { x: "48.7%", size: 11, crystal: true, fall: "15.8s", sway: "5.0s", amp: "16px", delay: "9.0s", alpha: 0.33 },
+    { x: "51.3%", size: 13, crystal: true, fall: "20.4s", sway: "5.1s", amp: "16px", delay: "15.0s", alpha: 0.35 },
+    { x: "54.0%", size: 4, crystal: false, fall: "17.0s", sway: "3.9s", amp: "11px", delay: "2.8s", alpha: 0.44 },
+    { x: "56.7%", size: 4, crystal: false, fall: "17.2s", sway: "4.0s", amp: "8px", delay: "10.5s", alpha: 0.46 },
+    { x: "59.4%", size: 15, crystal: true, fall: "21.2s", sway: "5.0s", amp: "13px", delay: "16.4s", alpha: 0.39 },
+    { x: "62.1%", size: 16, crystal: true, fall: "17.2s", sway: "4.4s", amp: "18px", delay: "5.0s", alpha: 0.42 },
+    { x: "64.8%", size: 5, crystal: false, fall: "17.6s", sway: "4.0s", amp: "11px", delay: "11.9s", alpha: 0.41 },
+    { x: "67.5%", size: 6, crystal: false, fall: "17.8s", sway: "4.1s", amp: "12px", delay: "17.7s", alpha: 0.37 },
+    { x: "70.1%", size: 16, crystal: true, fall: "21.0s", sway: "4.3s", amp: "13px", delay: "6.8s", alpha: 0.45 },
+    { x: "72.8%", size: 17, crystal: true, fall: "17.6s", sway: "4.2s", amp: "13px", delay: "13.2s", alpha: 0.46 },
+    { x: "75.5%", size: 4, crystal: false, fall: "16.2s", sway: "3.6s", amp: "11px", delay: "19.1s", alpha: 0.40 },
+    { x: "78.2%", size: 6, crystal: false, fall: "13.8s", sway: "3.1s", amp: "12px", delay: "8.5s", alpha: 0.36 },
+    { x: "80.9%", size: 17, crystal: true, fall: "16.8s", sway: "4.4s", amp: "15px", delay: "14.6s", alpha: 0.48 },
+    { x: "83.6%", size: 13, crystal: true, fall: "16.6s", sway: "4.9s", amp: "14px", delay: "2.0s", alpha: 0.40 },
+    { x: "86.3%", size: 4, crystal: false, fall: "13.6s", sway: "3.0s", amp: "8px", delay: "10.0s", alpha: 0.46 },
+    { x: "88.9%", size: 4, crystal: false, fall: "14.0s", sway: "3.2s", amp: "9px", delay: "15.9s", alpha: 0.45 },
+    { x: "91.6%", size: 12, crystal: true, fall: "17.8s", sway: "5.4s", amp: "18px", delay: "4.3s", alpha: 0.32 },
+    { x: "94.3%", size: 11, crystal: true, fall: "19.6s", sway: "5.5s", amp: "17px", delay: "11.4s", alpha: 0.31 },
+    { x: "97.0%", size: 5, crystal: false, fall: "14.6s", sway: "3.2s", amp: "10px", delay: "17.3s", alpha: 0.42 },
   ];
   let snowVisibilityWired = false;
 
