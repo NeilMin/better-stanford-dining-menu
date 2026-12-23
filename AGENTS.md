@@ -44,7 +44,7 @@ make update        # scrape the rolling 7-day window -> data/menus/, data/statio
 make catalog       # re-derive data/dishes.json from stored menus, then rebuild the site
 make images        # draw dishes still missing pictures (local ComfyUI on :8189; Gemini writes each
                    #   dish's brief and judges every picture -- needs GEMINI_API_KEY in .env)
-make images-todo   # print the dishes still waiting for a picture (what the nightly job files)
+make images-todo   # print the dishes still waiting for a picture
 make logos         # cut the hall logos out of the R&DE map -> data/logos/
 make specials      # fetch the specials calendar on its own
 make translate     # fill in data/zh.json (Gemma with GEMINI_API_KEY)
@@ -80,7 +80,7 @@ uv run python scripts/eval_judge.py --sample 20              # score the judge o
 uv run python scripts/notify_images.py --dry-run             # the backlog issue, printed not filed
 uv run python scripts/translate.py --section dishes --batch 30   # retry names after a dropped batch
 uv run python scripts/fetch_specials.py --show                   # every calendar on file
-uv run python scripts/fetch_specials.py --dry-run FILE.pdf       # parse a poster, print nothing
+uv run python scripts/fetch_specials.py --dry-run FILE.pdf       # parse a poster and print it, saving nothing
 uv run python scripts/fetch_logos.py --contact-sheet /tmp/l.png  # eyeball all eight crops
 ```
 
@@ -136,10 +136,10 @@ what the board publishes, `recent()` is the bounded window classification is jud
 `history()` is every menu ever stored and belongs to explicit replays — `rebuild_catalog.py
 --replay-archive` and the translation table, which has to keep offering a term it saw once and
 never got an answer for. Do not glob `data/menus` directly; the layout is `live/` plus
-`archive/YYYY/MM/` and the predicate that splits them has to stay in one place. `TZ` used to be
-declared three times over; `today()` is Pacific because the nightly job runs at 06:20 UTC, which
-is 23:20 the previous day in California, and a UTC reading would archive a day still being served
-and leave the board short of it.
+`archive/YYYY/MM/` and the predicate that splits them has to stay in one place. `today()` is
+Pacific because the runners' clock is UTC, which is already on tomorrow by late afternoon in
+California: an evening scrape read in UTC would archive a day still being served and leave the
+board short of it.
 
 **A build with no live day refuses to run; a build where nobody is serving publishes.** They look
 alike and are not: a break is a day whose `halls` are empty and the board should say so, while an
@@ -276,7 +276,9 @@ what fails a luau platter drawn for a bowl of rice; `hand` makes `is_current()` 
 `gen_images.py --only "=National Hispanic Heritage Month Dinner" --force --revisions 0`, which
 leaves the brief alone; `--rewrite-briefs` would overwrite it.
 
-**`data/briefs.json` has one writer and is not the catalog.** `catalog.build()` re-derives
+**`data/briefs.json` is written only by the drawing side, and is not the catalog.** `gen_images.py`
+and `eval_judge.py` record briefs through `bsdm/brief.py`, and `merge_draws.py` folds the runners'
+copies back in; the scrape never writes it. `catalog.build()` re-derives
 `dishes.json` on every scrape and keeps only the image fields named in `catalog.IMAGE_FIELDS`;
 a new field `gen_images.py` records has to be added there or the next scrape drops it. That is
 how the old gate's `vlm_score` went missing. Briefs are kept out of that churn altogether.
@@ -342,9 +344,11 @@ Casper's weekends, when it is shut; and the whole Thanksgiving 2026 closure, whe
 three meals a day at Wilbur. `build_payload()` therefore keeps a scraped service only if
 `schedule_for()` gives it a time that day, and leaves a hall with nothing left off the board, so
 the page says "closed" from the hours. `data/menus/` keeps everything as scraped, so the catalog
-and `make verify` are unaffected. This makes a stale config hide real food, which is why a break or
-a new term's hours must be transcribed before they start: a closure is a schedule entry with
-`"meals": {}` above the term's own, and `make hours-diff` is what says the page has moved. A hall
+and `make verify` are unaffected. This makes a stale config hide real food, so a break's or a new
+term's hours must be in config before they start. The sync above puts them there: check what it
+wrote, and transcribe by hand (marked `"manual": true`) when it could not run or was flagged. A
+closure is a schedule entry with `"meals": {}` above the term's own, and `make hours-diff` is what
+says the page has moved. A hall
 config has never heard of keeps all its services; `bsdm/source.py` turns that run red anyway.
 
 **The Late Night meal is not scraped; it is written in from config, so closures come from `late_night.closed`.**
@@ -375,8 +379,8 @@ is therefore *twice* the height the page gives them (`.col-logo`), and the heade
 that rather than the other way round. Normalising on height is also why Branner comes out smallest:
 its roundel is taller than it is wide. Raising `height` past ~80 buys blur, not size.
 
-**A special is a card, not a banner.** It was once a strip in the column header, which hid the one
-dish people walk across campus for. Now `bsdm/build.py` gives each service a `specials` list of
+**A special is a card, not a banner.** A strip in the column header hides the one dish people walk
+across campus for, so `bsdm/build.py` gives each service a `specials` list of
 ordinary dish refs next to `daily`, and `column()` renders them first, whatever meat-first does to
 the rest, as a `.card-special`. A dish the menu also lists is shown once, as the special, and keeps
 the menu's ingredients. `catalog.build()` must set `placeholder: False` on them: an empty ingredient
@@ -389,8 +393,8 @@ meaningless -- one entry's two lines are not adjacent to each other in it, and a
 of a row reads as part of that row. `bsdm/specials.py` groups text by which coloured bar contains
 it, smallest bar winning, and maps the bar's x-extent to dates through the weekday header. Bars are
 told from the grid by the weekend: every background stripe spans the full width, and no special has
-ever run on a Saturday. Five editions spanning a year all parse; check a new one with
-`scripts/fetch_specials.py --dry-run` before assuming a change is a bug.
+ever run on a Saturday. The golden tests parse every edition in `data/specials/`; check a new one
+with `scripts/fetch_specials.py --dry-run` before assuming a change is a bug.
 
 **The poster and the menu disagree about who is open, and the menu wins.** Bars run Monday to
 Friday even in a week where seven halls reopen on the Tuesday -- the poster says so in a separate
@@ -556,7 +560,8 @@ JSON block so a dish name cannot close the script tag early.
   a `STORE` bump do not replay it. To see it again, delete that key. Its ring and tip are
   `position: fixed` overlays placed over the target, not styles on the target: on a phone each
   `.controls` row scrolls sideways and fades at the edge, which would clip a ring drawn inside it.
-  A stop points at a static element from `index.html` (a `.group` wrapper or `#lang`), because
+  A stop points at a static element from `index.html` (a `.group` wrapper, or a control such as
+  `#meals`, `#share`, `#lang` or `#theme`), because
   `render()` replaces the chips inside it on every click.
 - **Colours are declared once, as `light-dark()` pairs on `:root` in `web/app.css`.** The theme
   button only sets `data-theme`, which picks the `color-scheme` those pairs resolve against. A new
@@ -649,10 +654,11 @@ JSON block so a dish name cannot close the script tag early.
   id the build no longer publishes, which `render()` would otherwise crash on.
 - **A dish's ingredients are behind its picture.** Clicking the picture opens the lightbox,
   which carries the allergens again, the ingredients, the shared-equipment line and the report
-  link; the card keeps only the allergens. (The lightbox once left the allergens out and listed
-  what the dish shares equipment with, which read as the whole story.) The card's own "Ingredients" toggle is drawn only where there is no
-  picture to open -- a dish not drawn yet, pictures switched off, an item at a counter --
-  because it was the same text twice. Something the toggle says, the lightbox has to say too.
+  link; the card keeps only the allergens. The lightbox repeats them because the shared-equipment
+  line, listed without them, reads as the whole story. The card's own "Ingredients" toggle is drawn
+  only where there is no picture to open -- a dish not drawn yet, pictures switched off, an item at
+  a counter -- because it was the same text twice. Something the toggle says, the lightbox has to
+  say too.
 - **A dish card leads with its picture,** so the pictures in one row start level across the halls
   however many lines the names above them would have taken. `dishCard()` appends the thumb before
   the name block.
@@ -693,9 +699,9 @@ source: GitHub Actions).
 - `draw.yml` — after each `refresh.yml` run, or by hand (the `dry_run` input hands the result
   back as an artifact instead of committing it). A `plan` job counts the queue, `draw` runs one job per
   machine, `collect` merges and pushes, retrying from the new main if a scrape landed first.
-- `refresh.yml` — cron only. Scrapes, commits `data/`, then **calls** `pages.yml`. It calls
-  rather than relies on its own push, because a push made with `GITHUB_TOKEN` does not fire
-  `on: push`.
+- `refresh.yml` — hourly cron, or by hand. Scrapes, commits `data/` and `config/halls.json`, then
+  **calls** `pages.yml`. It calls rather than relies on its own push, because a push made with
+  `GITHUB_TOKEN` does not fire `on: push`.
 - `pages.yml` — builds and deploys, on push or when called. It checks out `main` **by name**: a
   called workflow otherwise checks out the commit that started the run, which predates the
   refresh commit.
