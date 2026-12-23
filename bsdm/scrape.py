@@ -16,6 +16,8 @@ from datetime import date, datetime
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 log = logging.getLogger(__name__)
 
@@ -71,6 +73,10 @@ class MenuScraper:
         self.delay = delay
         self.timeout = timeout
         self.session = requests.Session()
+        # Two retries, so one timeout does not cost the run. POST is included
+        # because a postback here only reads, and sending it again is safe.
+        self.session.mount("https://", HTTPAdapter(max_retries=Retry(
+            total=2, backoff_factor=5, allowed_methods={"GET", "POST"})))
         self.session.headers["User-Agent"] = (
             "better-stanford-dining-menu/0.1 (personal menu viewer; "
             "https://github.com/NeilMin/better-stanford-dining-menu)"

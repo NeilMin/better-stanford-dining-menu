@@ -11,6 +11,8 @@ from __future__ import annotations
 from datetime import date
 
 import pytest
+import requests
+from urllib3.exceptions import ReadTimeoutError
 
 from bsdm import scrape as scrapelib
 
@@ -202,3 +204,45 @@ class TestFetch:
         payload = scraper.fetch("Wilbur", date(2026, 9, 17), "Dinner").to_dict()
         assert payload["hall"] == "Wilbur" and payload["day"] == "2026-09-17"
         assert payload["dishes"][0]["name"] == "Rice"
+
+
+class TestRetries:
+    """One connect timeout on the first request turned a scheduled run red.
+
+    Patched below the session, so the retry policy under test is the real one
+    and no socket is ever opened.
+    """
+
+    @pytest.fixture
+    def scraper(self, monkeypatch):
+        monkeypatch.setattr("urllib3.util.retry.Retry.sleep", lambda *a, **k: None)
+        scraper = scrapelib.MenuScraper(delay=0)
+        scraper.session.trust_env = False  # a proxy on the laptop is not the point
+        return scraper
+
+    def test_a_connection_that_times_out_is_tried_twice_more(self, scraper, monkeypatch):
+        attempts = []
+
+        def time_out(*args, **kwargs):
+            attempts.append(args)
+            raise TimeoutError("timed out")
+
+        monkeypatch.setattr("urllib3.util.connection.create_connection", time_out)
+        with pytest.raises(requests.exceptions.ConnectTimeout):
+            scraper.prime()
+        assert len(attempts) == 3
+
+    def test_a_postback_with_no_answer_is_sent_again_unchanged(self, scraper, monkeypatch):
+        """urllib3 leaves POST alone unless told otherwise; this one only reads."""
+        scraper._absorb(page())
+        bodies = []
+
+        def no_answer(pool, conn, method, url, **kwargs):
+            bodies.append(kwargs["body"])
+            raise ReadTimeoutError(pool, url, "Read timed out.")
+
+        monkeypatch.setattr(
+            "urllib3.connectionpool.HTTPConnectionPool._make_request", no_answer)
+        with pytest.raises(requests.exceptions.ConnectionError):
+            scraper.fetch("Wilbur", date(2026, 9, 17), "Dinner")
+        assert len(bodies) == 3 and len(set(bodies)) == 1
