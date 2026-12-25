@@ -17527,6 +17527,40 @@
   "vessel": "bowl",
   "written_at": "2026-11-25T23:44:44+00:00"
  },
+ "67380b888671": {
+  "avoid": [
+   "whole uncut roast",
+   "bone-in steak",
+   "ground beef",
+   "burger patty",
+   "french fries",
+   "mashed potatoes",
+   "skewers",
+   "raw meat"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item sliced beef steak?",
+    "yes": true
+   },
+   {
+    "q": "Is the meat ground or formed into a patty?",
+    "yes": false
+   },
+   {
+    "q": "Is the meat raw or uncooked?",
+    "yes": false
+   }
+  ],
+  "dish": "tri-tip steak with peppercorn sauce",
+  "look": "thick angled slices of roasted beef tri-tip steak arranged in an overlapping fan, seared dark-brown crust, rosy pink juicy center, glossy warm-tan peppercorn sauce spooned over the meat, studded with whole green peppercorns, finely chopped fresh parsley garnish",
+  "model": "gemini-flash-latest",
+  "name": "Tri Tip Steak with Peppercorn Sauce",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-25T10:34:15+00:00"
+ },
  "67c03c7cee92": {
   "avoid": [
    "fried egg",
