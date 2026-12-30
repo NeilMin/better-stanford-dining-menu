@@ -3408,6 +3408,39 @@
   "vessel": "bowl",
   "written_at": "2026-10-02T10:04:59+00:00"
  },
+ "18306dd55b1c": {
+  "avoid": [
+   "raw meat",
+   "ground beef",
+   "hamburger",
+   "stew",
+   "skewers",
+   "sauce boat",
+   "ribs"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item sliced cooked beef steak?",
+    "yes": true
+   },
+   {
+    "q": "Is the meat ground or crumbled like hamburger?",
+    "yes": false
+   },
+   {
+    "q": "Does the meat look raw and uncooked?",
+    "yes": false
+   }
+  ],
+  "dish": "grilled tri-tip steak",
+  "look": "thick slices of grilled beef tri-tip, dark seared grill marks, medium-rare pink center, coarse cajun spice crust, sprinkled minced fresh herbs",
+  "model": "gemini-3.6-flash",
+  "name": "Cajun Grilled Herb Tri Tip",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-30T15:21:11+00:00"
+ },
  "18905319a35e": {
   "avoid": [
    "meat",
@@ -4224,10 +4257,10 @@
    "pork",
    "fish",
    "shrimp",
-   "noodles",
-   "bed of noodles",
-   "pasta",
-   "soup"
+   "rice",
+   "white rice",
+   "bed of rice",
+   "skewers"
   ],
   "checks": [
    {
@@ -4243,14 +4276,14 @@
     "yes": false
    }
   ],
-  "dish": "vegan teriyaki chicken stir-fry",
-  "look": "prominent thick strips of plant-based mock chicken, coated in dark glossy brown teriyaki glaze, mixed with sliced green bell peppers, sliced red bell peppers, button mushrooms, sautéed yellow onions",
-  "model": "gemini-3.6-flash",
+  "dish": "plant-based teriyaki chicken stir-fry",
+  "look": "abundant thick seared strips of plant-based mock chicken, glossy dark brown teriyaki glaze, chunky soy chicken strips, tossed with sliced red bell peppers, sliced green bell peppers, button mushroom quarters, tender sliced onions, glistening savory sauce",
+  "model": "gemini-3.7-flash",
   "name": "Teriyaki Meatless \"Chicken\"",
   "rev": 6,
-  "revisions": 2,
+  "revisions": 3,
   "vessel": "plate",
-  "written_at": "2026-12-30T07:22:43+00:00"
+  "written_at": "2026-12-30T16:55:26+00:00"
  },
  "1b9eb41c168b": {
   "avoid": [
@@ -14212,6 +14245,40 @@
   "vessel": "plate",
   "written_at": "2026-10-20T08:52:07+00:00"
  },
+ "5088857f769e": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "raw whole eggplant",
+   "noodles"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item cooked eggplant pieces?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat, poultry, or seafood?",
+    "yes": false
+   },
+   {
+    "q": "Is the main item a pasta or noodle dish?",
+    "yes": false
+   }
+  ],
+  "dish": "chili garlic roasted eggplant",
+  "look": "tender roasted eggplant chunks, glossy dark purple skin, thick reddish chili garlic sauce, sliced red bell peppers, chopped green onions",
+  "model": "gemini-3.6-flash",
+  "name": "Chili Roasted Eggplant",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-30T15:21:11+00:00"
+ },
  "50ea6a72eb85": {
   "avoid": [
    "pork sausage",
@@ -18023,6 +18090,39 @@
   "vessel": "bowl",
   "written_at": "2026-11-03T21:15:35+00:00"
  },
+ "69405a3f7d87": {
+  "avoid": [
+   "salmon",
+   "red tomato sauce",
+   "pasta",
+   "raw fish",
+   "tofu",
+   "breaded fish stick",
+   "chicken breast"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a cooked white fish fillet?",
+    "yes": true
+   },
+   {
+    "q": "Is the fish pink or orange like salmon?",
+    "yes": false
+   },
+   {
+    "q": "Is the main item breaded or fried like a fish stick?",
+    "yes": false
+   }
+  ],
+  "dish": "tilapia piccata",
+  "look": "pan-seared tilapia fillet, pale golden crust, glistening butter broth sauce, whole green capers scattered on top, sprinkled minced fresh parsley",
+  "model": "gemini-3.6-flash",
+  "name": "Tilapia Piccata",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-30T15:21:11+00:00"
+ },
  "6954cce63bc4": {
   "avoid": [
    "meat",
@@ -21233,6 +21333,40 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-08T10:50:06+00:00"
+ },
+ "7c26f5370111": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "raw white tofu",
+   "soup broth"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item cooked tofu cubes?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat, poultry, or seafood?",
+    "yes": false
+   },
+   {
+    "q": "Does the tofu look plain, white, and uncooked?",
+    "yes": false
+   }
+  ],
+  "dish": "roasted lemongrass tofu",
+  "look": "baked golden-brown tofu cubes, thick yellow-orange coconut turmeric sauce, sliced red bell peppers, tender yellow onions, chopped fresh cilantro, red chili flakes",
+  "model": "gemini-3.6-flash",
+  "name": "Oven Roasted Lemongrass Tofu",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-30T15:21:11+00:00"
  },
  "7c5f8eb934b3": {
   "avoid": [
@@ -39107,6 +39241,41 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-09-27T04:50:08+00:00"
+ },
+ "d5a027593ed2": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "raw broccoli",
+   "uncooked dry rice",
+   "clear soup"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food a baked rice casserole?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat, chicken, or seafood in the casserole?",
+    "yes": false
+   },
+   {
+    "q": "Does the rice look raw and dry?",
+    "yes": false
+   }
+  ],
+  "dish": "broccoli rice cheese casserole",
+  "look": "scoop of creamy baked rice casserole, melted golden cheese crust, tender broccoli florets, visible cooked white rice grains, sliced brown mushrooms",
+  "model": "gemini-3.6-flash",
+  "name": "Broccoli Rice Cheese Casserole",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-30T15:21:11+00:00"
  },
  "d60ebb2da1ab": {
   "avoid": [
