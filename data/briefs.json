@@ -41525,6 +41525,42 @@
   "vessel": "plate",
   "written_at": "2026-11-24T02:22:33+00:00"
  },
+ "e4eaee822942": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "tortilla chips",
+   "red tomatoes",
+   "guacamole",
+   "tacos"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish a green salsa?",
+    "yes": true
+   },
+   {
+    "q": "Is the salsa bright red like a tomato salsa?",
+    "yes": false
+   },
+   {
+    "q": "Are there pieces of meat or seafood in the dish?",
+    "yes": false
+   }
+  ],
+  "dish": "tomatillo salsa verde",
+  "look": "pulpy bright olive-green blended tomatillo sauce, finely minced white onion specks, flecks of fresh chopped cilantro, roasted dark green chili flecks, rustic textured dip, light surface sheen",
+  "model": "gemini-flash-latest",
+  "name": "Salsa Verde",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-31T10:57:24+00:00"
+ },
  "e506cf52d5ef": {
   "avoid": [
    "rice",
@@ -42855,6 +42891,39 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-09-27T07:31:35+00:00"
+ },
+ "ed0539171449": {
+  "avoid": [
+   "corn on the cob",
+   "crab legs",
+   "clam chowder",
+   "creamy white broth",
+   "skewers",
+   "french fries",
+   "bread bowl"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish a seafood stew in a reddish-brown tomato broth?",
+    "yes": true
+   },
+   {
+    "q": "Is the broth creamy white or clear?",
+    "yes": false
+   },
+   {
+    "q": "Is the seafood served dry without broth or sauce?",
+    "yes": false
+   }
+  ],
+  "dish": "Creole court-bouillon",
+  "look": "tender white fish chunks, pink curled shrimp, crawfish tails, rich reddish-brown Creole tomato broth, diced softened celery and onions, glossy surface sheen, flecks of chopped green parsley",
+  "model": "gemini-flash-latest",
+  "name": "Creole Seafood Court Bouillon",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2026-12-31T10:57:24+00:00"
  },
  "ed3c2e233e44": {
   "avoid": [
