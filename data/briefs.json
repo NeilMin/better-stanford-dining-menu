@@ -23952,6 +23952,40 @@
   "vessel": "plate",
   "written_at": "2026-09-27T04:56:29+00:00"
  },
+ "8aecb7c61fde": {
+  "avoid": [
+   "sliced loaf bread",
+   "bagel",
+   "croissant",
+   "biscuit",
+   "bacon",
+   "french fries",
+   "hash browns",
+   "paper wrapper"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish a breakfast sandwich on an English muffin?",
+    "yes": true
+   },
+   {
+    "q": "Is the sandwich served on a bagel, croissant, or sliced sandwich bread?",
+    "yes": false
+   },
+   {
+    "q": "Is the meat strip bacon instead of a sausage patty?",
+    "yes": false
+   }
+  ],
+  "dish": "sausage, egg, and cheese breakfast sandwich",
+  "look": "a breakfast sandwich on a toasted split English muffin, browned pork sausage patty, folded yellow egg patty, melted yellow cheddar cheese draped over the sides, golden-brown muffin tops with dusted cornmeal",
+  "model": "gemini-flash-latest",
+  "name": "Sausage, Egg, & Cheddar Sandwich",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2026-12-31T18:49:50+00:00"
+ },
  "8af17ed3f8af": {
   "avoid": [
    "corn on the cob",
