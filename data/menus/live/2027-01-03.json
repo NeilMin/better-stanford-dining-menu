@@ -1,6 +1,6 @@
 {
  "date": "2027-01-03",
- "scraped_at": "2026-12-31T02:52:07-08:00",
+ "scraped_at": "2026-12-31T10:44:02-08:00",
  "halls": {
   "arrillaga": {
    "Breakfast": [
@@ -3585,11 +3585,12 @@
      "order": 0
     },
     {
-     "name": "Mongolian Tofu",
-     "recipe_id": "MongTofu1",
+     "name": "Island Teriyaki Tofu",
+     "recipe_id": "IslandTeriTofu1",
      "description": "",
-     "ingredients": "tofu (soy), onions, green onions, garlic, ginger, tamari (soy), brown sugar, rice vinegar, red pepper flakes, cornstarch, olive/canola oil blend, salt, black pepper",
+     "ingredients": "tofu (soy), pineapple juice, pineapple chunks, sweet potatoes, green/red bell peppers, onions, tamari (soy), brown sugar, ginger, garlic, green onions, cornstarch, rice vinegar, sesame seeds, olive/canola oil blend, salt, black pepper",
      "allergens": [
+      "SESAME",
       "SOY"
      ],
      "trace_allergens": [],
@@ -3626,45 +3627,28 @@
      "order": 3
     },
     {
-     "name": "Steamed Jasmine Rice",
-     "recipe_id": "5134594",
+     "name": "Vegetable Spring Rolls",
+     "recipe_id": "8981533",
      "description": "",
-     "ingredients": "jasmine rice, water, salt",
-     "allergens": [],
-     "trace_allergens": [],
+     "ingredients": "cabbage, wheat flour, bean sprout, carrot, water chestnut, sugar, mung bean vermicelli, modified corn starch, salt, soy sauce (water, soybean, salt, wheat flour), yeast extract, sesame oil, white pepper powder",
+     "allergens": [
+      "SESAME",
+      "SOY",
+      "WHEAT"
+     ],
+     "trace_allergens": [
+      "COCONUT",
+      "EGG",
+      "FISH",
+      "MILK",
+      "PEANUTS",
+      "SHELLFISH",
+      "TREENUTS"
+     ],
      "tags": [
-      "gluten-free",
       "vegan"
      ],
      "order": 4
-    },
-    {
-     "name": "Refried Beans",
-     "recipe_id": "6001022",
-     "description": "",
-     "ingredients": "refried beans (soy), canola/olive oil blend, salt, pepper",
-     "allergens": [
-      "SOY"
-     ],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 5
-    },
-    {
-     "name": "Mexican Rice",
-     "recipe_id": "MexRedRice1",
-     "description": "",
-     "ingredients": "long-grain white rice, tomatoes, onions, vegetable soup base, garlic, cumin, tomato paste, cilantro, olive/canola oil blend, salt, black pepper",
-     "allergens": [],
-     "trace_allergens": [],
-     "tags": [
-      "gluten-free",
-      "vegan"
-     ],
-     "order": 6
     },
     {
      "name": "Soup of the Day",
@@ -3674,7 +3658,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 7
+     "order": 5
     },
     {
      "name": "Assorted Dinner Rolls",
@@ -3693,7 +3677,7 @@
      "tags": [
       "vegetarian"
      ],
-     "order": 8
+     "order": 6
     },
     {
      "name": "Composed Salad",
@@ -3703,7 +3687,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 9
+     "order": 7
     },
     {
      "name": "Performance Bar",
@@ -3713,7 +3697,7 @@
      "allergens": [],
      "trace_allergens": [],
      "tags": [],
-     "order": 10
+     "order": 8
     },
     {
      "name": "Craveable Grains",
@@ -3726,7 +3710,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 11
+     "order": 9
     },
     {
      "name": "Flavor Forward Legumes",
@@ -3739,7 +3723,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 12
+     "order": 10
     },
     {
      "name": "Marinara Sauce",
@@ -3754,7 +3738,7 @@
       "gluten-free",
       "vegan"
      ],
-     "order": 13
+     "order": 11
     }
    ]
   },
