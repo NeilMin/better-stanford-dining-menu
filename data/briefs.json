@@ -6104,6 +6104,42 @@
   "vessel": "plate",
   "written_at": "2026-11-13T12:24:27+00:00"
  },
+ "255b8bcfb007": {
+  "avoid": [
+   "open-faced tacos",
+   "flat tortillas",
+   "pale yellow tortillas",
+   "cotija cheese crumbles",
+   "flour tortilla",
+   "burrito",
+   "hard shell taco",
+   "ground beef",
+   "lettuce",
+   "sour cream"
+  ],
+  "checks": [
+   {
+    "q": "Are the main items folded red-orange griddled tacos?",
+    "yes": true
+   },
+   {
+    "q": "Is the meat ground like mince?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish served as a burrito wrapped in a flour tortilla?",
+    "yes": false
+   }
+  ],
+  "dish": "quesabirria tacos",
+  "look": "three folded crimson-red griddled tacos, fried crisp red-stained corn tortillas, dark charred spots, melted stretchy white cheese oozing at the edges, shredded juicy braised beef filling, small side bowl of dark red consomme broth, chopped cilantro and white onion",
+  "model": "gemini-3.7-flash",
+  "name": "Quesabirria",
+  "rev": 6,
+  "revisions": 1,
+  "vessel": "plate",
+  "written_at": "2027-01-01T01:08:26+00:00"
+ },
  "25f84a7f366e": {
   "avoid": [
    "meat",
@@ -19888,6 +19924,41 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-09-27T08:19:18+00:00"
+ },
+ "72075630fb3c": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "dairy cheese",
+   "flour tortilla",
+   "burrito"
+  ],
+  "checks": [
+   {
+    "q": "Are the main items folded red-orange griddled tacos?",
+    "yes": true
+   },
+   {
+    "q": "Is there shredded beef or animal meat visible?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish wrapped in a large flour tortilla like a burrito?",
+    "yes": false
+   }
+  ],
+  "dish": "vegan quesabirria tacos",
+  "look": "folded corn tortillas dipped in chili oil, griddled crisp with red-orange char, melted vegan white cheese, savory shredded jackfruit birria, sprinkled with chopped fresh cilantro and minced white onion",
+  "model": "gemini-flash-latest",
+  "name": "Vegan Quesabirria",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2027-01-01T00:36:56+00:00"
  },
  "72347f8b812e": {
   "avoid": [
@@ -38857,6 +38928,41 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-10T08:34:00+00:00"
+ },
+ "d42be449fcff": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "cheese",
+   "feta",
+   "croutons"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food a leafy green salad?",
+    "yes": true
+   },
+   {
+    "q": "Is there meat, chicken, or seafood on the salad?",
+    "yes": false
+   },
+   {
+    "q": "Is there cheese visible on the salad?",
+    "yes": false
+   }
+  ],
+  "dish": "strawberry kale salad",
+  "look": "chopped dark green curly kale, vibrant red sliced fresh strawberries, dark crimson dried cranberries, toasted slivered almonds, light coating of dark balsamic vinaigrette, glossy sheen",
+  "model": "gemini-flash-latest",
+  "name": "Berry Kale Salad",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2027-01-01T00:36:56+00:00"
  },
  "d447de85b4fc": {
   "avoid": [
