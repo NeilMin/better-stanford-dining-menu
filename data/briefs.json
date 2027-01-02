@@ -767,6 +767,39 @@
   "vessel": "bowl",
   "written_at": "2026-10-07T12:50:41+00:00"
  },
+ "04f006997e19": {
+  "avoid": [
+   "chicken",
+   "tofu",
+   "raw fish",
+   "sushi",
+   "pasta",
+   "rice",
+   "lemon slices"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a seared salmon fillet?",
+    "yes": true
+   },
+   {
+    "q": "Is the fish raw like sushi?",
+    "yes": false
+   },
+   {
+    "q": "Is the main item chicken breast?",
+    "yes": false
+   }
+  ],
+  "dish": "Tuscan salmon in garlic cream sauce",
+  "look": "seared pink salmon fillet, thick creamy garlic cream sauce, wilted dark green spinach, blistered bright red cherry tomatoes, translucent diced onions, chopped fresh parsley garnish",
+  "model": "gemini-3.6-flash",
+  "name": "Creamy Tuscan Roasted Salmon",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2027-01-02T11:42:20+00:00"
+ },
  "05a022e73798": {
   "avoid": [
    "meat",
@@ -11465,6 +11498,39 @@
   "vessel": "plate",
   "written_at": "2026-10-10T13:12:00+00:00"
  },
+ "4097e06ffb00": {
+  "avoid": [
+   "chicken",
+   "salmon",
+   "raw fish",
+   "soup",
+   "rice",
+   "pasta",
+   "french fries"
+  ],
+  "checks": [
+   {
+    "q": "Is the main item a cooked fish fillet topped with crawfish sauce?",
+    "yes": true
+   },
+   {
+    "q": "Is the fish raw or breaded fried?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a liquid soup?",
+    "yes": false
+   }
+  ],
+  "dish": "Cajun catfish with crawfish sauce",
+  "look": "seasoned blackened catfish fillet, rich reddish brown crawfish tail meat butter sauce, diced green bell peppers, chopped celery, diced onions, fresh parsley garnish",
+  "model": "gemini-3.6-flash",
+  "name": "Catfish Atchafalaya",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2027-01-02T11:42:20+00:00"
+ },
  "409b5de92145": {
   "avoid": [
    "fried egg",
@@ -13962,6 +14028,41 @@
   "vessel": "plate",
   "written_at": "2026-10-10T10:02:59+00:00"
  },
+ "4e8244cdef98": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "croutons",
+   "cheese",
+   "creamy dressing"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food a salad of green pea shoots?",
+    "yes": true
+   },
+   {
+    "q": "Are there pieces of meat, chicken, or fish in the salad?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a cooked warm stir-fry?",
+    "yes": false
+   }
+  ],
+  "dish": "pea shoot and green onion salad",
+  "look": "a pile of fresh bright-green pea shoots with delicate tendrils, sliced green onion ribbons, topped with crispy golden fried garlic flakes and toasted white sesame seeds",
+  "model": "gemini-3.5-flash",
+  "name": "Green Onion Pea Shoot Salad",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2027-01-02T11:47:43+00:00"
+ },
  "4ecc976232a4": {
   "avoid": [
    "meat",
@@ -14669,6 +14770,41 @@
   "revisions": 0,
   "vessel": "plate",
   "written_at": "2026-10-22T08:46:00+00:00"
+ },
+ "52e83fdf0328": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "bacon bits",
+   "mashed potatoes",
+   "french fries"
+  ],
+  "checks": [
+   {
+    "q": "Is the food a cold potato salad with creamy dressing?",
+    "yes": true
+   },
+   {
+    "q": "Is the dish mashed potatoes?",
+    "yes": false
+   },
+   {
+    "q": "Does the dish contain bacon or meat toppings?",
+    "yes": false
+   }
+  ],
+  "dish": "creamy potato salad",
+  "look": "tender diced yellow potato cubes, sweet yellow corn kernels, chopped green onions, flecks of hard-boiled egg, fresh green dill, creamy pale yellow mustard dressing",
+  "model": "gemini-3.6-flash",
+  "name": "Potato Salad",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2027-01-02T11:42:20+00:00"
  },
  "530923e310e8": {
   "avoid": [
@@ -15401,6 +15537,38 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-11-24T02:22:33+00:00"
+ },
+ "564417173f76": {
+  "avoid": [
+   "skewers",
+   "whole chicken breast",
+   "raw chicken",
+   "soup",
+   "bread",
+   "beef strips"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish composed of sliced cooked chicken pieces in sauce?",
+    "yes": true
+   },
+   {
+    "q": "Is the chicken served on wooden skewers?",
+    "yes": false
+   },
+   {
+    "q": "Is the chicken raw or deep fried?",
+    "yes": false
+   }
+  ],
+  "dish": "Korean chicken bulgogi",
+  "look": "bite-sized marinated chicken slices, dark brown savory soy sauce glaze, caramelized onions, toasted white sesame seeds, chopped green scallions",
+  "model": "gemini-3.6-flash",
+  "name": "Korean Chicken Bulgogi",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2027-01-02T11:42:20+00:00"
  },
  "5651751b2c1d": {
   "avoid": [
@@ -18829,6 +18997,41 @@
   "revisions": 1,
   "vessel": "plate",
   "written_at": "2026-10-21T20:11:17+00:00"
+ },
+ "6b5f0124f53a": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "tomato sauce",
+   "raw pasta",
+   "soup broth"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food cooked pasta noodles in butter sauce?",
+    "yes": true
+   },
+   {
+    "q": "Does the pasta have chicken or meat topping?",
+    "yes": false
+   },
+   {
+    "q": "Is the dish a liquid noodle soup?",
+    "yes": false
+   }
+  ],
+  "dish": "Cajun garlic butter noodles",
+  "look": "cooked spaghetti pasta strands, glossy golden garlic butter cream sauce, reddish cajun seasoning specks, fine grated parmesan cheese, fresh chopped parsley garnish",
+  "model": "gemini-3.6-flash",
+  "name": "Cajun Garlic Noodle",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2027-01-02T11:42:20+00:00"
  },
  "6baa74529746": {
   "avoid": [
@@ -37368,6 +37571,40 @@
   "vessel": "plate",
   "written_at": "2026-11-26T23:58:27+00:00"
  },
+ "cbd5b338b355": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "raw tofu",
+   "soup"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish a stir-fry of cooked tofu cubes and eggplant chunks?",
+    "yes": true
+   },
+   {
+    "q": "Does the dish contain sliced meat or poultry?",
+    "yes": false
+   },
+   {
+    "q": "Is it a clear soup broth?",
+    "yes": false
+   }
+  ],
+  "dish": "chili garlic tofu and eggplant stir-fry",
+  "look": "crispy golden pan-fried tofu cubes, tender purple-skinned eggplant chunks, sliced red bell peppers, glossy dark red chili garlic sauce, fresh green onion garnish",
+  "model": "gemini-3.6-flash",
+  "name": "Chili Garlic Tofu & Eggplant",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2027-01-02T11:42:20+00:00"
+ },
  "cbeaa895acd5": {
   "avoid": [
    "whole avocado",
@@ -38045,6 +38282,41 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-09-27T08:27:45+00:00"
+ },
+ "cea1fe8bd546": {
+  "avoid": [
+   "meat",
+   "chicken",
+   "beef",
+   "pork",
+   "fish",
+   "shrimp",
+   "sausage",
+   "corned beef",
+   "raw cabbage"
+  ],
+  "checks": [
+   {
+    "q": "Is the dish a mix of braised cooked vegetables?",
+    "yes": true
+   },
+   {
+    "q": "Does the dish contain corned beef or sausage?",
+    "yes": false
+   },
+   {
+    "q": "Are the vegetables raw and uncooked?",
+    "yes": false
+   }
+  ],
+  "dish": "braised cabbage carrots and potatoes",
+  "look": "tender wedges of cooked green cabbage, thick cut orange carrot rounds, soft yellow potato chunks, glossy dijon mustard sauce, flecks of fresh herbs",
+  "model": "gemini-3.6-flash",
+  "name": "Braised Carrots, Cabbage & Potatoes",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "bowl",
+  "written_at": "2027-01-02T11:42:20+00:00"
  },
  "cea3a82500af": {
   "avoid": [
@@ -45416,6 +45688,39 @@
   "revisions": 0,
   "vessel": "bowl",
   "written_at": "2026-09-29T20:18:23+00:00"
+ },
+ "f7610fe86aed": {
+  "avoid": [
+   "fried eggs",
+   "omelet",
+   "pancakes",
+   "toast",
+   "bacon",
+   "sausage",
+   "raw eggs"
+  ],
+  "checks": [
+   {
+    "q": "Is the main food scrambled cooked eggs with vegetables?",
+    "yes": true
+   },
+   {
+    "q": "Are the eggs fried sunny-side up?",
+    "yes": false
+   },
+   {
+    "q": "Is it folded into a smooth flat omelet?",
+    "yes": false
+   }
+  ],
+  "dish": "vegetable egg scramble with cheese",
+  "look": "fluffy soft scrambled eggs, melted yellow cheddar cheese, diced sautéed zucchini, red bell pepper pieces, wilted green spinach, chopped fresh herbs garnish",
+  "model": "gemini-3.6-flash",
+  "name": "Harvest Scramble with Cheese",
+  "rev": 6,
+  "revisions": 0,
+  "vessel": "plate",
+  "written_at": "2027-01-02T11:42:20+00:00"
  },
  "f7745a6ea56d": {
   "avoid": [
