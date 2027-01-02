@@ -20284,15 +20284,15 @@
   "priority": 2,
   "prompt": "Vegan Quesabirria, made with corn tortilla and VEGAN cheese, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
   "rejected": {
-   "at": "2027-01-01T10:45:13+00:00",
+   "at": "2027-01-02T01:02:17+00:00",
    "brief_rev": 6,
    "failed": [
     "Are the main items folded red-orange griddled tacos?",
     "Would someone who ordered vegan quesabirria tacos recognise this as that dish?"
    ],
    "pictures": 4,
-   "seen": "The photo shows two small tacos and a bowl of filling topped with white cheese, avocado, and cilantro on a white plate.",
-   "tries": 1
+   "seen": "Four small corn tacos filled with black beans, corn, cilantro, and a white cream topping.",
+   "tries": 2
   },
   "station_only": false,
   "tags": [
@@ -34437,30 +34437,30 @@
   ]
  },
  "b97d4364e59b": {
+  "brief_rev": 6,
   "category": "vegan",
   "first_seen": "2027-01-07",
+  "generated_at": "2027-01-01T23:48:18+00:00",
   "icon": "plate",
-  "image": null,
+  "image": "b97d4364e59b.webp",
   "ingredients": "Jerk Chick'n (plant-forward chick'n, tomato sauce, cayenne pepper, allspice, nutmeg, ancho chili pepper, cinnamon, garlic powder, onion powder, salt, pepper), Dirty Rice (rice, vegetable soup base, onion, celery, canola/olive oil blend, oregano, parsley, sage, thyme, bay leaf, garlic, cayenne pepper, salt, pepper), Roasted Seasonal Vegetable",
   "is_station": false,
+  "judge": {
+   "at": "2027-01-01T23:48:18+00:00",
+   "judge": "gemma-4-26b-a4b-it",
+   "seen": "A plate of sliced spiced protein over seasoned rice, served with roasted zucchini and yellow squash."
+  },
   "last_seen": "2027-01-07",
   "min_order": 1,
+  "model": "sdxl",
   "name": "Jerk Chick'n Plate",
   "needs_image": true,
   "negative": "fish fillet, shrimp, prawns, shellfish, crawfish, crayfish, crab, lobster, pork, bacon, ham, pork belly, beef, sliced steak, ground beef, lamb, mutton, chicken, chicken breast, turkey, meat, text, words, letters, watermark, signature, logo, menu, label, hands, people, person, fingers, cutlery clutter, extra chopsticks, three chopsticks, duplicate spoons, extra spoons, deformed spoons, messy, blurry, lowres, deformed, distorted, oversaturated, cartoon, illustration, 3d render, plastic, fake looking, duplicate plates, multiple dishes, table spread, feast",
   "placeholder": false,
   "priority": 1,
   "prompt": "Jerk Chick'n Plate, made with Jerk Chick'n, Dirty Rice, Roasted Seasonal Vegetable, plant-based, no meat, no dairy, appetizing food photography, plated on a simple white ceramic plate, overhead three-quarter view, centered composition with generous empty margin around the plate, soft natural window light, shallow depth of field, clean neutral background, sharp focus, high detail",
-  "rejected": {
-   "at": "2027-01-01T09:37:39+00:00",
-   "brief_rev": 6,
-   "failed": [
-    "Is the dish a plate of spiced plant-based meat strips with seasoned rice and roasted vegetables?"
-   ],
-   "pictures": 4,
-   "seen": "A plate containing grilled meat, rice, roasted yellow squash, and sliced zucchini.",
-   "tries": 1
-  },
+  "prompt_rev": 9,
+  "seed": 3112010050,
   "station_only": false,
   "tags": [
    "vegan"
